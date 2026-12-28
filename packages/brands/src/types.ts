@@ -132,7 +132,7 @@ export interface Marca {
    * Es una propiedad de la marca y no un `if` con el nombre de una
    * academia dentro: la siguiente elige la suya sin tocar codigo.
    */
-  landing: "producto" | "editorial";
+  landing: "producto" | "editorial" | "puerta";
 
   /**
    * Que partes del producto ve esta institucion.
@@ -175,5 +175,7 @@ export interface Marca {
     central?: string;
     /** Web institucional. El campus es un destino desde ahi, no su sustituto. */
     webPublica?: string;
+    /** Remate del pie de página, tras el nombre: "Grupo Bryce, Arequipa". */
+    pie?: string;
   };
 }
