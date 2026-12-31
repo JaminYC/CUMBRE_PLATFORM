@@ -24,6 +24,7 @@ const raya = (t = "") => console.log(t ? `\n${"─".repeat(72)}\n${t}` : "─".r
 
 async function jugar(asignaturaId: string, acertar: boolean) {
   const s = await motor.siguiente({
+    tenant: "cumbre",
     alumnoId: ALUMNO, perfil: PERFIL, asignaturaId, modo: "secuencial"
   });
   if (s.estado !== "ok") {
@@ -47,6 +48,7 @@ async function jugar(asignaturaId: string, acertar: boolean) {
     : Object.keys(alternativas).find((k) => k !== completa.claveCorrecta)!;
 
   const r = await motor.responder({
+    tenant: "cumbre",
     alumnoId: ALUMNO, perfil: PERFIL, preguntaId: s.pregunta.id,
     respuesta: elegida, tiempoMs: 3_000 + Math.floor(Math.random() * 5_000),
     modo: "secuencial"

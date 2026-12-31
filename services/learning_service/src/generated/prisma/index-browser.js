@@ -238,7 +238,8 @@ exports.Prisma.AsignaturaRecordScalarFieldEnum = {
   updatedAt: 'updatedAt',
   eje: 'eje',
   nombre: 'nombre',
-  orden: 'orden'
+  orden: 'orden',
+  instituciones: 'instituciones'
 };
 
 exports.Prisma.TemaRecordScalarFieldEnum = {
@@ -300,6 +301,69 @@ exports.Prisma.ProgresoTemaRecordScalarFieldEnum = {
   ultimoIntentoEn: 'ultimoIntentoEn'
 };
 
+exports.Prisma.EvaluacionRecordScalarFieldEnum = {
+  id: 'id',
+  tenant: 'tenant',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  classroomId: 'classroomId',
+  creadoPor: 'creadoPor',
+  tipo: 'tipo',
+  titulo: 'titulo',
+  instrucciones: 'instrucciones',
+  preguntas: 'preguntas',
+  duracionMin: 'duracionMin',
+  intentosMax: 'intentosMax',
+  abreEn: 'abreEn',
+  cierraEn: 'cierraEn',
+  estado: 'estado'
+};
+
+exports.Prisma.EntregaRecordScalarFieldEnum = {
+  id: 'id',
+  tenant: 'tenant',
+  evaluacionId: 'evaluacionId',
+  alumnoId: 'alumnoId',
+  intento: 'intento',
+  iniciadaEn: 'iniciadaEn',
+  venceEn: 'venceEn',
+  entregadaEn: 'entregadaEn',
+  respuestas: 'respuestas',
+  aciertos: 'aciertos',
+  total: 'total'
+};
+
+exports.Prisma.PartidaRecordScalarFieldEnum = {
+  id: 'id',
+  tenant: 'tenant',
+  alumnoId: 'alumnoId',
+  creadaEn: 'creadaEn',
+  juego: 'juego',
+  nivel: 'nivel',
+  estrellas: 'estrellas',
+  duracionSeg: 'duracionSeg',
+  guardado: 'guardado'
+};
+
+exports.Prisma.AvisoRecordScalarFieldEnum = {
+  id: 'id',
+  tenant: 'tenant',
+  createdAt: 'createdAt',
+  classroomId: 'classroomId',
+  creadoPor: 'creadoPor',
+  titulo: 'titulo',
+  texto: 'texto'
+};
+
+exports.Prisma.AsistenciaRecordScalarFieldEnum = {
+  id: 'id',
+  tenant: 'tenant',
+  classroomId: 'classroomId',
+  perfilId: 'perfilId',
+  fecha: 'fecha',
+  estado: 'estado'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -343,7 +407,12 @@ exports.Prisma.ModelName = {
   TemaRecord: 'TemaRecord',
   PreguntaRecord: 'PreguntaRecord',
   IntentoRecord: 'IntentoRecord',
-  ProgresoTemaRecord: 'ProgresoTemaRecord'
+  ProgresoTemaRecord: 'ProgresoTemaRecord',
+  EvaluacionRecord: 'EvaluacionRecord',
+  EntregaRecord: 'EntregaRecord',
+  PartidaRecord: 'PartidaRecord',
+  AvisoRecord: 'AvisoRecord',
+  AsistenciaRecord: 'AsistenciaRecord'
 };
 
 /**

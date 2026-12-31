@@ -34,6 +34,7 @@ function comprobar(titulo: string, esperado: unknown, obtenido: unknown) {
 /** Responde la pregunta que toque, acertando o fallando a voluntad. */
 async function responder(asignaturaId: string, acertar: boolean, modo = "secuencial" as const) {
   const s = await motor.siguiente({
+    tenant: "cumbre",
     alumnoId: ALUMNO, perfil: PERFIL, asignaturaId, modo
   });
   if (s.estado !== "ok") return { estado: s.estado } as const;
@@ -45,6 +46,7 @@ async function responder(asignaturaId: string, acertar: boolean, modo = "secuenc
     .filter((k) => k !== pregunta.claveCorrecta);
 
   const r = await motor.responder({
+    tenant: "cumbre",
     alumnoId: ALUMNO,
     perfil: PERFIL,
     preguntaId: pregunta.id,
@@ -65,6 +67,7 @@ async function main() {
 
   console.log("1) Arranca en el primer tema del temario");
   const primera = await motor.siguiente({
+    tenant: "cumbre",
     alumnoId: ALUMNO, perfil: PERFIL, asignaturaId: asignatura.id, modo: "secuencial"
   });
   if (primera.estado !== "ok") throw new Error(`estado inesperado: ${primera.estado}`);
@@ -86,6 +89,7 @@ async function main() {
 
   console.log("\n3) Tras superarlo, pasa al siguiente tema que tenga preguntas");
   const siguiente = await motor.siguiente({
+    tenant: "cumbre",
     alumnoId: ALUMNO, perfil: PERFIL, asignaturaId: asignatura.id, modo: "secuencial"
   });
   if (siguiente.estado !== "ok") throw new Error("sin siguiente tema");
@@ -116,10 +120,12 @@ async function main() {
 
   console.log("\n5) La respuesta en blanco se distingue de la incorrecta");
   const sBlanco = await motor.siguiente({
+    tenant: "cumbre",
     alumnoId: ALUMNO, perfil: PERFIL, asignaturaId: asignatura.id, modo: "secuencial"
   });
   if (sBlanco.estado !== "ok") throw new Error("sin preguntas");
   const rBlanco = await motor.responder({
+    tenant: "cumbre",
     alumnoId: ALUMNO, perfil: PERFIL, preguntaId: sBlanco.pregunta.id,
     respuesta: null, tiempoMs: 30_000, modo: "secuencial"
   });
@@ -148,6 +154,7 @@ async function main() {
   console.log("\n8) Modo foco: se queda en el tema elegido");
   const elegido = asignatura.temas[7];
   const f1 = await motor.siguiente({
+    tenant: "cumbre",
     alumnoId: ALUMNO, perfil: PERFIL, asignaturaId: asignatura.id,
     modo: "foco", temaId: elegido.id
   });

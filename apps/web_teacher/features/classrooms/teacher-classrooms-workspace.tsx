@@ -1,5 +1,6 @@
 "use client";
 
+import { useMarca } from "@cumbre/brands/client";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { AppShell } from "@/components/app-shell";
@@ -111,6 +112,7 @@ export function TeacherClassroomsWorkspace() {
   const resource = useAsyncResource(() => fetchTeacherClassrooms(), []);
 
   // Create aula
+  const infantil = useMarca().campusAlumno === "infantil";
   const [createDraft, setCreateDraft] = useState({ name: "", gradeLevel: "", subject: "" });
   const [isCreating, setIsCreating] = useState(false);
   const [actionMessage, setActionMessage] = useState<string | null>(null);
@@ -277,24 +279,35 @@ export function TeacherClassroomsWorkspace() {
               <input value={createDraft.name} onChange={(e) => setCreateDraft(c => ({ ...c, name: e.target.value }))} placeholder="8A Pensamiento sistémico" />
             </label>
             <label className="field">
-              <span>Grado</span>
+              <span>{infantil ? "Grupo" : "Grado"}</span>
               <select value={createDraft.gradeLevel} onChange={(e) => setCreateDraft(c => ({ ...c, gradeLevel: e.target.value }))}>
-                <option value="">Seleccionar grado</option>
-                <optgroup label="Primaria">
-                  <option value="1er grado">1er grado</option>
-                  <option value="2do grado">2do grado</option>
-                  <option value="3er grado">3er grado</option>
-                  <option value="4to grado">4to grado</option>
-                  <option value="5to grado">5to grado</option>
-                  <option value="6to grado">6to grado</option>
-                </optgroup>
-                <optgroup label="Secundaria">
-                  <option value="1° sec">1° sec</option>
-                  <option value="2° sec">2° sec</option>
-                  <option value="3° sec">3° sec</option>
-                  <option value="4° sec">4° sec</option>
-                  <option value="5° sec">5° sec</option>
-                </optgroup>
+                {infantil ? (
+                  <>
+                    <option value="">Seleccionar grupo</option>
+                    <option value="Parque">Parque (4 y 5 años)</option>
+                    <option value="Bodega">Bodega (6 a 8 años)</option>
+                    <option value="Mercado">Mercado (9 a 11 años)</option>
+                  </>
+                ) : (
+                  <>
+                    <option value="">Seleccionar grado</option>
+                    <optgroup label="Primaria">
+                      <option value="1er grado">1er grado</option>
+                      <option value="2do grado">2do grado</option>
+                      <option value="3er grado">3er grado</option>
+                      <option value="4to grado">4to grado</option>
+                      <option value="5to grado">5to grado</option>
+                      <option value="6to grado">6to grado</option>
+                    </optgroup>
+                    <optgroup label="Secundaria">
+                      <option value="1° sec">1° sec</option>
+                      <option value="2° sec">2° sec</option>
+                      <option value="3° sec">3° sec</option>
+                      <option value="4° sec">4° sec</option>
+                      <option value="5° sec">5° sec</option>
+                    </optgroup>
+                  </>
+                )}
               </select>
             </label>
             <label className="field field--full">

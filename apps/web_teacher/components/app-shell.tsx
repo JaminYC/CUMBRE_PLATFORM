@@ -17,6 +17,9 @@ import {
 import { Breadcrumbs, type BreadcrumbItem } from "@/components/ui";
 import { SignOutButton } from "@/components/sign-out-button";
 
+/** Lo que solo sirve con el campus general: el infantil no muestra modulos. */
+const SOLO_GENERAL: string[] = ["/materials", "/module-builder", "/authoring"];
+
 /**
  * `funcionalidad` marca las entradas que dependen de la institucion. Sin ese
  * campo, la entrada la ven todas.
@@ -59,15 +62,24 @@ export function AppShell({
   const marca = useMarca();
   const { t } = useAppLocale();
 
+  const infantil = marca.campusAlumno === "infantil";
+  const etiquetaDe = (href: string, es: string) =>
+    infantil && href === "/dashboard"
+      ? "Mi grupo"
+      : marca.funcionalidades.evaluaciones && href === "/exams"
+        ? "Exámenes y tareas"
+        : es;
+
   const items: ItemDeNavegacion[] = SECCIONES.filter(
     (seccion) =>
-      !("funcionalidad" in seccion) ||
-      marca.funcionalidades[
-        seccion.funcionalidad as keyof typeof marca.funcionalidades
-      ]
+      !(infantil && SOLO_GENERAL.includes(seccion.href)) &&
+      (!("funcionalidad" in seccion) ||
+        marca.funcionalidades[
+          seccion.funcionalidad as keyof typeof marca.funcionalidades
+        ])
   ).map((seccion) => ({
     href: seccion.href,
-    etiqueta: t({ es: seccion.es, en: seccion.en }),
+    etiqueta: t({ es: etiquetaDe(seccion.href, seccion.es), en: seccion.en }),
     Icono: seccion.Icono,
     // El panel se compara exacto; el resto siguen encendidos en sus subpaginas.
     prefijo: seccion.href !== "/dashboard",

@@ -47,8 +47,10 @@ export const CUMBRE: Marca = {
   permiteRegistroPublico: true,
   landing: "producto",
   funcionalidades: {
-    yarinet: true
-  }
+    yarinet: true,
+    evaluaciones: false
+  },
+  campusAlumno: "general"
 };
 
 /** Academia Preuniversitaria Bryce — Arequipa. */
@@ -96,8 +98,10 @@ export const BRYCE: Marca = {
     login: "/illustrations/illo-login-bryce.svg"
   },
   funcionalidades: {
-    yarinet: false
+    yarinet: false,
+    evaluaciones: false
   },
+  campusAlumno: "general",
   contacto: {
     direccion: "Santa Marta 209 (frente a la comisaría), Cercado — Arequipa",
     telefonos: ["940 161 725", "054 263701"],
@@ -153,8 +157,10 @@ export const GAUSS: Marca = {
   // Landing y juegos. Fuente: Clientes/Academia Gauss/web, fuera de este repo.
   sitioPublico: "https://academia-gauss-pe.web.app",
   funcionalidades: {
-    yarinet: false
-  }
+    yarinet: false,
+    evaluaciones: true
+  },
+  campusAlumno: "infantil"
 };
 
 export const MARCAS: Marca[] = [CUMBRE, BRYCE, GAUSS];

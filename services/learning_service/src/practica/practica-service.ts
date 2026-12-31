@@ -46,6 +46,8 @@ const SE_PUEDE_SERVIR = {
 
 interface SiguienteParams {
   alumnoId: string;
+  /** Institucion de la sesion: decide que banco puede ver. */
+  tenant: string;
   perfil: string;
   asignaturaId: string;
   modo: Modo;
@@ -54,6 +56,8 @@ interface SiguienteParams {
 
 interface ResponderParams {
   alumnoId: string;
+  /** Institucion de la sesion: decide que banco puede ver. */
+  tenant: string;
   perfil: string;
   preguntaId: string;
   respuesta: string | null;
@@ -71,8 +75,9 @@ export class PracticaService {
    * temario, la pantalla tiene que poder avisar de que un curso esta vacio en
    * vez de dejar al alumno entrar y encontrarse con nada.
    */
-  async asignaturas(alumnoId: string) {
+  async asignaturas({ alumnoId, tenant }: { alumnoId: string; tenant: string }) {
     const asignaturas = await this.prisma.asignaturaRecord.findMany({
+      where: { instituciones: { has: tenant } },
       orderBy: { orden: "asc" },
       include: { temas: { select: { id: true } } }
     });
@@ -112,13 +117,14 @@ export class PracticaService {
    */
   async siguiente({
     alumnoId,
+    tenant,
     perfil,
     asignaturaId,
     modo,
     temaId
   }: SiguienteParams) {
-    const asignatura = await this.prisma.asignaturaRecord.findUnique({
-      where: { id: asignaturaId },
+    const asignatura = await this.prisma.asignaturaRecord.findFirst({
+      where: { id: asignaturaId, instituciones: { has: tenant } },
       include: { temas: { orderBy: { orden: "asc" } } }
     });
     if (!asignatura) {
@@ -182,14 +188,18 @@ export class PracticaService {
    */
   async responder({
     alumnoId,
+    tenant,
     perfil,
     preguntaId,
     respuesta,
     tiempoMs,
     modo
   }: ResponderParams) {
-    const pregunta = await this.prisma.preguntaRecord.findUnique({
-      where: { id: preguntaId },
+    const pregunta = await this.prisma.preguntaRecord.findFirst({
+      where: {
+        id: preguntaId,
+        tema: { asignatura: { instituciones: { has: tenant } } }
+      },
       include: { tema: true }
     });
     if (!pregunta) {

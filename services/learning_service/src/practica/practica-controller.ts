@@ -1,9 +1,9 @@
-import { UnauthorizedError, ValidationError } from "@cumbre/api-runtime";
+import { ValidationError, requireInstitutionActor } from "@cumbre/api-runtime";
 import type { RequestContext } from "@cumbre/api-runtime";
 import type { Modo, PracticaService } from "./practica-service.js";
 
 const MODOS: Modo[] = ["secuencial", "foco", "quiz", "simulacro"];
-const PERFILES = ["ingenierias", "biomedicas", "sociales"];
+const PERFILES = ["ingenierias", "biomedicas", "sociales", "primaria"];
 
 /**
  * El alumno sale siempre del token, nunca del cuerpo de la peticion.
@@ -12,10 +12,8 @@ const PERFILES = ["ingenierias", "biomedicas", "sociales"];
  * podria responder en nombre de otro y ensuciarle el avance.
  */
 function alumnoDe(auth: RequestContext["auth"]) {
-  if (!auth?.userId) {
-    throw new UnauthorizedError("Se requiere sesion para practicar.");
-  }
-  return auth.userId;
+  const { userId, tenant } = requireInstitutionActor(auth);
+  return { alumnoId: userId, tenant };
 }
 
 function modoDe(valor: unknown): Modo {
@@ -49,7 +47,7 @@ export class PracticaController {
       throw new ValidationError("Falta asignaturaId.");
     }
     return this.practicaService.siguiente({
-      alumnoId: alumnoDe(auth),
+      ...alumnoDe(auth),
       perfil: perfilDe(query.get("perfil")),
       asignaturaId,
       modo: modoDe(query.get("modo")),
@@ -73,7 +71,7 @@ export class PracticaController {
         : String(datos.respuesta);
 
     return this.practicaService.responder({
-      alumnoId: alumnoDe(auth),
+      ...alumnoDe(auth),
       perfil: perfilDe(datos.perfil),
       preguntaId: datos.preguntaId,
       respuesta,

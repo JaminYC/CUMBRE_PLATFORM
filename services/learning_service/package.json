@@ -11,6 +11,7 @@
     "db:seed": "tsx prisma/seed.ts",
     "db:seed:temario": "tsx prisma/seed-temario.ts",
     "db:seed:preguntas": "tsx prisma/seed-preguntas.ts",
+    "db:seed:gauss": "tsx prisma/seed-gauss.ts",
     "demo": "tsx prisma/demo-motor.ts",
     "probar:motor": "tsx prisma/probar-motor.ts",
     "predev": "prisma generate --schema prisma/schema.prisma",

@@ -61,7 +61,7 @@ export default async function RootLayout({
           </AppLocaleProvider>
           {/* Fuera del contenido: cada pantalla monta su propio AppShell, asi
               que aqui dentro la cortina se desmontaria a mitad de animacion. */}
-          <Cortina />
+          {marca.campusAlumno === "general" ? <Cortina /> : null}
         </ProveedorDeMarca>
       </body>
     </html>

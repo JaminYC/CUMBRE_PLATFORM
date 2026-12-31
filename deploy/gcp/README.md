@@ -7,8 +7,9 @@ desde Lima.
 Un solo backend atiende a todas las instituciones: la separación es la
 columna `tenant`, no infraestructura repetida. La llevan las cuentas, las
 aulas, las fichas de alumnos, las sesiones y los materiales. Sale siempre de
-la sesión de quien pide, nunca de la petición. El temario, las lecciones y el
-banco de preguntas son comunes a todas.
+la sesión de quien pide, nunca de la petición. Las lecciones son
+comunes a todas. Cada asignatura del temario, con sus preguntas, dice qué
+instituciones la ven: el banco de primaria solo lo ve Gauss.
 
 ---
 

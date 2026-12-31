@@ -67,7 +67,9 @@ echo ""
 # por el pooler— y que nunca llego a ejecutarse. La misma trampa que ya conto
 # el comentario de arriba sobre el tutor: dos listas de lo mismo en dos sitios
 # y solo una completa. Aqui la de verdad es esta.
-for SEMILLA in temario preguntas; do
+#
+# "gauss" es el banco de primaria: temas y preguntas que solo ve esa academia.
+for SEMILLA in temario preguntas gauss; do
   echo "── sembrando ${SEMILLA} ──"
   pnpm --filter "@cumbre/learning-service" "db:seed:${SEMILLA}"
 done
