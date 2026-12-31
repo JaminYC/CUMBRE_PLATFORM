@@ -12,6 +12,7 @@ import { resolvePermissionScopes } from "@cumbre/types";
 export function toDomainUser(record: AuthUser): User {
   return {
     id: record.id,
+    tenant: record.tenant,
     createdAt: record.createdAt.toISOString(),
     updatedAt: record.updatedAt.toISOString(),
     metadata: toMetadata(record.metadata),

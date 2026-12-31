@@ -222,6 +222,8 @@ export type AnalyticsEventType = ExtensibleString<
 >;
 
 export interface User extends BaseEntity {
+  /** Institucion duena de la cuenta. */
+  tenant?: string;
   primaryRole: UserRole;
   roles: UserRole[];
   scopes?: PermissionScope[];

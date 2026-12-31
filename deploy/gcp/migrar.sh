@@ -17,74 +17,13 @@ set -euo pipefail
 RAIZ="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$RAIZ"
 
-source deploy/gcp/.env.gcp
+source deploy/gcp/tunel.sh
 
-: "${PROYECTO:?falta PROYECTO}"
-: "${REGION:?falta REGION}"
-: "${INSTANCIA_SQL:?falta INSTANCIA_SQL}"
-: "${BD_USUARIO:?falta BD_USUARIO}"
-: "${BD_CLAVE:?falta BD_CLAVE}"
-: "${BD_NOMBRE:?falta BD_NOMBRE}"
-
-CONEXION="${PROYECTO}:${REGION}:${INSTANCIA_SQL}"
-PUERTO=5433   # 5433 y no 5432, para no chocar con la Postgres local de Docker
-
-# ── El proxy ─────────────────────────────────────────────────────────────
-BIN="deploy/gcp/cloud-sql-proxy"
-[ "${OS:-}" = "Windows_NT" ] && BIN="${BIN}.exe"
-
-if [ ! -f "$BIN" ]; then
-  echo "── descargando el proxy de Cloud SQL ──"
-  if [ "${OS:-}" = "Windows_NT" ]; then
-    URL="https://storage.googleapis.com/cloud-sql-connectors/cloud-sql-proxy/v2.14.1/cloud-sql-proxy.x64.exe"
-  else
-    URL="https://storage.googleapis.com/cloud-sql-connectors/cloud-sql-proxy/v2.14.1/cloud-sql-proxy.linux.amd64"
-  fi
-  curl -fsSL -o "$BIN" "$URL"
-  chmod +x "$BIN"
-fi
-
-# El proxy usa las "credenciales predeterminadas de aplicacion", que son
-# distintas de las de `gcloud auth login`. Se comprueba antes de intentar,
-# porque el error que da si faltan no dice cual es el comando que lo arregla.
-if ! gcloud auth application-default print-access-token >/dev/null 2>&1; then
-  echo ""
-  echo "Faltan las credenciales de aplicacion. Corre esto y vuelve a intentar:"
-  echo ""
-  echo "    gcloud auth application-default login"
-  echo ""
-  echo 'Es un login aparte del de "gcloud auth login": ese autentica el CLI,'
-  echo 'este autentica a las librerias y al proxy de Cloud SQL.'
-  exit 1
-fi
-
-echo "── abriendo el tunel a ${CONEXION} ──"
-"./$BIN" "${CONEXION}" --port "${PUERTO}" &
-PROXY_PID=$!
-# Que el tunel se cierre pase lo que pase, tambien si algo falla en medio.
-trap 'kill ${PROXY_PID} 2>/dev/null || true' EXIT
-
-# Esperar a que acepte conexiones en vez de dormir a ciegas.
-#
-# Si no levanta hay que ABORTAR, no seguir: la version anterior continuaba y
-# lanzaba las migraciones contra una base inalcanzable, con lo que el error
-# que veias era "no puedo conectar a 127.0.0.1" en vez del motivo real.
-LISTO=0
-for _ in $(seq 1 30); do
-  if (echo > "/dev/tcp/127.0.0.1/${PUERTO}") 2>/dev/null; then LISTO=1; break; fi
-  # Si el proxy ya murio, no tiene sentido seguir esperando.
-  if ! kill -0 "${PROXY_PID}" 2>/dev/null; then break; fi
-  sleep 1
-done
-
-if [ "$LISTO" -ne 1 ]; then
-  echo ""
-  echo "El tunel no llego a abrirse. Revisa el error del proxy arriba."
-  exit 1
-fi
-
-export DATABASE_URL="postgresql://${BD_USUARIO}:${BD_CLAVE}@127.0.0.1:${PUERTO}/${BD_NOMBRE}"
-export DIRECT_URL="${DATABASE_URL}"
+# Antes de tocar el esquema, una copia. Los respaldos diarios no bastan: el
+# ultimo puede ser de ayer. Si no se puede hacer, no se migra.
+echo "── respaldo previo ──"
+gcloud sql backups create --instance "${INSTANCIA_SQL}" --project "${PROYECTO}" \
+  --description "antes de migrar $(date +%F_%H%M)"
 
 echo ""
 # tutor-engine entra en la lista aunque no sea un servicio.
@@ -103,16 +42,15 @@ for SERVICIO in auth-service content-service learning-service tutor-engine; do
 done
 
 echo ""
-# Se siembran los TRES, no solo auth.
+# Se siembran el temario y las rutas de aprendizaje, no las cuentas.
 #
-# Antes solo corria el de auth, asi que en produccion habia cuentas pero ni
-# un tema ni una ruta de aprendizaje. El sintoma no era un error: el panel
-# del alumno respondia 200 y la lista de temas devolvia {"items":[],"total":0}.
-# Todo "funcionaba" y no habia nada dentro.
+# La semilla de auth crea cuentas de demostracion con una clave conocida, y
+# una es de direccion. Estuvo en esta lista: por eso al final se revisa si
+# siguen activas en produccion.
 #
-# Los tres son idempotentes: usan upsert sobre IDs fijos y solo borran los
-# registros placeholder viejos. No tocan las cuentas de ninguna institucion.
-for SERVICIO in auth-service learning-service content-service; do
+# Son idempotentes: usan upsert sobre IDs fijos y solo borran los registros
+# placeholder viejos. No tocan las cuentas de ninguna institucion.
+for SERVICIO in learning-service content-service; do
   echo "── sembrando ${SERVICIO} ──"
   pnpm --filter "@cumbre/${SERVICIO}" db:seed
 done
@@ -135,11 +73,16 @@ for SEMILLA in temario preguntas; do
 done
 
 echo ""
+pnpm --filter "@cumbre/auth-service" db:cuentas revisar
+
+echo ""
 echo "════════════════════════════════════════════════════════════"
-echo " Base lista."
+echo " Base lista. Ahora, para publicar los servicios:"
 echo ""
-echo " Para crear las cuentas de una academia, con el tunel abierto:"
+echo "   ./deploy/gcp/desplegar.sh"
 echo ""
-echo "   node \"C:/VASTORIA SOLUTIONS SAC/academia/scripts/crear-usuarios-bryce.mjs\" \\"
-echo "     | psql \"\${DATABASE_URL}\""
+echo " Y para la primera cuenta de una academia:"
+echo ""
+echo "   ./deploy/gcp/cuentas.sh direccion --institucion gauss \\"
+echo "     --correo direccion@ejemplo.pe --nombre \"Nombre Apellido\""
 echo "════════════════════════════════════════════════════════════"

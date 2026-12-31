@@ -28,6 +28,7 @@ const testAuthResolver: AuthResolver = {
     return {
       sessionId: "session-integration-test",
       userId: "teacher-placeholder",
+      tenant: "cumbre",
       primaryRole: "teacher",
       roles: ["teacher", "administrator", "student"],
       scopes: resolvePermissionScopes(["teacher", "administrator", "student"])
@@ -104,6 +105,18 @@ describe("learning_service integration", () => {
         skillIds: ["skill-critical-thinking"],
         lessonIds: ["lesson-test"],
         sequencingStrategy: "adaptive"
+      }
+    });
+
+    // El docente solo abre sesiones a alumnos de su institucion.
+    await prisma.classroomStudentProfileRecord.create({
+      data: {
+        id: "profile-test",
+        tenant: "cumbre",
+        name: "Learner Test",
+        gradeLevel: "8",
+        createdByTeacher: true,
+        linkedUserId: "learner-test-user"
       }
     });
 

@@ -1,0 +1,2 @@
+# Los guiones de consola corren en bash: con saltos de Windows fallan.
+*.sh text eol=lf

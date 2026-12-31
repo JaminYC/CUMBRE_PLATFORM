@@ -65,14 +65,6 @@ export class UserRepository {
     });
   }
 
-  async findFirstRecord() {
-    return this.prisma.authUser.findFirst({
-      orderBy: {
-        createdAt: "asc"
-      }
-    });
-  }
-
   async credentialsMatch(email: string, credential: string) {
     const record = await this.findRecordByEmail(email);
 

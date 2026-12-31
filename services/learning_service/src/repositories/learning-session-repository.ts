@@ -9,10 +9,11 @@ import { toDomainLearningSession } from "../models/learning-mappers.js";
 export class LearningSessionRepository {
   constructor(private readonly prisma: PrismaClient) {}
 
-  async create(request: CreateLearningSessionRequest) {
+  async create(tenant: string, request: CreateLearningSessionRequest) {
     const record = await this.prisma.learningSessionRecord.create({
       data: {
         id: randomUUID(),
+        tenant,
         learnerUserId: request.learnerUserId,
         learningPathId: request.learningPathId,
         lessonId: request.lessonId,
@@ -25,6 +26,22 @@ export class LearningSessionRepository {
     });
 
     return toDomainLearningSession(record);
+  }
+
+  async findById(tenant: string, sessionId: string) {
+    const record = await this.prisma.learningSessionRecord.findFirst({
+      where: { id: sessionId, tenant }
+    });
+
+    return record ? toDomainLearningSession(record) : null;
+  }
+
+  async hasSessions(tenant: string, learnerUserId: string) {
+    const total = await this.prisma.learningSessionRecord.count({
+      where: { tenant, learnerUserId }
+    });
+
+    return total > 0;
   }
 
   async update(request: UpdateLearningSessionRequest) {
@@ -85,9 +102,10 @@ export class LearningSessionRepository {
     return records.map(toDomainLearningSession);
   }
 
-  async listLearnerIds(learningPathId?: string, limit?: number) {
+  async listLearnerIds(tenant: string, learningPathId?: string, limit?: number) {
     const records = await this.prisma.learningSessionRecord.findMany({
       where: {
+        tenant,
         learningPathId: learningPathId ?? undefined
       },
       distinct: ["learnerUserId"],

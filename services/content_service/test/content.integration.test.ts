@@ -27,6 +27,7 @@ const testAuthResolver: AuthResolver = {
     return {
       sessionId: "session-integration-test",
       userId: "admin-placeholder",
+      tenant: "cumbre",
       primaryRole: "administrator",
       roles: ["administrator", "teacher", "student"],
       scopes: resolvePermissionScopes(["administrator", "teacher", "student"])

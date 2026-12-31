@@ -48,6 +48,8 @@ export class AuthServiceClient {
     return {
       sessionId: payload.data.session.id,
       userId: payload.data.user.id,
+      tenant: payload.data.user.tenant,
+      displayName: payload.data.user.displayName,
       primaryRole: payload.data.user.primaryRole,
       roles: payload.data.user.roles,
       scopes:

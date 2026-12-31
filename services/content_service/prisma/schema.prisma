@@ -73,6 +73,8 @@ model ContentItemRecord {
 
 model TeachingMaterialRecord {
   id              String   @id
+  /// Institucion duena del registro (mismo valor que auth_users.tenant).
+  tenant          String   @default("cumbre")
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
   metadata        Json?
@@ -85,11 +87,14 @@ model TeachingMaterialRecord {
   parsedStructure Json
   sourceUrl       String?
 
+  @@index([tenant, teacherId])
   @@map("teaching_materials")
 }
 
 model TeachingModuleRecord {
   id                   String   @id
+  /// Institucion duena del registro (mismo valor que auth_users.tenant).
+  tenant               String   @default("cumbre")
   createdAt            DateTime @default(now())
   updatedAt            DateTime @updatedAt
   metadata             Json?
@@ -103,11 +108,14 @@ model TeachingModuleRecord {
   sections             Json
   suggestedTopicTitles String[] @default([])
 
+  @@index([tenant, teacherId])
   @@map("teaching_modules")
 }
 
 model TeachingQuizRecord {
   id         String   @id
+  /// Institucion duena del registro (mismo valor que auth_users.tenant).
+  tenant     String   @default("cumbre")
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
   metadata   Json?
@@ -118,11 +126,14 @@ model TeachingQuizRecord {
   summary    String?
   questions  Json
 
+  @@index([tenant, teacherId])
   @@map("teaching_quizzes")
 }
 
 model StudentAttemptRecord {
   id              String   @id
+  /// Institucion duena del registro (mismo valor que auth_users.tenant).
+  tenant          String   @default("cumbre")
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
   metadata        Json?
@@ -134,6 +145,7 @@ model StudentAttemptRecord {
   answers         Json
   teacherVerified Boolean  @default(false)
 
+  @@index([tenant, studentId])
   @@map("student_attempts")
 }
 

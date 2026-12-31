@@ -1,4 +1,4 @@
-import { DomainError, NotFoundError } from "@cumbre/api-runtime";
+import { DomainError, NotFoundError, type InstitutionActor } from "@cumbre/api-runtime";
 import type { ContentService as ContentServiceContract } from "@cumbre/sdk";
 import type {
   CreateContentItemRequest,
@@ -128,7 +128,18 @@ interface ContentAIRuntime {
   }): import("@cumbre/types").StudentAttempt;
 }
 
-export class ContentApplicationService implements ContentServiceContract {
+/* Tocan datos de un docente o de sus alumnos, asi que reciben primero al actor.
+   El contrato del SDK no lo lleva porque por la red viaja el token, no el. */
+type MetodosConActor =
+  | "uploadTeacherMaterial"
+  | "listTeacherMaterials"
+  | "generateModule"
+  | "listTeachingModules"
+  | "generateQuiz"
+  | "listTeachingQuizzes"
+  | "uploadExamScan";
+
+export class ContentApplicationService implements Omit<ContentServiceContract, MetodosConActor> {
   constructor(
     private readonly topicRepository: TopicRepository,
     private readonly lessonRepository: LessonRepository,
@@ -615,6 +626,7 @@ export class ContentApplicationService implements ContentServiceContract {
   }
 
   async uploadTeacherMaterial(
+    actor: InstitutionActor,
     request: UploadTeacherMaterialRequest
   ): Promise<UploadTeacherMaterialResponse> {
     const knowledgeNodes = await this.knowledgeGraphRepository.listNodes({
@@ -628,7 +640,8 @@ export class ContentApplicationService implements ContentServiceContract {
       knowledgeNodes
     });
     const material = await this.teachingMaterialRepository.create({
-      teacherId: request.teacherId,
+      tenant: actor.tenant,
+      teacherId: actor.userId,
       fileName: request.fileName,
       mimeType: request.mimeType,
       materialKind: parsed.materialKind,
@@ -643,7 +656,7 @@ export class ContentApplicationService implements ContentServiceContract {
 
     this.logger.info("Uploaded teaching material", {
       materialId: material.id,
-      teacherId: request.teacherId,
+      teacherId: actor.userId,
       conceptMatchCount: conceptMatches.length
     });
 
@@ -660,9 +673,10 @@ export class ContentApplicationService implements ContentServiceContract {
   }
 
   async listTeacherMaterials(
+    actor: InstitutionActor,
     request: ListTeacherMaterialsRequest
   ): Promise<ListTeacherMaterialsResponse> {
-    const items = await this.teachingMaterialRepository.listByTeacher(request.teacherId);
+    const items = await this.teachingMaterialRepository.listByTeacher(actor.tenant, actor.userId);
 
     return {
       items,
@@ -671,15 +685,16 @@ export class ContentApplicationService implements ContentServiceContract {
   }
 
   async generateModule(
+    actor: InstitutionActor,
     request: GenerateModuleRequest
   ): Promise<GenerateModuleResponse> {
-    const material = await this.teachingMaterialRepository.findById(request.materialId);
+    const material = await this.teachingMaterialRepository.findById(actor.tenant, request.materialId);
 
     if (!material) {
       throw new NotFoundError("Teaching material was not found.");
     }
 
-    if (material.teacherId !== request.teacherId) {
+    if (material.teacherId !== actor.userId) {
       throw new DomainError(
         "Teachers can only generate modules from their own materials.",
         "MATERIAL_OWNERSHIP_REQUIRED"
@@ -699,7 +714,7 @@ export class ContentApplicationService implements ContentServiceContract {
       material.parsedStructure
     );
     const proposal = await this.aiRuntime.buildModuleProposal({
-      teacherId: request.teacherId,
+      teacherId: actor.userId,
       materialId: material.id,
       parsedStructure: material.parsedStructure,
       conceptMatches,
@@ -712,7 +727,8 @@ export class ContentApplicationService implements ContentServiceContract {
     }
 
     const persistedModule = await this.teachingModuleRepository.create({
-      teacherId: request.teacherId,
+      tenant: actor.tenant,
+      teacherId: actor.userId,
       materialId: material.id,
       title: proposal.module.title,
       summary: proposal.module.summary,
@@ -726,7 +742,7 @@ export class ContentApplicationService implements ContentServiceContract {
     this.logger.info("Generated teaching module", {
       moduleId: persistedModule.id,
       materialId: material.id,
-      teacherId: request.teacherId,
+      teacherId: actor.userId,
       approved: request.approve ?? false
     });
 
@@ -739,9 +755,10 @@ export class ContentApplicationService implements ContentServiceContract {
   }
 
   async listTeachingModules(
+    actor: InstitutionActor,
     request: ListTeachingModulesRequest
   ): Promise<ListTeachingModulesResponse> {
-    const items = await this.teachingModuleRepository.list(request.teacherId);
+    const items = await this.teachingModuleRepository.list(actor.tenant, request.teacherId);
 
     return {
       items,
@@ -750,11 +767,12 @@ export class ContentApplicationService implements ContentServiceContract {
   }
 
   async generateQuiz(
+    actor: InstitutionActor,
     request: GenerateQuizRequest
   ): Promise<GenerateQuizResponse> {
     const [module, conceptNodes] = await Promise.all([
       request.moduleId
-        ? this.teachingModuleRepository.findById(request.moduleId)
+        ? this.teachingModuleRepository.findById(actor.tenant, request.moduleId)
         : Promise.resolve(null),
       this.knowledgeGraphRepository.listNodes({ nodeType: "concept" })
     ]);
@@ -763,7 +781,7 @@ export class ContentApplicationService implements ContentServiceContract {
       throw new NotFoundError("Teaching module was not found.");
     }
 
-    if (module && module.teacherId !== request.teacherId) {
+    if (module && module.teacherId !== actor.userId) {
       throw new DomainError(
         "Teachers can only generate quizzes from their own modules.",
         "MODULE_OWNERSHIP_REQUIRED"
@@ -774,7 +792,7 @@ export class ContentApplicationService implements ContentServiceContract {
       ? conceptNodes.filter((node) => module.conceptNodeIds.includes(node.id))
       : conceptNodes.slice(0, 4);
     const proposal = await this.aiRuntime.generatePedagogicalQuiz({
-      teacherId: request.teacherId,
+      teacherId: actor.userId,
       title:
         request.title ??
         module?.title ??
@@ -784,7 +802,8 @@ export class ContentApplicationService implements ContentServiceContract {
       conceptMatches
     });
     const persistedQuiz = await this.teachingQuizRepository.create({
-      teacherId: request.teacherId,
+      tenant: actor.tenant,
+      teacherId: actor.userId,
       moduleId: module?.id,
       lessonId: request.lessonId,
       title: proposal.quiz.title,
@@ -794,7 +813,7 @@ export class ContentApplicationService implements ContentServiceContract {
 
     this.logger.info("Generated teaching quiz", {
       quizId: persistedQuiz.id,
-      teacherId: request.teacherId,
+      teacherId: actor.userId,
       moduleId: module?.id
     });
 
@@ -807,9 +826,11 @@ export class ContentApplicationService implements ContentServiceContract {
   }
 
   async listTeachingQuizzes(
+    actor: InstitutionActor,
     request: ListTeachingQuizzesRequest
   ): Promise<ListTeachingQuizzesResponse> {
     const items = await this.teachingQuizRepository.list({
+      tenant: actor.tenant,
       teacherId: request.teacherId,
       moduleId: request.moduleId
     });
@@ -821,6 +842,7 @@ export class ContentApplicationService implements ContentServiceContract {
   }
 
   async uploadExamScan(
+    actor: InstitutionActor,
     request: UploadExamScanRequest
   ): Promise<UploadExamScanResponse> {
     if (!this.aiRuntime.parseExamScanToAttempt) {
@@ -838,6 +860,7 @@ export class ContentApplicationService implements ContentServiceContract {
       ocrTextHint: request.ocrTextHint
     });
     const persistedAttempt = await this.studentAttemptRepository.create({
+      tenant: actor.tenant,
       studentId: attempt.studentId,
       classroomId: attempt.classroomId,
       quizId: attempt.quizId,
@@ -849,7 +872,7 @@ export class ContentApplicationService implements ContentServiceContract {
 
     this.logger.info("Uploaded exam scan", {
       attemptId: persistedAttempt.id,
-      teacherId: request.teacherId,
+      teacherId: actor.userId,
       studentId: request.studentId
     });
 

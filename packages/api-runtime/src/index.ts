@@ -28,3 +28,4 @@ export {
   createRequestValidator,
   type RequestValidation
 } from "./validation.js";
+export * from "./actor.js";

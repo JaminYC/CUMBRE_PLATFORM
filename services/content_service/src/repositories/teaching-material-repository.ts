@@ -6,6 +6,7 @@ export class TeachingMaterialRepository {
   constructor(private readonly prisma: PrismaClient) {}
 
   async create(input: {
+    tenant: string;
     teacherId: string;
     fileName: string;
     mimeType: string;
@@ -17,6 +18,7 @@ export class TeachingMaterialRepository {
     const record = await this.prisma.teachingMaterialRecord.create({
       data: {
         id: randomUUID(),
+        tenant: input.tenant,
         teacherId: input.teacherId,
         fileName: input.fileName,
         mimeType: input.mimeType,
@@ -30,17 +32,17 @@ export class TeachingMaterialRepository {
     return toDomainTeachingMaterial(record);
   }
 
-  async findById(id: string) {
-    const record = await this.prisma.teachingMaterialRecord.findUnique({
-      where: { id }
+  async findById(tenant: string, id: string) {
+    const record = await this.prisma.teachingMaterialRecord.findFirst({
+      where: { id, tenant }
     });
 
     return record ? toDomainTeachingMaterial(record) : null;
   }
 
-  async listByTeacher(teacherId: string) {
+  async listByTeacher(tenant: string, teacherId: string) {
     const records = await this.prisma.teachingMaterialRecord.findMany({
-      where: { teacherId },
+      where: { teacherId, tenant },
       orderBy: { createdAt: "desc" }
     });
 

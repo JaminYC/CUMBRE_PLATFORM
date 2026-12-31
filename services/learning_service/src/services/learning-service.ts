@@ -1,8 +1,13 @@
-import { NotFoundError } from "@cumbre/api-runtime";
+import { randomBytes } from "node:crypto";
+import {
+  NotFoundError,
+  isAdministrator,
+  isStaff,
+  type InstitutionActor
+} from "@cumbre/api-runtime";
 import { evaluateAdaptiveState } from "@cumbre/adaptive-engine";
 import { generateRecommendations } from "@cumbre/recommendation-engine";
 import { retrieveAdaptiveContext } from "@cumbre/retrieval-engine";
-import type { LearningService as LearningServiceContract } from "@cumbre/sdk";
 import type {
   AssignClassroomModulesRequest,
   AssignClassroomModulesResponse,
@@ -28,7 +33,6 @@ import type {
   GetLearningPathResponse,
   GetLearningProgressRequest,
   GetLearningProgressResponse,
-  GetStudentClassroomWorkspaceRequest,
   GetStudentClassroomWorkspaceResponse,
   GetTeacherOverviewRequest,
   GetTeacherOverviewResponse,
@@ -36,13 +40,13 @@ import type {
   ImportStudentsResponse,
   JoinClassroomRequest,
   JoinClassroomResponse,
-  ListTeacherClassroomsRequest,
   ListTeacherClassroomsResponse,
   UpdateLearningSessionRequest,
   UpdateLearningSessionResponse
 } from "@cumbre/schemas";
 import { listRecentTutorTurns } from "@cumbre/tutor-engine";
 import type {
+  Classroom,
   ClassroomAnalytics,
   ClassroomOverview,
   ClassroomRosterEntry,
@@ -59,7 +63,14 @@ import { ContentKnowledgeClient } from "./content-knowledge-client.js";
 import { ClassroomProvisioningClient } from "./classroom-provisioning-client.js";
 import type { Logger } from "../utils/logger.js";
 
-export class LearningApplicationService implements LearningServiceContract {
+/**
+ * Todo metodo que toca datos de personas recibe primero al actor.
+ *
+ * Por eso no implementa el contrato del SDK: aquel describe lo que se pide por
+ * la red, y ahi el actor no viaja, sale del token. Los identificadores propios
+ * que traiga la peticion (`teacherId`, `studentId`) se ignoran.
+ */
+export class LearningApplicationService {
   constructor(
     private readonly learningPathRepository: LearningPathRepository,
     private readonly learningSessionRepository: LearningSessionRepository,
@@ -71,16 +82,20 @@ export class LearningApplicationService implements LearningServiceContract {
   ) {}
 
   async createLearningSession(
+    actor: InstitutionActor,
     request: CreateLearningSessionRequest
   ): Promise<CreateLearningSessionResponse> {
-    const session = await this.learningSessionRepository.create(request);
+    await this.ensureLearner(actor, request.learnerUserId);
+    const session = await this.learningSessionRepository.create(actor.tenant, request);
 
     return { session };
   }
 
   async updateLearningSession(
+    actor: InstitutionActor,
     request: UpdateLearningSessionRequest
   ): Promise<UpdateLearningSessionResponse> {
+    await this.ensureSession(actor, request.sessionId);
     const session = await this.learningSessionRepository.update(request);
 
     if (!session) {
@@ -91,8 +106,10 @@ export class LearningApplicationService implements LearningServiceContract {
   }
 
   async completeLearningSession(
+    actor: InstitutionActor,
     request: CompleteLearningSessionRequest
   ): Promise<CompleteLearningSessionResponse> {
+    await this.ensureSession(actor, request.sessionId);
     const session = await this.learningSessionRepository.complete(
       request.sessionId,
       request.completedAt
@@ -106,8 +123,10 @@ export class LearningApplicationService implements LearningServiceContract {
   }
 
   async getLearningProgress(
+    actor: InstitutionActor,
     request: GetLearningProgressRequest
   ): Promise<GetLearningProgressResponse> {
+    await this.ensureLearner(actor, request.learnerUserId);
     const snapshot = await this.buildLearnerSnapshot(
       request.learnerUserId,
       request.learningPathId
@@ -138,9 +157,11 @@ export class LearningApplicationService implements LearningServiceContract {
   }
 
   async getTeacherOverview(
+    actor: InstitutionActor,
     request: GetTeacherOverviewRequest
   ): Promise<GetTeacherOverviewResponse> {
     const learnerUserIds = await this.learningSessionRepository.listLearnerIds(
+      actor.tenant,
       request.learningPathId,
       request.limit ?? 12
     );
@@ -261,11 +282,16 @@ export class LearningApplicationService implements LearningServiceContract {
   }
 
   async createClassroom(
+    actor: InstitutionActor,
     request: CreateClassroomRequest
   ): Promise<CreateClassroomResponse> {
     const classCode = buildClassCode(request.name, request.subject);
     const classroom = await this.classroomRepository.createClassroom({
-      ...request,
+      tenant: actor.tenant,
+      name: request.name,
+      gradeLevel: request.gradeLevel,
+      subject: request.subject,
+      teacherId: actor.userId,
       classCode
     });
 
@@ -273,9 +299,11 @@ export class LearningApplicationService implements LearningServiceContract {
   }
 
   async joinClassroom(
+    actor: InstitutionActor,
     request: JoinClassroomRequest
   ): Promise<JoinClassroomResponse> {
     const classroom = await this.classroomRepository.findClassroomByCode(
+      actor.tenant,
       request.classCode.trim().toUpperCase()
     );
 
@@ -283,15 +311,22 @@ export class LearningApplicationService implements LearningServiceContract {
       throw new NotFoundError("Classroom was not found for the provided class code.");
     }
 
-    const profileRecord = await this.classroomRepository.ensureStudentProfile({
-      name: request.studentId,
-      gradeLevel: classroom.gradeLevel,
-      createdByTeacher: false,
-      linkedUserId: request.studentId
-    });
+    /* Si ya tiene ficha se usa tal cual: rehacerla borraba el nombre y el
+       correo que habia puesto su docente al importarlo. */
+    const profile =
+      (await this.classroomRepository.findProfileByUserId(actor.tenant, actor.userId)) ??
+      (
+        await this.classroomRepository.ensureStudentProfile({
+          tenant: actor.tenant,
+          name: actor.displayName ?? actor.userId,
+          gradeLevel: classroom.gradeLevel,
+          createdByTeacher: false,
+          linkedUserId: actor.userId
+        })
+      ).profile;
     const enrollment = await this.classroomRepository.createEnrollment({
       classroomId: classroom.id,
-      studentId: profileRecord.profile.id,
+      studentId: profile.id,
       status: "joined",
       joinedAt: new Date().toISOString()
     });
@@ -303,21 +338,36 @@ export class LearningApplicationService implements LearningServiceContract {
   }
 
   async getClassroom(
+    actor: InstitutionActor,
     request: GetClassroomRequest
   ): Promise<GetClassroomResponse> {
-    const overview = await this.resolveClassroomOverview(request.classroomId);
+    const classroom = await this.ensureClassroom(actor, request.classroomId, "ver");
+    const overview = await this.resolveClassroomOverview(classroom);
 
-    return { overview };
+    if (this.manages(actor, classroom)) {
+      return { overview };
+    }
+
+    // Un alumno se ve a si mismo, no la lista de sus companeros ni sus claves.
+    return {
+      overview: {
+        ...overview,
+        roster: overview.roster
+          .filter((entry) => entry.student.linkedUserId === actor.userId)
+          .map(({ generatedCredential: _clave, ...entry }) => entry)
+      }
+    };
   }
 
   async listTeacherClassrooms(
-    request: ListTeacherClassroomsRequest
+    actor: InstitutionActor
   ): Promise<ListTeacherClassroomsResponse> {
     const classrooms = await this.classroomRepository.listClassroomsByTeacher(
-      request.teacherId
+      actor.tenant,
+      actor.userId
     );
     const items = await Promise.all(
-      classrooms.map((classroom) => this.resolveClassroomOverview(classroom.id))
+      classrooms.map((classroom) => this.resolveClassroomOverview(classroom))
     );
 
     return {
@@ -327,21 +377,51 @@ export class LearningApplicationService implements LearningServiceContract {
   }
 
   async importStudents(
-    request: ImportStudentsRequest
+    actor: InstitutionActor,
+    request: ImportStudentsRequest,
+    authorization?: string
   ): Promise<ImportStudentsResponse> {
-    const classroom = await this.ensureClassroom(request.classroomId);
+    const classroom = await this.ensureClassroom(actor, request.classroomId);
     const rows = parseStudentCsv(request.csvContent);
     const importedStudents: ClassroomRosterEntry[] = [];
 
     for (const row of rows) {
+      /* Quien ya estudia en la institucion se matricula con la cuenta que
+         tiene. Antes se intentaba crear otra y fallaba por correo repetido. */
+      const existing = row.email
+        ? await this.classroomRepository.findProfileByEmail(actor.tenant, row.email)
+        : null;
+
+      if (existing) {
+        const enrollment =
+          (await this.classroomRepository.findEnrollmentByClassroomAndStudent(
+            classroom.id,
+            existing.id
+          )) ??
+          (await this.classroomRepository.createEnrollment({
+            classroomId: classroom.id,
+            studentId: existing.id,
+            status: "invited"
+          }));
+
+        importedStudents.push({
+          classroomId: classroom.id,
+          student: existing,
+          enrollment
+        });
+        continue;
+      }
+
       const generatedCredential = buildGeneratedCredential(row.name);
       const email = row.email || buildSyntheticStudentEmail(row.name, classroom.classCode);
       const user = await this.classroomProvisioningClient.createStudentAccount({
         displayName: row.name,
         email,
-        credential: generatedCredential
+        credential: generatedCredential,
+        authorization
       });
       const profileRecord = await this.classroomRepository.ensureStudentProfile({
+        tenant: actor.tenant,
         name: row.name,
         email,
         gradeLevel: row.gradeLevel ?? classroom.gradeLevel,
@@ -370,9 +450,10 @@ export class LearningApplicationService implements LearningServiceContract {
   }
 
   async getClassroomStudents(
+    actor: InstitutionActor,
     request: GetClassroomStudentsRequest
   ): Promise<GetClassroomStudentsResponse> {
-    const classroom = await this.ensureClassroom(request.classroomId);
+    const classroom = await this.ensureClassroom(actor, request.classroomId);
     const students = await this.classroomRepository.listRoster(classroom.id);
 
     return {
@@ -382,9 +463,10 @@ export class LearningApplicationService implements LearningServiceContract {
   }
 
   async assignClassroomModules(
+    actor: InstitutionActor,
     request: AssignClassroomModulesRequest
   ): Promise<AssignClassroomModulesResponse> {
-    await this.ensureClassroom(request.classroomId);
+    await this.ensureClassroom(actor, request.classroomId);
     const classroom = await this.classroomRepository.updateAssignments(
       request.classroomId,
       {
@@ -397,9 +479,10 @@ export class LearningApplicationService implements LearningServiceContract {
   }
 
   async getClassroomModules(
+    actor: InstitutionActor,
     request: GetClassroomModulesRequest
   ): Promise<GetClassroomModulesResponse> {
-    const classroom = await this.ensureClassroom(request.classroomId);
+    const classroom = await this.ensureClassroom(actor, request.classroomId, "ver");
 
     return {
       classroom,
@@ -409,9 +492,10 @@ export class LearningApplicationService implements LearningServiceContract {
   }
 
   async createClassroomMeeting(
+    actor: InstitutionActor,
     request: CreateClassroomMeetingRequest
   ): Promise<CreateClassroomMeetingResponse> {
-    await this.ensureClassroom(request.classroomId);
+    await this.ensureClassroom(actor, request.classroomId);
     const meeting = await this.classroomRepository.createMeeting({
       classroomId: request.classroomId,
       provider: request.provider,
@@ -419,35 +503,38 @@ export class LearningApplicationService implements LearningServiceContract {
       description: request.description,
       scheduledAt: request.scheduledAt,
       meetingUrl: buildMeetingUrl(request.provider, request.classroomId),
-      createdByTeacherId: request.teacherId
+      createdByTeacherId: actor.userId
     });
 
     return { meeting };
   }
 
   async getClassroomMeeting(
+    actor: InstitutionActor,
     request: GetClassroomMeetingRequest
   ): Promise<GetClassroomMeetingResponse> {
+    await this.ensureClassroom(actor, request.classroomId, "ver");
     const meeting = await this.classroomRepository.getLatestMeeting(request.classroomId);
 
     return { meeting };
   }
 
   async getStudentClassroomWorkspace(
-    request: GetStudentClassroomWorkspaceRequest
+    actor: InstitutionActor
   ): Promise<GetStudentClassroomWorkspaceResponse> {
     const classrooms = await this.classroomRepository.listClassroomsByStudentUserId(
-      request.studentId
+      actor.tenant,
+      actor.userId
     );
     const workspaces = await Promise.all(
       classrooms.map(async (classroom) => {
         const roster = await this.classroomRepository.listRoster(classroom.id);
         const profile = roster.find(
-          (entry) => entry.student.linkedUserId === request.studentId
+          (entry) => entry.student.linkedUserId === actor.userId
         );
         const meeting = await this.classroomRepository.getLatestMeeting(classroom.id);
         const summary = await this.buildLearnerSnapshot(
-          request.studentId,
+          actor.userId,
           classroom.assignedLearningPathIds?.[0] ?? "learning-path-placeholder"
         );
 
@@ -458,7 +545,7 @@ export class LearningApplicationService implements LearningServiceContract {
             createdAt: new Date().toISOString(),
             updatedAt: new Date().toISOString(),
             classroomId: classroom.id,
-            studentId: profile?.student.id ?? request.studentId,
+            studentId: profile?.student.id ?? actor.userId,
             status: "pending"
           },
           assignedModuleIds: classroom.assignedModuleIds ?? [],
@@ -474,9 +561,11 @@ export class LearningApplicationService implements LearningServiceContract {
   }
 
   async getClassroomAnalytics(
+    actor: InstitutionActor,
     request: GetClassroomAnalyticsRequest
   ): Promise<GetClassroomAnalyticsResponse> {
-    const overview = await this.resolveClassroomOverview(request.classroomId);
+    const classroom = await this.ensureClassroom(actor, request.classroomId);
+    const overview = await this.resolveClassroomOverview(classroom);
     const learnerSummaries = await Promise.all(
       overview.roster
         .filter((entry) => entry.student.linkedUserId)
@@ -645,11 +734,10 @@ export class LearningApplicationService implements LearningServiceContract {
     };
   }
 
-  private async resolveClassroomOverview(classroomId: string): Promise<ClassroomOverview> {
-    const classroom = await this.ensureClassroom(classroomId);
+  private async resolveClassroomOverview(classroom: Classroom): Promise<ClassroomOverview> {
     const [roster, nextMeeting] = await Promise.all([
-      this.classroomRepository.listRoster(classroomId),
-      this.classroomRepository.getLatestMeeting(classroomId)
+      this.classroomRepository.listRoster(classroom.id),
+      this.classroomRepository.getLatestMeeting(classroom.id)
     ]);
 
     return {
@@ -661,16 +749,20 @@ export class LearningApplicationService implements LearningServiceContract {
     };
   }
 
-  async deleteClassroom(classroomId: string): Promise<{ deleted: true; classroomId: string }> {
-    await this.ensureClassroom(classroomId);
+  async deleteClassroom(
+    actor: InstitutionActor,
+    classroomId: string
+  ): Promise<{ deleted: true; classroomId: string }> {
+    await this.ensureClassroom(actor, classroomId);
     await this.classroomRepository.deleteClassroom(classroomId);
     return { deleted: true, classroomId };
   }
 
   async searchStudentUsers(
+    actor: InstitutionActor,
     query: string
   ): Promise<{ users: { id: string; displayName: string; email: string; primaryRole: string }[] }> {
-    const profiles = await this.classroomRepository.searchStudentProfiles(query);
+    const profiles = await this.classroomRepository.searchStudentProfiles(actor.tenant, query);
     return {
       users: profiles.map((p) => ({
         id: p.linkedUserId ?? p.id,
@@ -681,14 +773,64 @@ export class LearningApplicationService implements LearningServiceContract {
     };
   }
 
-  private async ensureClassroom(classroomId: string) {
-    const classroom = await this.classroomRepository.findClassroomById(classroomId);
+  private manages(actor: InstitutionActor, classroom: Classroom) {
+    return isAdministrator(actor) || classroom.teacherId === actor.userId;
+  }
 
-    if (!classroom) {
+  /**
+   * El aula, si es de su institucion y le corresponde.
+   *
+   * "gestionar" es su docente o direccion; "ver" incluye a los alumnos
+   * matriculados. Cuando no corresponde se responde "no existe" y no "no
+   * tienes permiso": confirmar que existe ya diria algo de otra academia.
+   */
+  private async ensureClassroom(
+    actor: InstitutionActor,
+    classroomId: string,
+    acceso: "gestionar" | "ver" = "gestionar"
+  ) {
+    const classroom = await this.classroomRepository.findClassroomById(
+      actor.tenant,
+      classroomId
+    );
+    const permitido =
+      classroom &&
+      (this.manages(actor, classroom) ||
+        (acceso === "ver" &&
+          (await this.classroomRepository.isStudentEnrolled(classroom.id, actor.userId))));
+
+    if (!classroom || !permitido) {
       throw new NotFoundError("Classroom was not found.");
     }
 
     return classroom;
+  }
+
+  /** Uno mismo, o el personal sobre alumnos de su institucion. */
+  private async ensureLearner(actor: InstitutionActor, learnerUserId: string) {
+    if (learnerUserId === actor.userId) {
+      return;
+    }
+
+    const conocido =
+      isStaff(actor) &&
+      ((await this.classroomRepository.findProfileByUserId(actor.tenant, learnerUserId)) !==
+        null ||
+        (await this.learningSessionRepository.hasSessions(actor.tenant, learnerUserId)));
+
+    if (!conocido) {
+      throw new NotFoundError("Learner was not found.");
+    }
+  }
+
+  private async ensureSession(actor: InstitutionActor, sessionId: string) {
+    const session = await this.learningSessionRepository.findById(actor.tenant, sessionId);
+
+    if (!session) {
+      throw new NotFoundError("Learning session was not found.");
+    }
+
+    await this.ensureLearner(actor, session.learnerUserId);
   }
 }
 
@@ -712,7 +854,8 @@ function buildGeneratedCredential(name: string) {
     .replace(/(^-|-$)/g, "")
     .slice(0, 10);
 
-  return `${slug || "student"}-${Math.random().toString(36).slice(2, 8)}`;
+  // Es una clave: sale del generador criptografico, no de Math.random.
+  return `${slug || "student"}-${randomBytes(4).toString("hex")}`;
 }
 
 function buildSyntheticStudentEmail(name: string, classCode: string) {

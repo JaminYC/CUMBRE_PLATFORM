@@ -1,4 +1,4 @@
-import { ValidationError } from "@cumbre/api-runtime";
+import { ValidationError, type InstitutionActor } from "@cumbre/api-runtime";
 import {
   createTutorInteraction,
   getTutorSession,
@@ -39,13 +39,15 @@ export class TutorService {
   ) {}
 
   async startSession(
+    actor: InstitutionActor,
     request: StartTutorSessionRequest,
     autorizacion?: string
   ): Promise<StartTutorSessionResponse> {
+    request = { ...request, learnerUserId: actor.userId };
     this.exigirIdentificadores(request, "iniciar una sesión de tutor");
 
     const context = await this.armarContexto({
-      learnerUserId: request.learnerUserId,
+      actor,
       topicId: request.topicId!,
       lessonId: request.lessonId!,
       learningPathId: request.learningPathId,
@@ -56,29 +58,36 @@ export class TutorService {
   }
 
   async getSession(
+    actor: InstitutionActor,
     request: GetTutorSessionRequest
   ): Promise<GetTutorSessionResponse> {
+    request = { ...request, learnerUserId: actor.userId };
     this.exigirIdentificadores(request, "consultar una sesión de tutor");
     return getTutorSession(request);
   }
 
   async respond(
+    actor: InstitutionActor,
     request: CreateTutorInteractionRequest,
     autorizacion?: string
   ): Promise<CreateTutorInteractionResponse> {
-    const context = await this.contextoDeInteraccion(request, autorizacion);
+    request = { ...request, learnerUserId: actor.userId };
+    const context = await this.contextoDeInteraccion(actor, request, autorizacion);
     return createTutorInteraction(request, context);
   }
 
   async *respondStream(
+    actor: InstitutionActor,
     request: CreateTutorInteractionRequest,
     autorizacion?: string
   ) {
-    const context = await this.contextoDeInteraccion(request, autorizacion);
+    request = { ...request, learnerUserId: actor.userId };
+    const context = await this.contextoDeInteraccion(actor, request, autorizacion);
     yield* streamTutorInteraction(request, context);
   }
 
   private async contextoDeInteraccion(
+    actor: InstitutionActor,
     request: CreateTutorInteractionRequest,
     autorizacion?: string
   ) {
@@ -93,7 +102,7 @@ export class TutorService {
     }
 
     return this.armarContexto({
-      learnerUserId: request.learnerUserId,
+      actor,
       topicId: request.topicId,
       lessonId: request.lessonId,
       learningPathId: request.learningPathId,
@@ -112,7 +121,7 @@ export class TutorService {
    * de la leccion: hay que tenerlos antes.
    */
   private async armarContexto(input: {
-    learnerUserId: string;
+    actor: InstitutionActor;
     topicId: string;
     lessonId: string;
     learningPathId?: string;
@@ -134,8 +143,8 @@ export class TutorService {
               .then((respuesta) => respuesta.learningPath)
           : Promise.resolve(undefined),
         this.contentClient.listLessons(input.topicId, input.autorizacion),
-        this.learningService.getLearningProgress({
-          learnerUserId: input.learnerUserId,
+        this.learningService.getLearningProgress(input.actor, {
+          learnerUserId: input.actor.userId,
           learningPathId: input.learningPathId
         }),
         this.knowledgeClient.getLessonKnowledge(

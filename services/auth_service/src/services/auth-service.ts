@@ -1,6 +1,7 @@
 import { randomBytes } from "node:crypto";
 import {
   DomainError,
+  ForbiddenError,
   NotFoundError,
   UnauthorizedError
 } from "@cumbre/api-runtime";
@@ -36,6 +37,15 @@ import type { Logger } from "../utils/logger.js";
 /** Vigencia del enlace de recuperación. Corto a propósito. */
 const MINUTOS_VIGENCIA_REINICIO = 30;
 
+/**
+ * La unica institucion con registro abierto. En las demas las cuentas y los
+ * roles los da Direccion, asi que nadie puede crearse una ni subirse el rol.
+ */
+const INSTITUCION_ABIERTA = "cumbre";
+
+/** Lo que alguien puede elegir al registrarse solo. */
+const ROLES_DE_REGISTRO: UserRole[] = ["student", "teacher"];
+
 export class AuthApplicationService implements AuthServiceContract {
   private readonly throttle = new LoginThrottle();
 
@@ -49,6 +59,12 @@ export class AuthApplicationService implements AuthServiceContract {
   async signup(
     request: AuthSignupRequest
   ): Promise<AuthSignupResponse> {
+    /* Esta ruta es publica. Sin este limite, cualquiera podia pedir
+       `requestedRole: "administrator"` y quedar como direccion. */
+    if (request.requestedRole && !ROLES_DE_REGISTRO.includes(request.requestedRole)) {
+      throw new ForbiddenError("Ese rol no se puede elegir al registrarse.");
+    }
+
     const existingUser = await this.userRepository.findByEmail(request.email);
 
     if (existingUser) {
@@ -59,7 +75,14 @@ export class AuthApplicationService implements AuthServiceContract {
       );
     }
 
-    const user = await this.userRepository.create(request);
+    /* Campo por campo: pasar la peticion entera dejaria colar un `tenant`. */
+    const user = await this.userRepository.create({
+      displayName: request.displayName,
+      email: request.email,
+      credential: request.credential,
+      requestedRole: request.requestedRole,
+      tenant: INSTITUCION_ABIERTA
+    });
     const session = await this.issueSession(user);
 
     this.logger.info("Created auth user record", {
@@ -119,6 +142,16 @@ export class AuthApplicationService implements AuthServiceContract {
     }
 
     this.throttle.registrarExito(request.identifier);
+
+    /* Despues de comprobar la clave y no antes: decirlo sin ella revelaria
+       que la cuenta existe. */
+    if (record.status === "suspended") {
+      throw new DomainError(
+        "Esta cuenta está suspendida. Comunícate con tu institución.",
+        "ACCOUNT_SUSPENDED",
+        403
+      );
+    }
 
     const user = toDomainUser(record);
 
@@ -197,11 +230,16 @@ export class AuthApplicationService implements AuthServiceContract {
   }
 
   async getCurrentUser(
-    request: GetCurrentUserRequest
+    request: GetCurrentUserRequest,
+    solicitanteId?: string
   ): Promise<GetCurrentUserResponse> {
-    const record = request.userId
-      ? await this.userRepository.findRecordById(request.userId)
-      : await this.userRepository.findFirstRecord();
+    /* Sin `userId` es uno mismo. Antes devolvia la primera cuenta de la
+       tabla, y con `userId` la de cualquiera, de cualquier academia. */
+    const objetivoId = request.userId ?? solicitanteId;
+    const record =
+      objetivoId && (await this.puedeVerCuenta(solicitanteId, objetivoId))
+        ? await this.userRepository.findRecordById(objetivoId)
+        : null;
 
     if (!record) {
       throw new NotFoundError("No auth user record was found.");
@@ -211,6 +249,29 @@ export class AuthApplicationService implements AuthServiceContract {
       user: toDomainUser(record),
       profiles: this.buildProfiles(record)
     };
+  }
+
+  /** Uno mismo, o direccion sobre las cuentas de su institucion. */
+  private async puedeVerCuenta(solicitanteId: string | undefined, objetivoId: string) {
+    if (!solicitanteId) {
+      return false;
+    }
+
+    if (solicitanteId === objetivoId) {
+      return true;
+    }
+
+    const [solicitante, objetivo] = await Promise.all([
+      this.userRepository.findRecordById(solicitanteId),
+      this.userRepository.findRecordById(objetivoId)
+    ]);
+
+    return Boolean(
+      solicitante &&
+        objetivo &&
+        solicitante.roles.includes("administrator") &&
+        solicitante.tenant === objetivo.tenant
+    );
   }
 
   async setUserRole(accessToken: string, role: string): Promise<void> {
@@ -226,6 +287,18 @@ export class AuthApplicationService implements AuthServiceContract {
 
     if (record.accessTokenExpiresAt.getTime() <= Date.now()) {
       throw new UnauthorizedError("The access token has expired.");
+    }
+
+    /* Elegir rol es parte del registro abierto. En una academia seria un
+       alumno nombrandose docente y viendo a sus companeros. */
+    const cuenta = await this.userRepository.findRecordById(record.userId);
+
+    if (
+      !cuenta ||
+      cuenta.tenant !== INSTITUCION_ABIERTA ||
+      !ROLES_DE_REGISTRO.includes(cuenta.primaryRole as UserRole)
+    ) {
+      throw new ForbiddenError("El rol de esta cuenta lo asigna la institución.");
     }
 
     await this.userRepository.updatePrimaryRole(record.userId, role as "student" | "teacher");
@@ -248,7 +321,7 @@ export class AuthApplicationService implements AuthServiceContract {
 
     const userRecord = await this.userRepository.findRecordById(record.userId);
 
-    if (!userRecord) {
+    if (!userRecord || userRecord.status === "suspended") {
       throw new UnauthorizedError("The session user could not be resolved.");
     }
 
@@ -302,12 +375,22 @@ export class AuthApplicationService implements AuthServiceContract {
     solicitanteId: string,
     datos: { displayName: string; email: string; credential: string; requestedRole?: UserRole }
   ) {
-    const tenant = await this.userRepository.obtenerTenant(solicitanteId);
+    const solicitante = await this.userRepository.findRecordById(solicitanteId);
 
-    if (!tenant) {
+    if (!solicitante) {
       throw new NotFoundError("La cuenta no existe.");
     }
 
+    /* El docente da de alta alumnos al importar su aula. Crear docentes o
+       direccion es solo de direccion. */
+    if (
+      !solicitante.roles.includes("administrator") &&
+      (datos.requestedRole ?? "student") !== "student"
+    ) {
+      throw new ForbiddenError("Solo dirección puede crear cuentas con ese rol.");
+    }
+
+    const { tenant } = solicitante;
     const existente = await this.userRepository.findByEmail(datos.email);
 
     if (existente) {
@@ -466,8 +549,18 @@ export class AuthApplicationService implements AuthServiceContract {
       expiraEn: expiraEn.toISOString()
     });
 
-    // TODO(correo): cuando haya proveedor configurado, enviar el enlace acá
-    // y dejar de devolver el token.
+    /* Este servicio se ve desde internet. Devolver el token aqui era dejar
+       que cualquiera cambiara la clave de cualquier correo. En produccion
+       queda solo en el registro del servidor, que lee quien opera.
+       TODO(correo): cuando haya proveedor, enviarlo y dejar de registrarlo. */
+    if (this.config.nodeEnv === "production") {
+      this.logger.info("Enlace de recuperación pendiente de entregar", {
+        userId: record.id,
+        ruta: `/restablecer?token=${token}`
+      });
+      return { enviado: true };
+    }
+
     return {
       enviado: true,
       token,

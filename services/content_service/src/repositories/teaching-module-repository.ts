@@ -6,6 +6,7 @@ export class TeachingModuleRepository {
   constructor(private readonly prisma: PrismaClient) {}
 
   async create(input: {
+    tenant: string;
     teacherId: string;
     materialId?: string;
     title: string;
@@ -19,6 +20,7 @@ export class TeachingModuleRepository {
     const record = await this.prisma.teachingModuleRecord.create({
       data: {
         id: randomUUID(),
+        tenant: input.tenant,
         teacherId: input.teacherId,
         materialId: input.materialId,
         title: input.title,
@@ -34,9 +36,10 @@ export class TeachingModuleRepository {
     return toDomainTeachingModule(record);
   }
 
-  async list(teacherId?: string) {
+  async list(tenant: string, teacherId?: string) {
     const records = await this.prisma.teachingModuleRecord.findMany({
       where: {
+        tenant,
         teacherId: teacherId ?? undefined
       },
       orderBy: { createdAt: "desc" }
@@ -45,9 +48,9 @@ export class TeachingModuleRepository {
     return records.map(toDomainTeachingModule);
   }
 
-  async findById(id: string) {
-    const record = await this.prisma.teachingModuleRecord.findUnique({
-      where: { id }
+  async findById(tenant: string, id: string) {
+    const record = await this.prisma.teachingModuleRecord.findFirst({
+      where: { id, tenant }
     });
 
     return record ? toDomainTeachingModule(record) : null;

@@ -5082,6 +5082,7 @@ export namespace Prisma {
 
   export type TeachingMaterialRecordMinAggregateOutputType = {
     id: string | null
+    tenant: string | null
     createdAt: Date | null
     updatedAt: Date | null
     teacherId: string | null
@@ -5095,6 +5096,7 @@ export namespace Prisma {
 
   export type TeachingMaterialRecordMaxAggregateOutputType = {
     id: string | null
+    tenant: string | null
     createdAt: Date | null
     updatedAt: Date | null
     teacherId: string | null
@@ -5108,6 +5110,7 @@ export namespace Prisma {
 
   export type TeachingMaterialRecordCountAggregateOutputType = {
     id: number
+    tenant: number
     createdAt: number
     updatedAt: number
     metadata: number
@@ -5125,6 +5128,7 @@ export namespace Prisma {
 
   export type TeachingMaterialRecordMinAggregateInputType = {
     id?: true
+    tenant?: true
     createdAt?: true
     updatedAt?: true
     teacherId?: true
@@ -5138,6 +5142,7 @@ export namespace Prisma {
 
   export type TeachingMaterialRecordMaxAggregateInputType = {
     id?: true
+    tenant?: true
     createdAt?: true
     updatedAt?: true
     teacherId?: true
@@ -5151,6 +5156,7 @@ export namespace Prisma {
 
   export type TeachingMaterialRecordCountAggregateInputType = {
     id?: true
+    tenant?: true
     createdAt?: true
     updatedAt?: true
     metadata?: true
@@ -5239,6 +5245,7 @@ export namespace Prisma {
 
   export type TeachingMaterialRecordGroupByOutputType = {
     id: string
+    tenant: string
     createdAt: Date
     updatedAt: Date
     metadata: JsonValue | null
@@ -5271,6 +5278,7 @@ export namespace Prisma {
 
   export type TeachingMaterialRecordSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenant?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     metadata?: boolean
@@ -5286,6 +5294,7 @@ export namespace Prisma {
 
   export type TeachingMaterialRecordSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenant?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     metadata?: boolean
@@ -5301,6 +5310,7 @@ export namespace Prisma {
 
   export type TeachingMaterialRecordSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenant?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     metadata?: boolean
@@ -5316,6 +5326,7 @@ export namespace Prisma {
 
   export type TeachingMaterialRecordSelectScalar = {
     id?: boolean
+    tenant?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     metadata?: boolean
@@ -5329,13 +5340,17 @@ export namespace Prisma {
     sourceUrl?: boolean
   }
 
-  export type TeachingMaterialRecordOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "metadata" | "teacherId" | "fileName" | "mimeType" | "materialKind" | "status" | "parsedText" | "parsedStructure" | "sourceUrl", ExtArgs["result"]["teachingMaterialRecord"]>
+  export type TeachingMaterialRecordOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant" | "createdAt" | "updatedAt" | "metadata" | "teacherId" | "fileName" | "mimeType" | "materialKind" | "status" | "parsedText" | "parsedStructure" | "sourceUrl", ExtArgs["result"]["teachingMaterialRecord"]>
 
   export type $TeachingMaterialRecordPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "TeachingMaterialRecord"
     objects: {}
     scalars: $Extensions.GetPayloadResult<{
       id: string
+      /**
+       * Institucion duena del registro (mismo valor que auth_users.tenant).
+       */
+      tenant: string
       createdAt: Date
       updatedAt: Date
       metadata: Prisma.JsonValue | null
@@ -5771,6 +5786,7 @@ export namespace Prisma {
    */
   interface TeachingMaterialRecordFieldRefs {
     readonly id: FieldRef<"TeachingMaterialRecord", 'String'>
+    readonly tenant: FieldRef<"TeachingMaterialRecord", 'String'>
     readonly createdAt: FieldRef<"TeachingMaterialRecord", 'DateTime'>
     readonly updatedAt: FieldRef<"TeachingMaterialRecord", 'DateTime'>
     readonly metadata: FieldRef<"TeachingMaterialRecord", 'Json'>
@@ -6160,6 +6176,7 @@ export namespace Prisma {
 
   export type TeachingModuleRecordMinAggregateOutputType = {
     id: string | null
+    tenant: string | null
     createdAt: Date | null
     updatedAt: Date | null
     teacherId: string | null
@@ -6171,6 +6188,7 @@ export namespace Prisma {
 
   export type TeachingModuleRecordMaxAggregateOutputType = {
     id: string | null
+    tenant: string | null
     createdAt: Date | null
     updatedAt: Date | null
     teacherId: string | null
@@ -6182,6 +6200,7 @@ export namespace Prisma {
 
   export type TeachingModuleRecordCountAggregateOutputType = {
     id: number
+    tenant: number
     createdAt: number
     updatedAt: number
     metadata: number
@@ -6200,6 +6219,7 @@ export namespace Prisma {
 
   export type TeachingModuleRecordMinAggregateInputType = {
     id?: true
+    tenant?: true
     createdAt?: true
     updatedAt?: true
     teacherId?: true
@@ -6211,6 +6231,7 @@ export namespace Prisma {
 
   export type TeachingModuleRecordMaxAggregateInputType = {
     id?: true
+    tenant?: true
     createdAt?: true
     updatedAt?: true
     teacherId?: true
@@ -6222,6 +6243,7 @@ export namespace Prisma {
 
   export type TeachingModuleRecordCountAggregateInputType = {
     id?: true
+    tenant?: true
     createdAt?: true
     updatedAt?: true
     metadata?: true
@@ -6311,6 +6333,7 @@ export namespace Prisma {
 
   export type TeachingModuleRecordGroupByOutputType = {
     id: string
+    tenant: string
     createdAt: Date
     updatedAt: Date
     metadata: JsonValue | null
@@ -6344,6 +6367,7 @@ export namespace Prisma {
 
   export type TeachingModuleRecordSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenant?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     metadata?: boolean
@@ -6360,6 +6384,7 @@ export namespace Prisma {
 
   export type TeachingModuleRecordSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenant?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     metadata?: boolean
@@ -6376,6 +6401,7 @@ export namespace Prisma {
 
   export type TeachingModuleRecordSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenant?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     metadata?: boolean
@@ -6392,6 +6418,7 @@ export namespace Prisma {
 
   export type TeachingModuleRecordSelectScalar = {
     id?: boolean
+    tenant?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     metadata?: boolean
@@ -6406,13 +6433,17 @@ export namespace Prisma {
     suggestedTopicTitles?: boolean
   }
 
-  export type TeachingModuleRecordOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "metadata" | "teacherId" | "materialId" | "title" | "summary" | "status" | "conceptNodeIds" | "lessonIds" | "sections" | "suggestedTopicTitles", ExtArgs["result"]["teachingModuleRecord"]>
+  export type TeachingModuleRecordOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant" | "createdAt" | "updatedAt" | "metadata" | "teacherId" | "materialId" | "title" | "summary" | "status" | "conceptNodeIds" | "lessonIds" | "sections" | "suggestedTopicTitles", ExtArgs["result"]["teachingModuleRecord"]>
 
   export type $TeachingModuleRecordPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "TeachingModuleRecord"
     objects: {}
     scalars: $Extensions.GetPayloadResult<{
       id: string
+      /**
+       * Institucion duena del registro (mismo valor que auth_users.tenant).
+       */
+      tenant: string
       createdAt: Date
       updatedAt: Date
       metadata: Prisma.JsonValue | null
@@ -6849,6 +6880,7 @@ export namespace Prisma {
    */
   interface TeachingModuleRecordFieldRefs {
     readonly id: FieldRef<"TeachingModuleRecord", 'String'>
+    readonly tenant: FieldRef<"TeachingModuleRecord", 'String'>
     readonly createdAt: FieldRef<"TeachingModuleRecord", 'DateTime'>
     readonly updatedAt: FieldRef<"TeachingModuleRecord", 'DateTime'>
     readonly metadata: FieldRef<"TeachingModuleRecord", 'Json'>
@@ -7239,6 +7271,7 @@ export namespace Prisma {
 
   export type TeachingQuizRecordMinAggregateOutputType = {
     id: string | null
+    tenant: string | null
     createdAt: Date | null
     updatedAt: Date | null
     teacherId: string | null
@@ -7250,6 +7283,7 @@ export namespace Prisma {
 
   export type TeachingQuizRecordMaxAggregateOutputType = {
     id: string | null
+    tenant: string | null
     createdAt: Date | null
     updatedAt: Date | null
     teacherId: string | null
@@ -7261,6 +7295,7 @@ export namespace Prisma {
 
   export type TeachingQuizRecordCountAggregateOutputType = {
     id: number
+    tenant: number
     createdAt: number
     updatedAt: number
     metadata: number
@@ -7276,6 +7311,7 @@ export namespace Prisma {
 
   export type TeachingQuizRecordMinAggregateInputType = {
     id?: true
+    tenant?: true
     createdAt?: true
     updatedAt?: true
     teacherId?: true
@@ -7287,6 +7323,7 @@ export namespace Prisma {
 
   export type TeachingQuizRecordMaxAggregateInputType = {
     id?: true
+    tenant?: true
     createdAt?: true
     updatedAt?: true
     teacherId?: true
@@ -7298,6 +7335,7 @@ export namespace Prisma {
 
   export type TeachingQuizRecordCountAggregateInputType = {
     id?: true
+    tenant?: true
     createdAt?: true
     updatedAt?: true
     metadata?: true
@@ -7384,6 +7422,7 @@ export namespace Prisma {
 
   export type TeachingQuizRecordGroupByOutputType = {
     id: string
+    tenant: string
     createdAt: Date
     updatedAt: Date
     metadata: JsonValue | null
@@ -7414,6 +7453,7 @@ export namespace Prisma {
 
   export type TeachingQuizRecordSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenant?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     metadata?: boolean
@@ -7427,6 +7467,7 @@ export namespace Prisma {
 
   export type TeachingQuizRecordSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenant?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     metadata?: boolean
@@ -7440,6 +7481,7 @@ export namespace Prisma {
 
   export type TeachingQuizRecordSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenant?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     metadata?: boolean
@@ -7453,6 +7495,7 @@ export namespace Prisma {
 
   export type TeachingQuizRecordSelectScalar = {
     id?: boolean
+    tenant?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     metadata?: boolean
@@ -7464,13 +7507,17 @@ export namespace Prisma {
     questions?: boolean
   }
 
-  export type TeachingQuizRecordOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "metadata" | "teacherId" | "moduleId" | "lessonId" | "title" | "summary" | "questions", ExtArgs["result"]["teachingQuizRecord"]>
+  export type TeachingQuizRecordOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant" | "createdAt" | "updatedAt" | "metadata" | "teacherId" | "moduleId" | "lessonId" | "title" | "summary" | "questions", ExtArgs["result"]["teachingQuizRecord"]>
 
   export type $TeachingQuizRecordPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "TeachingQuizRecord"
     objects: {}
     scalars: $Extensions.GetPayloadResult<{
       id: string
+      /**
+       * Institucion duena del registro (mismo valor que auth_users.tenant).
+       */
+      tenant: string
       createdAt: Date
       updatedAt: Date
       metadata: Prisma.JsonValue | null
@@ -7904,6 +7951,7 @@ export namespace Prisma {
    */
   interface TeachingQuizRecordFieldRefs {
     readonly id: FieldRef<"TeachingQuizRecord", 'String'>
+    readonly tenant: FieldRef<"TeachingQuizRecord", 'String'>
     readonly createdAt: FieldRef<"TeachingQuizRecord", 'DateTime'>
     readonly updatedAt: FieldRef<"TeachingQuizRecord", 'DateTime'>
     readonly metadata: FieldRef<"TeachingQuizRecord", 'Json'>
@@ -8301,6 +8349,7 @@ export namespace Prisma {
 
   export type StudentAttemptRecordMinAggregateOutputType = {
     id: string | null
+    tenant: string | null
     createdAt: Date | null
     updatedAt: Date | null
     studentId: string | null
@@ -8313,6 +8362,7 @@ export namespace Prisma {
 
   export type StudentAttemptRecordMaxAggregateOutputType = {
     id: string | null
+    tenant: string | null
     createdAt: Date | null
     updatedAt: Date | null
     studentId: string | null
@@ -8325,6 +8375,7 @@ export namespace Prisma {
 
   export type StudentAttemptRecordCountAggregateOutputType = {
     id: number
+    tenant: number
     createdAt: number
     updatedAt: number
     metadata: number
@@ -8349,6 +8400,7 @@ export namespace Prisma {
 
   export type StudentAttemptRecordMinAggregateInputType = {
     id?: true
+    tenant?: true
     createdAt?: true
     updatedAt?: true
     studentId?: true
@@ -8361,6 +8413,7 @@ export namespace Prisma {
 
   export type StudentAttemptRecordMaxAggregateInputType = {
     id?: true
+    tenant?: true
     createdAt?: true
     updatedAt?: true
     studentId?: true
@@ -8373,6 +8426,7 @@ export namespace Prisma {
 
   export type StudentAttemptRecordCountAggregateInputType = {
     id?: true
+    tenant?: true
     createdAt?: true
     updatedAt?: true
     metadata?: true
@@ -8474,6 +8528,7 @@ export namespace Prisma {
 
   export type StudentAttemptRecordGroupByOutputType = {
     id: string
+    tenant: string
     createdAt: Date
     updatedAt: Date
     metadata: JsonValue | null
@@ -8507,6 +8562,7 @@ export namespace Prisma {
 
   export type StudentAttemptRecordSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenant?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     metadata?: boolean
@@ -8521,6 +8577,7 @@ export namespace Prisma {
 
   export type StudentAttemptRecordSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenant?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     metadata?: boolean
@@ -8535,6 +8592,7 @@ export namespace Prisma {
 
   export type StudentAttemptRecordSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenant?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     metadata?: boolean
@@ -8549,6 +8607,7 @@ export namespace Prisma {
 
   export type StudentAttemptRecordSelectScalar = {
     id?: boolean
+    tenant?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     metadata?: boolean
@@ -8561,13 +8620,17 @@ export namespace Prisma {
     teacherVerified?: boolean
   }
 
-  export type StudentAttemptRecordOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "metadata" | "studentId" | "classroomId" | "quizId" | "source" | "score" | "answers" | "teacherVerified", ExtArgs["result"]["studentAttemptRecord"]>
+  export type StudentAttemptRecordOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant" | "createdAt" | "updatedAt" | "metadata" | "studentId" | "classroomId" | "quizId" | "source" | "score" | "answers" | "teacherVerified", ExtArgs["result"]["studentAttemptRecord"]>
 
   export type $StudentAttemptRecordPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "StudentAttemptRecord"
     objects: {}
     scalars: $Extensions.GetPayloadResult<{
       id: string
+      /**
+       * Institucion duena del registro (mismo valor que auth_users.tenant).
+       */
+      tenant: string
       createdAt: Date
       updatedAt: Date
       metadata: Prisma.JsonValue | null
@@ -9002,6 +9065,7 @@ export namespace Prisma {
    */
   interface StudentAttemptRecordFieldRefs {
     readonly id: FieldRef<"StudentAttemptRecord", 'String'>
+    readonly tenant: FieldRef<"StudentAttemptRecord", 'String'>
     readonly createdAt: FieldRef<"StudentAttemptRecord", 'DateTime'>
     readonly updatedAt: FieldRef<"StudentAttemptRecord", 'DateTime'>
     readonly metadata: FieldRef<"StudentAttemptRecord", 'Json'>
@@ -11586,6 +11650,7 @@ export namespace Prisma {
 
   export const TeachingMaterialRecordScalarFieldEnum: {
     id: 'id',
+    tenant: 'tenant',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt',
     metadata: 'metadata',
@@ -11604,6 +11669,7 @@ export namespace Prisma {
 
   export const TeachingModuleRecordScalarFieldEnum: {
     id: 'id',
+    tenant: 'tenant',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt',
     metadata: 'metadata',
@@ -11623,6 +11689,7 @@ export namespace Prisma {
 
   export const TeachingQuizRecordScalarFieldEnum: {
     id: 'id',
+    tenant: 'tenant',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt',
     metadata: 'metadata',
@@ -11639,6 +11706,7 @@ export namespace Prisma {
 
   export const StudentAttemptRecordScalarFieldEnum: {
     id: 'id',
+    tenant: 'tenant',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt',
     metadata: 'metadata',
@@ -12117,6 +12185,7 @@ export namespace Prisma {
     OR?: TeachingMaterialRecordWhereInput[]
     NOT?: TeachingMaterialRecordWhereInput | TeachingMaterialRecordWhereInput[]
     id?: StringFilter<"TeachingMaterialRecord"> | string
+    tenant?: StringFilter<"TeachingMaterialRecord"> | string
     createdAt?: DateTimeFilter<"TeachingMaterialRecord"> | Date | string
     updatedAt?: DateTimeFilter<"TeachingMaterialRecord"> | Date | string
     metadata?: JsonNullableFilter<"TeachingMaterialRecord">
@@ -12132,6 +12201,7 @@ export namespace Prisma {
 
   export type TeachingMaterialRecordOrderByWithRelationInput = {
     id?: SortOrder
+    tenant?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     metadata?: SortOrderInput | SortOrder
@@ -12150,6 +12220,7 @@ export namespace Prisma {
     AND?: TeachingMaterialRecordWhereInput | TeachingMaterialRecordWhereInput[]
     OR?: TeachingMaterialRecordWhereInput[]
     NOT?: TeachingMaterialRecordWhereInput | TeachingMaterialRecordWhereInput[]
+    tenant?: StringFilter<"TeachingMaterialRecord"> | string
     createdAt?: DateTimeFilter<"TeachingMaterialRecord"> | Date | string
     updatedAt?: DateTimeFilter<"TeachingMaterialRecord"> | Date | string
     metadata?: JsonNullableFilter<"TeachingMaterialRecord">
@@ -12165,6 +12236,7 @@ export namespace Prisma {
 
   export type TeachingMaterialRecordOrderByWithAggregationInput = {
     id?: SortOrder
+    tenant?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     metadata?: SortOrderInput | SortOrder
@@ -12186,6 +12258,7 @@ export namespace Prisma {
     OR?: TeachingMaterialRecordScalarWhereWithAggregatesInput[]
     NOT?: TeachingMaterialRecordScalarWhereWithAggregatesInput | TeachingMaterialRecordScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"TeachingMaterialRecord"> | string
+    tenant?: StringWithAggregatesFilter<"TeachingMaterialRecord"> | string
     createdAt?: DateTimeWithAggregatesFilter<"TeachingMaterialRecord"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"TeachingMaterialRecord"> | Date | string
     metadata?: JsonNullableWithAggregatesFilter<"TeachingMaterialRecord">
@@ -12204,6 +12277,7 @@ export namespace Prisma {
     OR?: TeachingModuleRecordWhereInput[]
     NOT?: TeachingModuleRecordWhereInput | TeachingModuleRecordWhereInput[]
     id?: StringFilter<"TeachingModuleRecord"> | string
+    tenant?: StringFilter<"TeachingModuleRecord"> | string
     createdAt?: DateTimeFilter<"TeachingModuleRecord"> | Date | string
     updatedAt?: DateTimeFilter<"TeachingModuleRecord"> | Date | string
     metadata?: JsonNullableFilter<"TeachingModuleRecord">
@@ -12220,6 +12294,7 @@ export namespace Prisma {
 
   export type TeachingModuleRecordOrderByWithRelationInput = {
     id?: SortOrder
+    tenant?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     metadata?: SortOrderInput | SortOrder
@@ -12239,6 +12314,7 @@ export namespace Prisma {
     AND?: TeachingModuleRecordWhereInput | TeachingModuleRecordWhereInput[]
     OR?: TeachingModuleRecordWhereInput[]
     NOT?: TeachingModuleRecordWhereInput | TeachingModuleRecordWhereInput[]
+    tenant?: StringFilter<"TeachingModuleRecord"> | string
     createdAt?: DateTimeFilter<"TeachingModuleRecord"> | Date | string
     updatedAt?: DateTimeFilter<"TeachingModuleRecord"> | Date | string
     metadata?: JsonNullableFilter<"TeachingModuleRecord">
@@ -12255,6 +12331,7 @@ export namespace Prisma {
 
   export type TeachingModuleRecordOrderByWithAggregationInput = {
     id?: SortOrder
+    tenant?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     metadata?: SortOrderInput | SortOrder
@@ -12277,6 +12354,7 @@ export namespace Prisma {
     OR?: TeachingModuleRecordScalarWhereWithAggregatesInput[]
     NOT?: TeachingModuleRecordScalarWhereWithAggregatesInput | TeachingModuleRecordScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"TeachingModuleRecord"> | string
+    tenant?: StringWithAggregatesFilter<"TeachingModuleRecord"> | string
     createdAt?: DateTimeWithAggregatesFilter<"TeachingModuleRecord"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"TeachingModuleRecord"> | Date | string
     metadata?: JsonNullableWithAggregatesFilter<"TeachingModuleRecord">
@@ -12296,6 +12374,7 @@ export namespace Prisma {
     OR?: TeachingQuizRecordWhereInput[]
     NOT?: TeachingQuizRecordWhereInput | TeachingQuizRecordWhereInput[]
     id?: StringFilter<"TeachingQuizRecord"> | string
+    tenant?: StringFilter<"TeachingQuizRecord"> | string
     createdAt?: DateTimeFilter<"TeachingQuizRecord"> | Date | string
     updatedAt?: DateTimeFilter<"TeachingQuizRecord"> | Date | string
     metadata?: JsonNullableFilter<"TeachingQuizRecord">
@@ -12309,6 +12388,7 @@ export namespace Prisma {
 
   export type TeachingQuizRecordOrderByWithRelationInput = {
     id?: SortOrder
+    tenant?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     metadata?: SortOrderInput | SortOrder
@@ -12325,6 +12405,7 @@ export namespace Prisma {
     AND?: TeachingQuizRecordWhereInput | TeachingQuizRecordWhereInput[]
     OR?: TeachingQuizRecordWhereInput[]
     NOT?: TeachingQuizRecordWhereInput | TeachingQuizRecordWhereInput[]
+    tenant?: StringFilter<"TeachingQuizRecord"> | string
     createdAt?: DateTimeFilter<"TeachingQuizRecord"> | Date | string
     updatedAt?: DateTimeFilter<"TeachingQuizRecord"> | Date | string
     metadata?: JsonNullableFilter<"TeachingQuizRecord">
@@ -12338,6 +12419,7 @@ export namespace Prisma {
 
   export type TeachingQuizRecordOrderByWithAggregationInput = {
     id?: SortOrder
+    tenant?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     metadata?: SortOrderInput | SortOrder
@@ -12357,6 +12439,7 @@ export namespace Prisma {
     OR?: TeachingQuizRecordScalarWhereWithAggregatesInput[]
     NOT?: TeachingQuizRecordScalarWhereWithAggregatesInput | TeachingQuizRecordScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"TeachingQuizRecord"> | string
+    tenant?: StringWithAggregatesFilter<"TeachingQuizRecord"> | string
     createdAt?: DateTimeWithAggregatesFilter<"TeachingQuizRecord"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"TeachingQuizRecord"> | Date | string
     metadata?: JsonNullableWithAggregatesFilter<"TeachingQuizRecord">
@@ -12373,6 +12456,7 @@ export namespace Prisma {
     OR?: StudentAttemptRecordWhereInput[]
     NOT?: StudentAttemptRecordWhereInput | StudentAttemptRecordWhereInput[]
     id?: StringFilter<"StudentAttemptRecord"> | string
+    tenant?: StringFilter<"StudentAttemptRecord"> | string
     createdAt?: DateTimeFilter<"StudentAttemptRecord"> | Date | string
     updatedAt?: DateTimeFilter<"StudentAttemptRecord"> | Date | string
     metadata?: JsonNullableFilter<"StudentAttemptRecord">
@@ -12387,6 +12471,7 @@ export namespace Prisma {
 
   export type StudentAttemptRecordOrderByWithRelationInput = {
     id?: SortOrder
+    tenant?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     metadata?: SortOrderInput | SortOrder
@@ -12404,6 +12489,7 @@ export namespace Prisma {
     AND?: StudentAttemptRecordWhereInput | StudentAttemptRecordWhereInput[]
     OR?: StudentAttemptRecordWhereInput[]
     NOT?: StudentAttemptRecordWhereInput | StudentAttemptRecordWhereInput[]
+    tenant?: StringFilter<"StudentAttemptRecord"> | string
     createdAt?: DateTimeFilter<"StudentAttemptRecord"> | Date | string
     updatedAt?: DateTimeFilter<"StudentAttemptRecord"> | Date | string
     metadata?: JsonNullableFilter<"StudentAttemptRecord">
@@ -12418,6 +12504,7 @@ export namespace Prisma {
 
   export type StudentAttemptRecordOrderByWithAggregationInput = {
     id?: SortOrder
+    tenant?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     metadata?: SortOrderInput | SortOrder
@@ -12440,6 +12527,7 @@ export namespace Prisma {
     OR?: StudentAttemptRecordScalarWhereWithAggregatesInput[]
     NOT?: StudentAttemptRecordScalarWhereWithAggregatesInput | StudentAttemptRecordScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"StudentAttemptRecord"> | string
+    tenant?: StringWithAggregatesFilter<"StudentAttemptRecord"> | string
     createdAt?: DateTimeWithAggregatesFilter<"StudentAttemptRecord"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"StudentAttemptRecord"> | Date | string
     metadata?: JsonNullableWithAggregatesFilter<"StudentAttemptRecord">
@@ -12958,6 +13046,7 @@ export namespace Prisma {
 
   export type TeachingMaterialRecordCreateInput = {
     id: string
+    tenant?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -12973,6 +13062,7 @@ export namespace Prisma {
 
   export type TeachingMaterialRecordUncheckedCreateInput = {
     id: string
+    tenant?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -12988,6 +13078,7 @@ export namespace Prisma {
 
   export type TeachingMaterialRecordUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -13003,6 +13094,7 @@ export namespace Prisma {
 
   export type TeachingMaterialRecordUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -13018,6 +13110,7 @@ export namespace Prisma {
 
   export type TeachingMaterialRecordCreateManyInput = {
     id: string
+    tenant?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -13033,6 +13126,7 @@ export namespace Prisma {
 
   export type TeachingMaterialRecordUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -13048,6 +13142,7 @@ export namespace Prisma {
 
   export type TeachingMaterialRecordUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -13063,6 +13158,7 @@ export namespace Prisma {
 
   export type TeachingModuleRecordCreateInput = {
     id: string
+    tenant?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -13079,6 +13175,7 @@ export namespace Prisma {
 
   export type TeachingModuleRecordUncheckedCreateInput = {
     id: string
+    tenant?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -13095,6 +13192,7 @@ export namespace Prisma {
 
   export type TeachingModuleRecordUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -13111,6 +13209,7 @@ export namespace Prisma {
 
   export type TeachingModuleRecordUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -13127,6 +13226,7 @@ export namespace Prisma {
 
   export type TeachingModuleRecordCreateManyInput = {
     id: string
+    tenant?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -13143,6 +13243,7 @@ export namespace Prisma {
 
   export type TeachingModuleRecordUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -13159,6 +13260,7 @@ export namespace Prisma {
 
   export type TeachingModuleRecordUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -13175,6 +13277,7 @@ export namespace Prisma {
 
   export type TeachingQuizRecordCreateInput = {
     id: string
+    tenant?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -13188,6 +13291,7 @@ export namespace Prisma {
 
   export type TeachingQuizRecordUncheckedCreateInput = {
     id: string
+    tenant?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -13201,6 +13305,7 @@ export namespace Prisma {
 
   export type TeachingQuizRecordUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -13214,6 +13319,7 @@ export namespace Prisma {
 
   export type TeachingQuizRecordUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -13227,6 +13333,7 @@ export namespace Prisma {
 
   export type TeachingQuizRecordCreateManyInput = {
     id: string
+    tenant?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -13240,6 +13347,7 @@ export namespace Prisma {
 
   export type TeachingQuizRecordUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -13253,6 +13361,7 @@ export namespace Prisma {
 
   export type TeachingQuizRecordUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -13266,6 +13375,7 @@ export namespace Prisma {
 
   export type StudentAttemptRecordCreateInput = {
     id: string
+    tenant?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -13280,6 +13390,7 @@ export namespace Prisma {
 
   export type StudentAttemptRecordUncheckedCreateInput = {
     id: string
+    tenant?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -13294,6 +13405,7 @@ export namespace Prisma {
 
   export type StudentAttemptRecordUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -13308,6 +13420,7 @@ export namespace Prisma {
 
   export type StudentAttemptRecordUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -13322,6 +13435,7 @@ export namespace Prisma {
 
   export type StudentAttemptRecordCreateManyInput = {
     id: string
+    tenant?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -13336,6 +13450,7 @@ export namespace Prisma {
 
   export type StudentAttemptRecordUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -13350,6 +13465,7 @@ export namespace Prisma {
 
   export type StudentAttemptRecordUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -13893,6 +14009,7 @@ export namespace Prisma {
 
   export type TeachingMaterialRecordCountOrderByAggregateInput = {
     id?: SortOrder
+    tenant?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     metadata?: SortOrder
@@ -13908,6 +14025,7 @@ export namespace Prisma {
 
   export type TeachingMaterialRecordMaxOrderByAggregateInput = {
     id?: SortOrder
+    tenant?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     teacherId?: SortOrder
@@ -13921,6 +14039,7 @@ export namespace Prisma {
 
   export type TeachingMaterialRecordMinOrderByAggregateInput = {
     id?: SortOrder
+    tenant?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     teacherId?: SortOrder
@@ -13960,6 +14079,7 @@ export namespace Prisma {
 
   export type TeachingModuleRecordCountOrderByAggregateInput = {
     id?: SortOrder
+    tenant?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     metadata?: SortOrder
@@ -13976,6 +14096,7 @@ export namespace Prisma {
 
   export type TeachingModuleRecordMaxOrderByAggregateInput = {
     id?: SortOrder
+    tenant?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     teacherId?: SortOrder
@@ -13987,6 +14108,7 @@ export namespace Prisma {
 
   export type TeachingModuleRecordMinOrderByAggregateInput = {
     id?: SortOrder
+    tenant?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     teacherId?: SortOrder
@@ -13998,6 +14120,7 @@ export namespace Prisma {
 
   export type TeachingQuizRecordCountOrderByAggregateInput = {
     id?: SortOrder
+    tenant?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     metadata?: SortOrder
@@ -14011,6 +14134,7 @@ export namespace Prisma {
 
   export type TeachingQuizRecordMaxOrderByAggregateInput = {
     id?: SortOrder
+    tenant?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     teacherId?: SortOrder
@@ -14022,6 +14146,7 @@ export namespace Prisma {
 
   export type TeachingQuizRecordMinOrderByAggregateInput = {
     id?: SortOrder
+    tenant?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     teacherId?: SortOrder
@@ -14049,6 +14174,7 @@ export namespace Prisma {
 
   export type StudentAttemptRecordCountOrderByAggregateInput = {
     id?: SortOrder
+    tenant?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     metadata?: SortOrder
@@ -14067,6 +14193,7 @@ export namespace Prisma {
 
   export type StudentAttemptRecordMaxOrderByAggregateInput = {
     id?: SortOrder
+    tenant?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     studentId?: SortOrder
@@ -14079,6 +14206,7 @@ export namespace Prisma {
 
   export type StudentAttemptRecordMinOrderByAggregateInput = {
     id?: SortOrder
+    tenant?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     studentId?: SortOrder

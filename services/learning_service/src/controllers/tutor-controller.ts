@@ -1,4 +1,4 @@
-import type { RequestContext } from "@cumbre/api-runtime";
+import { requireInstitutionActor, type RequestContext } from "@cumbre/api-runtime";
 import type {
   CreateTutorInteractionRequest,
   GetTutorSessionRequest,
@@ -15,21 +15,24 @@ export class TutorController {
      de usar uno de servicio, mantiene el limite de lo que esa persona puede
      ver. */
 
-  startSession = async ({ body, req }: RequestContext): Promise<unknown> => {
+  startSession = async ({ body, req, auth }: RequestContext): Promise<unknown> => {
     return this.tutorService.startSession(
+      requireInstitutionActor(auth),
       body as StartTutorSessionRequest,
       req.headers.authorization
     );
   };
 
-  getSession = async ({ validatedQuery }: RequestContext): Promise<unknown> => {
+  getSession = async ({ validatedQuery, auth }: RequestContext): Promise<unknown> => {
     return this.tutorService.getSession(
+      requireInstitutionActor(auth),
       validatedQuery as unknown as GetTutorSessionRequest
     );
   };
 
-  respond = async ({ body, req }: RequestContext): Promise<unknown> => {
+  respond = async ({ body, req, auth }: RequestContext): Promise<unknown> => {
     return this.tutorService.respond(
+      requireInstitutionActor(auth),
       body as CreateTutorInteractionRequest,
       req.headers.authorization
     );
@@ -48,9 +51,10 @@ export class TutorController {
    * El generador tampoco ejecuta nada hasta que se le pide el primer valor,
    * asi que pedirlo es exactamente lo que dispara las comprobaciones.
    */
-  respondStream = async ({ body, req, res }: RequestContext): Promise<void> => {
+  respondStream = async ({ body, req, res, auth }: RequestContext): Promise<void> => {
     const iterador = this.tutorService
       .respondStream(
+        requireInstitutionActor(auth),
         body as CreateTutorInteractionRequest,
         req.headers.authorization
       )

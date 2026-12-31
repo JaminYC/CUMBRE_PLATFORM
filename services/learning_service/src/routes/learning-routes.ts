@@ -112,6 +112,18 @@ export function registerLearningRoutes(
         scopes: ["classroom:manage"]
       }
     },
+    // Antes que /classrooms/:classroomId: el enrutador toma la primera que
+    // encaja y, detras, "search-users" se leia como el id de un aula.
+    {
+      method: "GET",
+      path: "/classrooms/search-users",
+      handler: controller.searchStudentUsers,
+      authorization: {
+        required: true,
+        roles: ["teacher", "administrator"],
+        scopes: ["classroom:manage"]
+      }
+    },
     {
       method: "GET",
       path: "/classrooms/:classroomId",
@@ -233,16 +245,6 @@ export function registerLearningRoutes(
       method: "DELETE",
       path: "/classrooms/:classroomId",
       handler: controller.deleteClassroom,
-      authorization: {
-        required: true,
-        roles: ["teacher", "administrator"],
-        scopes: ["classroom:manage"]
-      }
-    },
-    {
-      method: "GET",
-      path: "/classrooms/search-users",
-      handler: controller.searchStudentUsers,
       authorization: {
         required: true,
         roles: ["teacher", "administrator"],

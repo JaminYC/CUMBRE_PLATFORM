@@ -61,8 +61,9 @@ export class TutorSessionRepository {
     tutorSessionId?: string;
   }): Promise<{ tutorSession: TutorSession | null; turns: TutorTurn[] }> {
     const sessionRecord = input.tutorSessionId
-      ? await this.prisma.tutorSessionRecord.findUnique({
-          where: { id: input.tutorSessionId }
+      ? await this.prisma.tutorSessionRecord.findFirst({
+          // Con el alumno: el id solo abriria la conversacion de otro.
+          where: { id: input.tutorSessionId, learnerUserId: input.learnerUserId }
         })
       : await this.prisma.tutorSessionRecord.findFirst({
           where: {
