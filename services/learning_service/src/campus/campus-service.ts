@@ -45,7 +45,7 @@ const GRACIA_MS = 20_000;
 /** Las importadas entran como "invited" y las que se unen solas como "joined": las dos cuentan. */
 const MATRICULADO = { in: ["joined", "invited", "active"] };
 const GRUPOS = ["Parque", "Bodega", "Mercado"];
-export const JUEGOS = ["estacion", "mercado", "defensa", "bodega"];
+export const JUEGOS = ["estacion", "mercado", "defensa", "pizzeria", "bodega"];
 
 export class CampusService {
   constructor(private readonly prisma: PrismaClient) {}
