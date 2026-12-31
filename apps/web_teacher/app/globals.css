@@ -31,11 +31,11 @@ h1, h2, h3, h4 { font-family: Georgia, "Times New Roman", serif; }
 .auth-page__tip { display: inline-flex; flex-direction: column; gap: 0.35rem; width: fit-content; padding: 1rem 1.15rem; border-radius: 1.25rem; background: rgba(var(--paper-strong-rgb), 0.86); border: 1px solid rgba(15, 122, 113, 0.16); box-shadow: var(--shadow); }
 .auth-card { display: grid; gap: 1rem; padding: 2rem; border-radius: 1.8rem; background: rgba(var(--paper-strong-rgb), 0.94); border: 1px solid var(--border); box-shadow: var(--shadow); }
 .field { display: grid; gap: 0.45rem; }
+.field > :is(input, select, textarea) { width: 100%; min-width: 0; }
 .field span { color: var(--ink-muted); font-size: 0.95rem; }
 .field input { min-height: 3rem; padding: 0.8rem 1rem; border-radius: 1rem; border: 1px solid var(--border); background: var(--paper-strong); }
 .field-error { color: var(--error); }
 /* ── Shell ──────────────────────────────────────────────────────────────── */
-.shell { min-height: 100vh; display: grid; grid-template-columns: 17rem minmax(0, 1fr); }
 .shell__nav { display: grid; align-content: space-between; gap: 1.5rem; padding: 1.8rem 1.1rem; border-right: 1px solid var(--border); background: rgba(var(--paper-strong-rgb), 0.92); }
 .shell__brand-block { display: grid; gap: 0.2rem; padding: 0 0.4rem; }
 .shell__brand { font-size: 1.8rem; }
@@ -172,7 +172,7 @@ h1, h2, h3, h4 { font-family: Georgia, "Times New Roman", serif; }
 .concept-stats { display: flex; gap: 0.85rem; font-size: 0.78rem; color: var(--ink-muted); }
 
 /* ── Classrooms: aula cards ──────────────────────────────────────────────── */
-.aula-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr)); gap: 1.1rem; margin-bottom: 2rem; }
+.aula-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 1.1rem; margin-bottom: 2rem; }
 
 /* Card base */
 .aula-card { display: flex; flex-direction: column; border-radius: 1.4rem; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 4px 20px rgba(var(--ink-rgb),0.08); background: rgba(var(--paper-strong-rgb),0.95); transition: box-shadow 0.15s; }
@@ -260,7 +260,6 @@ h1, h2, h3, h4 { font-family: Georgia, "Times New Roman", serif; }
 
 /* ── Responsive ──────────────────────────────────────────────────────────── */
 @media (max-width: 980px) {
-  .shell { grid-template-columns: 1fr; }
   .shell__nav { border-right: 0; border-bottom: 1px solid var(--border); }
   .page-header { flex-direction: column; }
   .dash-metrics { grid-template-columns: 1fr; }

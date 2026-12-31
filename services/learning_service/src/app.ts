@@ -18,6 +18,8 @@ import { registerTutorRoutes } from "./routes/tutor-routes.js";
 import { PracticaService } from "./practica/practica-service.js";
 import { PracticaController } from "./practica/practica-controller.js";
 import { registerPracticaRoutes } from "./practica/practica-routes.js";
+import { CampusService } from "./campus/campus-service.js";
+import { registerCampusRoutes } from "./campus/campus-routes.js";
 import { ClassroomProvisioningClient } from "./services/classroom-provisioning-client.js";
 import { LearningApplicationService } from "./services/learning-service.js";
 import type { Logger } from "./utils/logger.js";
@@ -93,7 +95,8 @@ export function createLearningApp({
       ...registerHealthRoutes(healthController),
       ...registerLearningRoutes(learningController),
       ...registerTutorRoutes(tutorController),
-      ...registerPracticaRoutes(practicaController)
+      ...registerPracticaRoutes(practicaController),
+      ...registerCampusRoutes(new CampusService(prisma))
     ],
     logger
     ,

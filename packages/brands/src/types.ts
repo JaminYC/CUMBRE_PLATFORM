@@ -165,7 +165,21 @@ export interface Marca {
    */
   funcionalidades: {
     yarinet: boolean;
+    /**
+     * Examenes y tareas en linea, avance del grupo, asistencia y avisos.
+     * Necesita las rutas `/campus` de learning_service.
+     */
+    evaluaciones: boolean;
   };
+
+  /**
+   * Que campus ve el alumno.
+   *
+   * `general` es el de adolescentes y adultos. `infantil` es para primaria:
+   * poco texto, botones grandes, lectura en voz alta, juegos, y sin las
+   * secciones que un nino no usa (generador, ruta de aprendizaje).
+   */
+  campusAlumno: "general" | "infantil";
 
   /** Aparece en la landing y el pie de página. */
   /**

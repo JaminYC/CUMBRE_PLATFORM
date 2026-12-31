@@ -1,5 +1,6 @@
 "use client";
 
+import { useMarca } from "@cumbre/brands/client";
 import React, { useCallback, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AppShell } from "@/components/app-shell";
@@ -165,6 +166,7 @@ export function TeacherClassroomDetailWorkspace({
 }: {
   classroomId: string;
 }) {
+  const marca = useMarca();
   const router = useRouter();
   const resource = useAsyncResource(
     async () => {
@@ -410,11 +412,13 @@ export function TeacherClassroomDetailWorkspace({
           Herramientas del aula
         </p>
         <div className="teacher-tools-row">
-          <a className="teacher-tool-card" href="/materials">
-            <span className="teacher-tool-card__icon"><BookIcon /></span>
-            <span className="teacher-tool-card__label">Materiales</span>
-            <span className="teacher-tool-card__hint">Subir y gestionar recursos</span>
-          </a>
+          {marca.campusAlumno === "infantil" ? null : (
+            <a className="teacher-tool-card" href="/materials">
+              <span className="teacher-tool-card__icon"><BookIcon /></span>
+              <span className="teacher-tool-card__label">Materiales</span>
+              <span className="teacher-tool-card__hint">Subir y gestionar recursos</span>
+            </a>
+          )}
           <a className="teacher-tool-card" href="/exams">
             <span className="teacher-tool-card__icon"><ChartIcon /></span>
             <span className="teacher-tool-card__label">Exámenes</span>

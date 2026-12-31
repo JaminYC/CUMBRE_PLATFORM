@@ -73,6 +73,32 @@ export type IntentoRecord = $Result.DefaultSelection<Prisma.$IntentoRecordPayloa
  * 
  */
 export type ProgresoTemaRecord = $Result.DefaultSelection<Prisma.$ProgresoTemaRecordPayload>
+/**
+ * Model EvaluacionRecord
+ * Un examen o una tarea para un aula.
+ */
+export type EvaluacionRecord = $Result.DefaultSelection<Prisma.$EvaluacionRecordPayload>
+/**
+ * Model EntregaRecord
+ * Un intento de un alumno. La hora limite se fija al empezar, en el servidor.
+ */
+export type EntregaRecord = $Result.DefaultSelection<Prisma.$EntregaRecordPayload>
+/**
+ * Model PartidaRecord
+ * Una partida terminada de un juego.
+ */
+export type PartidaRecord = $Result.DefaultSelection<Prisma.$PartidaRecordPayload>
+/**
+ * Model AvisoRecord
+ * 
+ */
+export type AvisoRecord = $Result.DefaultSelection<Prisma.$AvisoRecordPayload>
+/**
+ * Model AsistenciaRecord
+ * Asistencia por dia. `perfilId` es la ficha del aula, no la cuenta: un nino
+ * puede venir a clase sin tener todavia acceso.
+ */
+export type AsistenciaRecord = $Result.DefaultSelection<Prisma.$AsistenciaRecordPayload>
 
 /**
  * ##  Prisma Client ʲˢ
@@ -311,6 +337,56 @@ export class PrismaClient<
     * ```
     */
   get progresoTemaRecord(): Prisma.ProgresoTemaRecordDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.evaluacionRecord`: Exposes CRUD operations for the **EvaluacionRecord** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more EvaluacionRecords
+    * const evaluacionRecords = await prisma.evaluacionRecord.findMany()
+    * ```
+    */
+  get evaluacionRecord(): Prisma.EvaluacionRecordDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.entregaRecord`: Exposes CRUD operations for the **EntregaRecord** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more EntregaRecords
+    * const entregaRecords = await prisma.entregaRecord.findMany()
+    * ```
+    */
+  get entregaRecord(): Prisma.EntregaRecordDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.partidaRecord`: Exposes CRUD operations for the **PartidaRecord** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PartidaRecords
+    * const partidaRecords = await prisma.partidaRecord.findMany()
+    * ```
+    */
+  get partidaRecord(): Prisma.PartidaRecordDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.avisoRecord`: Exposes CRUD operations for the **AvisoRecord** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AvisoRecords
+    * const avisoRecords = await prisma.avisoRecord.findMany()
+    * ```
+    */
+  get avisoRecord(): Prisma.AvisoRecordDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.asistenciaRecord`: Exposes CRUD operations for the **AsistenciaRecord** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AsistenciaRecords
+    * const asistenciaRecords = await prisma.asistenciaRecord.findMany()
+    * ```
+    */
+  get asistenciaRecord(): Prisma.AsistenciaRecordDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -763,7 +839,12 @@ export namespace Prisma {
     TemaRecord: 'TemaRecord',
     PreguntaRecord: 'PreguntaRecord',
     IntentoRecord: 'IntentoRecord',
-    ProgresoTemaRecord: 'ProgresoTemaRecord'
+    ProgresoTemaRecord: 'ProgresoTemaRecord',
+    EvaluacionRecord: 'EvaluacionRecord',
+    EntregaRecord: 'EntregaRecord',
+    PartidaRecord: 'PartidaRecord',
+    AvisoRecord: 'AvisoRecord',
+    AsistenciaRecord: 'AsistenciaRecord'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -782,7 +863,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "learningPathRecord" | "learningSessionRecord" | "masteryStateRecord" | "classroomRecord" | "classroomStudentProfileRecord" | "studentEnrollmentRecord" | "classroomMeetingRecord" | "asignaturaRecord" | "temaRecord" | "preguntaRecord" | "intentoRecord" | "progresoTemaRecord"
+      modelProps: "learningPathRecord" | "learningSessionRecord" | "masteryStateRecord" | "classroomRecord" | "classroomStudentProfileRecord" | "studentEnrollmentRecord" | "classroomMeetingRecord" | "asignaturaRecord" | "temaRecord" | "preguntaRecord" | "intentoRecord" | "progresoTemaRecord" | "evaluacionRecord" | "entregaRecord" | "partidaRecord" | "avisoRecord" | "asistenciaRecord"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1674,6 +1755,376 @@ export namespace Prisma {
           }
         }
       }
+      EvaluacionRecord: {
+        payload: Prisma.$EvaluacionRecordPayload<ExtArgs>
+        fields: Prisma.EvaluacionRecordFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.EvaluacionRecordFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EvaluacionRecordPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.EvaluacionRecordFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EvaluacionRecordPayload>
+          }
+          findFirst: {
+            args: Prisma.EvaluacionRecordFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EvaluacionRecordPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.EvaluacionRecordFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EvaluacionRecordPayload>
+          }
+          findMany: {
+            args: Prisma.EvaluacionRecordFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EvaluacionRecordPayload>[]
+          }
+          create: {
+            args: Prisma.EvaluacionRecordCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EvaluacionRecordPayload>
+          }
+          createMany: {
+            args: Prisma.EvaluacionRecordCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.EvaluacionRecordCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EvaluacionRecordPayload>[]
+          }
+          delete: {
+            args: Prisma.EvaluacionRecordDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EvaluacionRecordPayload>
+          }
+          update: {
+            args: Prisma.EvaluacionRecordUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EvaluacionRecordPayload>
+          }
+          deleteMany: {
+            args: Prisma.EvaluacionRecordDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.EvaluacionRecordUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.EvaluacionRecordUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EvaluacionRecordPayload>[]
+          }
+          upsert: {
+            args: Prisma.EvaluacionRecordUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EvaluacionRecordPayload>
+          }
+          aggregate: {
+            args: Prisma.EvaluacionRecordAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateEvaluacionRecord>
+          }
+          groupBy: {
+            args: Prisma.EvaluacionRecordGroupByArgs<ExtArgs>
+            result: $Utils.Optional<EvaluacionRecordGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.EvaluacionRecordCountArgs<ExtArgs>
+            result: $Utils.Optional<EvaluacionRecordCountAggregateOutputType> | number
+          }
+        }
+      }
+      EntregaRecord: {
+        payload: Prisma.$EntregaRecordPayload<ExtArgs>
+        fields: Prisma.EntregaRecordFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.EntregaRecordFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EntregaRecordPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.EntregaRecordFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EntregaRecordPayload>
+          }
+          findFirst: {
+            args: Prisma.EntregaRecordFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EntregaRecordPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.EntregaRecordFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EntregaRecordPayload>
+          }
+          findMany: {
+            args: Prisma.EntregaRecordFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EntregaRecordPayload>[]
+          }
+          create: {
+            args: Prisma.EntregaRecordCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EntregaRecordPayload>
+          }
+          createMany: {
+            args: Prisma.EntregaRecordCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.EntregaRecordCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EntregaRecordPayload>[]
+          }
+          delete: {
+            args: Prisma.EntregaRecordDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EntregaRecordPayload>
+          }
+          update: {
+            args: Prisma.EntregaRecordUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EntregaRecordPayload>
+          }
+          deleteMany: {
+            args: Prisma.EntregaRecordDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.EntregaRecordUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.EntregaRecordUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EntregaRecordPayload>[]
+          }
+          upsert: {
+            args: Prisma.EntregaRecordUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EntregaRecordPayload>
+          }
+          aggregate: {
+            args: Prisma.EntregaRecordAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateEntregaRecord>
+          }
+          groupBy: {
+            args: Prisma.EntregaRecordGroupByArgs<ExtArgs>
+            result: $Utils.Optional<EntregaRecordGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.EntregaRecordCountArgs<ExtArgs>
+            result: $Utils.Optional<EntregaRecordCountAggregateOutputType> | number
+          }
+        }
+      }
+      PartidaRecord: {
+        payload: Prisma.$PartidaRecordPayload<ExtArgs>
+        fields: Prisma.PartidaRecordFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PartidaRecordFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PartidaRecordPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PartidaRecordFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PartidaRecordPayload>
+          }
+          findFirst: {
+            args: Prisma.PartidaRecordFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PartidaRecordPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PartidaRecordFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PartidaRecordPayload>
+          }
+          findMany: {
+            args: Prisma.PartidaRecordFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PartidaRecordPayload>[]
+          }
+          create: {
+            args: Prisma.PartidaRecordCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PartidaRecordPayload>
+          }
+          createMany: {
+            args: Prisma.PartidaRecordCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PartidaRecordCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PartidaRecordPayload>[]
+          }
+          delete: {
+            args: Prisma.PartidaRecordDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PartidaRecordPayload>
+          }
+          update: {
+            args: Prisma.PartidaRecordUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PartidaRecordPayload>
+          }
+          deleteMany: {
+            args: Prisma.PartidaRecordDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PartidaRecordUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.PartidaRecordUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PartidaRecordPayload>[]
+          }
+          upsert: {
+            args: Prisma.PartidaRecordUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PartidaRecordPayload>
+          }
+          aggregate: {
+            args: Prisma.PartidaRecordAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePartidaRecord>
+          }
+          groupBy: {
+            args: Prisma.PartidaRecordGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PartidaRecordGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PartidaRecordCountArgs<ExtArgs>
+            result: $Utils.Optional<PartidaRecordCountAggregateOutputType> | number
+          }
+        }
+      }
+      AvisoRecord: {
+        payload: Prisma.$AvisoRecordPayload<ExtArgs>
+        fields: Prisma.AvisoRecordFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AvisoRecordFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AvisoRecordPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AvisoRecordFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AvisoRecordPayload>
+          }
+          findFirst: {
+            args: Prisma.AvisoRecordFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AvisoRecordPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AvisoRecordFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AvisoRecordPayload>
+          }
+          findMany: {
+            args: Prisma.AvisoRecordFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AvisoRecordPayload>[]
+          }
+          create: {
+            args: Prisma.AvisoRecordCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AvisoRecordPayload>
+          }
+          createMany: {
+            args: Prisma.AvisoRecordCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AvisoRecordCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AvisoRecordPayload>[]
+          }
+          delete: {
+            args: Prisma.AvisoRecordDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AvisoRecordPayload>
+          }
+          update: {
+            args: Prisma.AvisoRecordUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AvisoRecordPayload>
+          }
+          deleteMany: {
+            args: Prisma.AvisoRecordDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AvisoRecordUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AvisoRecordUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AvisoRecordPayload>[]
+          }
+          upsert: {
+            args: Prisma.AvisoRecordUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AvisoRecordPayload>
+          }
+          aggregate: {
+            args: Prisma.AvisoRecordAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAvisoRecord>
+          }
+          groupBy: {
+            args: Prisma.AvisoRecordGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AvisoRecordGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AvisoRecordCountArgs<ExtArgs>
+            result: $Utils.Optional<AvisoRecordCountAggregateOutputType> | number
+          }
+        }
+      }
+      AsistenciaRecord: {
+        payload: Prisma.$AsistenciaRecordPayload<ExtArgs>
+        fields: Prisma.AsistenciaRecordFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AsistenciaRecordFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AsistenciaRecordPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AsistenciaRecordFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AsistenciaRecordPayload>
+          }
+          findFirst: {
+            args: Prisma.AsistenciaRecordFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AsistenciaRecordPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AsistenciaRecordFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AsistenciaRecordPayload>
+          }
+          findMany: {
+            args: Prisma.AsistenciaRecordFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AsistenciaRecordPayload>[]
+          }
+          create: {
+            args: Prisma.AsistenciaRecordCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AsistenciaRecordPayload>
+          }
+          createMany: {
+            args: Prisma.AsistenciaRecordCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AsistenciaRecordCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AsistenciaRecordPayload>[]
+          }
+          delete: {
+            args: Prisma.AsistenciaRecordDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AsistenciaRecordPayload>
+          }
+          update: {
+            args: Prisma.AsistenciaRecordUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AsistenciaRecordPayload>
+          }
+          deleteMany: {
+            args: Prisma.AsistenciaRecordDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AsistenciaRecordUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AsistenciaRecordUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AsistenciaRecordPayload>[]
+          }
+          upsert: {
+            args: Prisma.AsistenciaRecordUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AsistenciaRecordPayload>
+          }
+          aggregate: {
+            args: Prisma.AsistenciaRecordAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAsistenciaRecord>
+          }
+          groupBy: {
+            args: Prisma.AsistenciaRecordGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AsistenciaRecordGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AsistenciaRecordCountArgs<ExtArgs>
+            result: $Utils.Optional<AsistenciaRecordCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1782,6 +2233,11 @@ export namespace Prisma {
     preguntaRecord?: PreguntaRecordOmit
     intentoRecord?: IntentoRecordOmit
     progresoTemaRecord?: ProgresoTemaRecordOmit
+    evaluacionRecord?: EvaluacionRecordOmit
+    entregaRecord?: EntregaRecordOmit
+    partidaRecord?: PartidaRecordOmit
+    avisoRecord?: AvisoRecordOmit
+    asistenciaRecord?: AsistenciaRecordOmit
   }
 
   /* Types for Logging */
@@ -1904,11 +2360,17 @@ export namespace Prisma {
   export type ClassroomRecordCountOutputType = {
     enrollments: number
     meetings: number
+    evaluaciones: number
+    avisos: number
+    asistencias: number
   }
 
   export type ClassroomRecordCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     enrollments?: boolean | ClassroomRecordCountOutputTypeCountEnrollmentsArgs
     meetings?: boolean | ClassroomRecordCountOutputTypeCountMeetingsArgs
+    evaluaciones?: boolean | ClassroomRecordCountOutputTypeCountEvaluacionesArgs
+    avisos?: boolean | ClassroomRecordCountOutputTypeCountAvisosArgs
+    asistencias?: boolean | ClassroomRecordCountOutputTypeCountAsistenciasArgs
   }
 
   // Custom InputTypes
@@ -1934,6 +2396,27 @@ export namespace Prisma {
    */
   export type ClassroomRecordCountOutputTypeCountMeetingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ClassroomMeetingRecordWhereInput
+  }
+
+  /**
+   * ClassroomRecordCountOutputType without action
+   */
+  export type ClassroomRecordCountOutputTypeCountEvaluacionesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EvaluacionRecordWhereInput
+  }
+
+  /**
+   * ClassroomRecordCountOutputType without action
+   */
+  export type ClassroomRecordCountOutputTypeCountAvisosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AvisoRecordWhereInput
+  }
+
+  /**
+   * ClassroomRecordCountOutputType without action
+   */
+  export type ClassroomRecordCountOutputTypeCountAsistenciasArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AsistenciaRecordWhereInput
   }
 
 
@@ -2027,6 +2510,37 @@ export namespace Prisma {
    */
   export type TemaRecordCountOutputTypeCountPreguntasArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: PreguntaRecordWhereInput
+  }
+
+
+  /**
+   * Count Type EvaluacionRecordCountOutputType
+   */
+
+  export type EvaluacionRecordCountOutputType = {
+    entregas: number
+  }
+
+  export type EvaluacionRecordCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    entregas?: boolean | EvaluacionRecordCountOutputTypeCountEntregasArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * EvaluacionRecordCountOutputType without action
+   */
+  export type EvaluacionRecordCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EvaluacionRecordCountOutputType
+     */
+    select?: EvaluacionRecordCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * EvaluacionRecordCountOutputType without action
+   */
+  export type EvaluacionRecordCountOutputTypeCountEntregasArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EntregaRecordWhereInput
   }
 
 
@@ -5912,6 +6426,9 @@ export namespace Prisma {
     learningPath?: boolean | ClassroomRecord$learningPathArgs<ExtArgs>
     enrollments?: boolean | ClassroomRecord$enrollmentsArgs<ExtArgs>
     meetings?: boolean | ClassroomRecord$meetingsArgs<ExtArgs>
+    evaluaciones?: boolean | ClassroomRecord$evaluacionesArgs<ExtArgs>
+    avisos?: boolean | ClassroomRecord$avisosArgs<ExtArgs>
+    asistencias?: boolean | ClassroomRecord$asistenciasArgs<ExtArgs>
     _count?: boolean | ClassroomRecordCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["classroomRecord"]>
 
@@ -5970,6 +6487,9 @@ export namespace Prisma {
     learningPath?: boolean | ClassroomRecord$learningPathArgs<ExtArgs>
     enrollments?: boolean | ClassroomRecord$enrollmentsArgs<ExtArgs>
     meetings?: boolean | ClassroomRecord$meetingsArgs<ExtArgs>
+    evaluaciones?: boolean | ClassroomRecord$evaluacionesArgs<ExtArgs>
+    avisos?: boolean | ClassroomRecord$avisosArgs<ExtArgs>
+    asistencias?: boolean | ClassroomRecord$asistenciasArgs<ExtArgs>
     _count?: boolean | ClassroomRecordCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ClassroomRecordIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5985,6 +6505,9 @@ export namespace Prisma {
       learningPath: Prisma.$LearningPathRecordPayload<ExtArgs> | null
       enrollments: Prisma.$StudentEnrollmentRecordPayload<ExtArgs>[]
       meetings: Prisma.$ClassroomMeetingRecordPayload<ExtArgs>[]
+      evaluaciones: Prisma.$EvaluacionRecordPayload<ExtArgs>[]
+      avisos: Prisma.$AvisoRecordPayload<ExtArgs>[]
+      asistencias: Prisma.$AsistenciaRecordPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -6400,6 +6923,9 @@ export namespace Prisma {
     learningPath<T extends ClassroomRecord$learningPathArgs<ExtArgs> = {}>(args?: Subset<T, ClassroomRecord$learningPathArgs<ExtArgs>>): Prisma__LearningPathRecordClient<$Result.GetResult<Prisma.$LearningPathRecordPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     enrollments<T extends ClassroomRecord$enrollmentsArgs<ExtArgs> = {}>(args?: Subset<T, ClassroomRecord$enrollmentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StudentEnrollmentRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     meetings<T extends ClassroomRecord$meetingsArgs<ExtArgs> = {}>(args?: Subset<T, ClassroomRecord$meetingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClassroomMeetingRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    evaluaciones<T extends ClassroomRecord$evaluacionesArgs<ExtArgs> = {}>(args?: Subset<T, ClassroomRecord$evaluacionesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EvaluacionRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    avisos<T extends ClassroomRecord$avisosArgs<ExtArgs> = {}>(args?: Subset<T, ClassroomRecord$avisosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AvisoRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    asistencias<T extends ClassroomRecord$asistenciasArgs<ExtArgs> = {}>(args?: Subset<T, ClassroomRecord$asistenciasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AsistenciaRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -6902,6 +7428,78 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ClassroomMeetingRecordScalarFieldEnum | ClassroomMeetingRecordScalarFieldEnum[]
+  }
+
+  /**
+   * ClassroomRecord.evaluaciones
+   */
+  export type ClassroomRecord$evaluacionesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EvaluacionRecord
+     */
+    select?: EvaluacionRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EvaluacionRecord
+     */
+    omit?: EvaluacionRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionRecordInclude<ExtArgs> | null
+    where?: EvaluacionRecordWhereInput
+    orderBy?: EvaluacionRecordOrderByWithRelationInput | EvaluacionRecordOrderByWithRelationInput[]
+    cursor?: EvaluacionRecordWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: EvaluacionRecordScalarFieldEnum | EvaluacionRecordScalarFieldEnum[]
+  }
+
+  /**
+   * ClassroomRecord.avisos
+   */
+  export type ClassroomRecord$avisosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AvisoRecord
+     */
+    select?: AvisoRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AvisoRecord
+     */
+    omit?: AvisoRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AvisoRecordInclude<ExtArgs> | null
+    where?: AvisoRecordWhereInput
+    orderBy?: AvisoRecordOrderByWithRelationInput | AvisoRecordOrderByWithRelationInput[]
+    cursor?: AvisoRecordWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AvisoRecordScalarFieldEnum | AvisoRecordScalarFieldEnum[]
+  }
+
+  /**
+   * ClassroomRecord.asistencias
+   */
+  export type ClassroomRecord$asistenciasArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AsistenciaRecord
+     */
+    select?: AsistenciaRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AsistenciaRecord
+     */
+    omit?: AsistenciaRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AsistenciaRecordInclude<ExtArgs> | null
+    where?: AsistenciaRecordWhereInput
+    orderBy?: AsistenciaRecordOrderByWithRelationInput | AsistenciaRecordOrderByWithRelationInput[]
+    cursor?: AsistenciaRecordWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AsistenciaRecordScalarFieldEnum | AsistenciaRecordScalarFieldEnum[]
   }
 
   /**
@@ -10348,6 +10946,7 @@ export namespace Prisma {
     eje: number
     nombre: number
     orden: number
+    instituciones: number
     _all: number
   }
 
@@ -10385,6 +10984,7 @@ export namespace Prisma {
     eje?: true
     nombre?: true
     orden?: true
+    instituciones?: true
     _all?: true
   }
 
@@ -10481,6 +11081,7 @@ export namespace Prisma {
     eje: string
     nombre: string
     orden: number
+    instituciones: string[]
     _count: AsignaturaRecordCountAggregateOutputType | null
     _avg: AsignaturaRecordAvgAggregateOutputType | null
     _sum: AsignaturaRecordSumAggregateOutputType | null
@@ -10509,6 +11110,7 @@ export namespace Prisma {
     eje?: boolean
     nombre?: boolean
     orden?: boolean
+    instituciones?: boolean
     temas?: boolean | AsignaturaRecord$temasArgs<ExtArgs>
     _count?: boolean | AsignaturaRecordCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["asignaturaRecord"]>
@@ -10520,6 +11122,7 @@ export namespace Prisma {
     eje?: boolean
     nombre?: boolean
     orden?: boolean
+    instituciones?: boolean
   }, ExtArgs["result"]["asignaturaRecord"]>
 
   export type AsignaturaRecordSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -10529,6 +11132,7 @@ export namespace Prisma {
     eje?: boolean
     nombre?: boolean
     orden?: boolean
+    instituciones?: boolean
   }, ExtArgs["result"]["asignaturaRecord"]>
 
   export type AsignaturaRecordSelectScalar = {
@@ -10538,9 +11142,10 @@ export namespace Prisma {
     eje?: boolean
     nombre?: boolean
     orden?: boolean
+    instituciones?: boolean
   }
 
-  export type AsignaturaRecordOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "eje" | "nombre" | "orden", ExtArgs["result"]["asignaturaRecord"]>
+  export type AsignaturaRecordOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "eje" | "nombre" | "orden" | "instituciones", ExtArgs["result"]["asignaturaRecord"]>
   export type AsignaturaRecordInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     temas?: boolean | AsignaturaRecord$temasArgs<ExtArgs>
     _count?: boolean | AsignaturaRecordCountOutputTypeDefaultArgs<ExtArgs>
@@ -10560,6 +11165,11 @@ export namespace Prisma {
       eje: string
       nombre: string
       orden: number
+      /**
+       * Instituciones que usan este banco. Una academia nueva no ve ninguno hasta
+       * que se le asigna: a un nino de primaria no le puede salir admision.
+       */
+      instituciones: string[]
     }, ExtArgs["result"]["asignaturaRecord"]>
     composites: {}
   }
@@ -10990,6 +11600,7 @@ export namespace Prisma {
     readonly eje: FieldRef<"AsignaturaRecord", 'String'>
     readonly nombre: FieldRef<"AsignaturaRecord", 'String'>
     readonly orden: FieldRef<"AsignaturaRecord", 'Int'>
+    readonly instituciones: FieldRef<"AsignaturaRecord", 'String[]'>
   }
     
 
@@ -16076,6 +16687,5691 @@ export namespace Prisma {
 
 
   /**
+   * Model EvaluacionRecord
+   */
+
+  export type AggregateEvaluacionRecord = {
+    _count: EvaluacionRecordCountAggregateOutputType | null
+    _avg: EvaluacionRecordAvgAggregateOutputType | null
+    _sum: EvaluacionRecordSumAggregateOutputType | null
+    _min: EvaluacionRecordMinAggregateOutputType | null
+    _max: EvaluacionRecordMaxAggregateOutputType | null
+  }
+
+  export type EvaluacionRecordAvgAggregateOutputType = {
+    duracionMin: number | null
+    intentosMax: number | null
+  }
+
+  export type EvaluacionRecordSumAggregateOutputType = {
+    duracionMin: number | null
+    intentosMax: number | null
+  }
+
+  export type EvaluacionRecordMinAggregateOutputType = {
+    id: string | null
+    tenant: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+    classroomId: string | null
+    creadoPor: string | null
+    tipo: string | null
+    titulo: string | null
+    instrucciones: string | null
+    duracionMin: number | null
+    intentosMax: number | null
+    abreEn: Date | null
+    cierraEn: Date | null
+    estado: string | null
+  }
+
+  export type EvaluacionRecordMaxAggregateOutputType = {
+    id: string | null
+    tenant: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+    classroomId: string | null
+    creadoPor: string | null
+    tipo: string | null
+    titulo: string | null
+    instrucciones: string | null
+    duracionMin: number | null
+    intentosMax: number | null
+    abreEn: Date | null
+    cierraEn: Date | null
+    estado: string | null
+  }
+
+  export type EvaluacionRecordCountAggregateOutputType = {
+    id: number
+    tenant: number
+    createdAt: number
+    updatedAt: number
+    classroomId: number
+    creadoPor: number
+    tipo: number
+    titulo: number
+    instrucciones: number
+    preguntas: number
+    duracionMin: number
+    intentosMax: number
+    abreEn: number
+    cierraEn: number
+    estado: number
+    _all: number
+  }
+
+
+  export type EvaluacionRecordAvgAggregateInputType = {
+    duracionMin?: true
+    intentosMax?: true
+  }
+
+  export type EvaluacionRecordSumAggregateInputType = {
+    duracionMin?: true
+    intentosMax?: true
+  }
+
+  export type EvaluacionRecordMinAggregateInputType = {
+    id?: true
+    tenant?: true
+    createdAt?: true
+    updatedAt?: true
+    classroomId?: true
+    creadoPor?: true
+    tipo?: true
+    titulo?: true
+    instrucciones?: true
+    duracionMin?: true
+    intentosMax?: true
+    abreEn?: true
+    cierraEn?: true
+    estado?: true
+  }
+
+  export type EvaluacionRecordMaxAggregateInputType = {
+    id?: true
+    tenant?: true
+    createdAt?: true
+    updatedAt?: true
+    classroomId?: true
+    creadoPor?: true
+    tipo?: true
+    titulo?: true
+    instrucciones?: true
+    duracionMin?: true
+    intentosMax?: true
+    abreEn?: true
+    cierraEn?: true
+    estado?: true
+  }
+
+  export type EvaluacionRecordCountAggregateInputType = {
+    id?: true
+    tenant?: true
+    createdAt?: true
+    updatedAt?: true
+    classroomId?: true
+    creadoPor?: true
+    tipo?: true
+    titulo?: true
+    instrucciones?: true
+    preguntas?: true
+    duracionMin?: true
+    intentosMax?: true
+    abreEn?: true
+    cierraEn?: true
+    estado?: true
+    _all?: true
+  }
+
+  export type EvaluacionRecordAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EvaluacionRecord to aggregate.
+     */
+    where?: EvaluacionRecordWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EvaluacionRecords to fetch.
+     */
+    orderBy?: EvaluacionRecordOrderByWithRelationInput | EvaluacionRecordOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: EvaluacionRecordWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EvaluacionRecords from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EvaluacionRecords.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned EvaluacionRecords
+    **/
+    _count?: true | EvaluacionRecordCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: EvaluacionRecordAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: EvaluacionRecordSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: EvaluacionRecordMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: EvaluacionRecordMaxAggregateInputType
+  }
+
+  export type GetEvaluacionRecordAggregateType<T extends EvaluacionRecordAggregateArgs> = {
+        [P in keyof T & keyof AggregateEvaluacionRecord]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateEvaluacionRecord[P]>
+      : GetScalarType<T[P], AggregateEvaluacionRecord[P]>
+  }
+
+
+
+
+  export type EvaluacionRecordGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EvaluacionRecordWhereInput
+    orderBy?: EvaluacionRecordOrderByWithAggregationInput | EvaluacionRecordOrderByWithAggregationInput[]
+    by: EvaluacionRecordScalarFieldEnum[] | EvaluacionRecordScalarFieldEnum
+    having?: EvaluacionRecordScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: EvaluacionRecordCountAggregateInputType | true
+    _avg?: EvaluacionRecordAvgAggregateInputType
+    _sum?: EvaluacionRecordSumAggregateInputType
+    _min?: EvaluacionRecordMinAggregateInputType
+    _max?: EvaluacionRecordMaxAggregateInputType
+  }
+
+  export type EvaluacionRecordGroupByOutputType = {
+    id: string
+    tenant: string
+    createdAt: Date
+    updatedAt: Date
+    classroomId: string
+    creadoPor: string
+    tipo: string
+    titulo: string
+    instrucciones: string | null
+    preguntas: JsonValue
+    duracionMin: number | null
+    intentosMax: number
+    abreEn: Date | null
+    cierraEn: Date | null
+    estado: string
+    _count: EvaluacionRecordCountAggregateOutputType | null
+    _avg: EvaluacionRecordAvgAggregateOutputType | null
+    _sum: EvaluacionRecordSumAggregateOutputType | null
+    _min: EvaluacionRecordMinAggregateOutputType | null
+    _max: EvaluacionRecordMaxAggregateOutputType | null
+  }
+
+  type GetEvaluacionRecordGroupByPayload<T extends EvaluacionRecordGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<EvaluacionRecordGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof EvaluacionRecordGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], EvaluacionRecordGroupByOutputType[P]>
+            : GetScalarType<T[P], EvaluacionRecordGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type EvaluacionRecordSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    classroomId?: boolean
+    creadoPor?: boolean
+    tipo?: boolean
+    titulo?: boolean
+    instrucciones?: boolean
+    preguntas?: boolean
+    duracionMin?: boolean
+    intentosMax?: boolean
+    abreEn?: boolean
+    cierraEn?: boolean
+    estado?: boolean
+    classroom?: boolean | ClassroomRecordDefaultArgs<ExtArgs>
+    entregas?: boolean | EvaluacionRecord$entregasArgs<ExtArgs>
+    _count?: boolean | EvaluacionRecordCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["evaluacionRecord"]>
+
+  export type EvaluacionRecordSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    classroomId?: boolean
+    creadoPor?: boolean
+    tipo?: boolean
+    titulo?: boolean
+    instrucciones?: boolean
+    preguntas?: boolean
+    duracionMin?: boolean
+    intentosMax?: boolean
+    abreEn?: boolean
+    cierraEn?: boolean
+    estado?: boolean
+    classroom?: boolean | ClassroomRecordDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["evaluacionRecord"]>
+
+  export type EvaluacionRecordSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    classroomId?: boolean
+    creadoPor?: boolean
+    tipo?: boolean
+    titulo?: boolean
+    instrucciones?: boolean
+    preguntas?: boolean
+    duracionMin?: boolean
+    intentosMax?: boolean
+    abreEn?: boolean
+    cierraEn?: boolean
+    estado?: boolean
+    classroom?: boolean | ClassroomRecordDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["evaluacionRecord"]>
+
+  export type EvaluacionRecordSelectScalar = {
+    id?: boolean
+    tenant?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    classroomId?: boolean
+    creadoPor?: boolean
+    tipo?: boolean
+    titulo?: boolean
+    instrucciones?: boolean
+    preguntas?: boolean
+    duracionMin?: boolean
+    intentosMax?: boolean
+    abreEn?: boolean
+    cierraEn?: boolean
+    estado?: boolean
+  }
+
+  export type EvaluacionRecordOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant" | "createdAt" | "updatedAt" | "classroomId" | "creadoPor" | "tipo" | "titulo" | "instrucciones" | "preguntas" | "duracionMin" | "intentosMax" | "abreEn" | "cierraEn" | "estado", ExtArgs["result"]["evaluacionRecord"]>
+  export type EvaluacionRecordInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    classroom?: boolean | ClassroomRecordDefaultArgs<ExtArgs>
+    entregas?: boolean | EvaluacionRecord$entregasArgs<ExtArgs>
+    _count?: boolean | EvaluacionRecordCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type EvaluacionRecordIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    classroom?: boolean | ClassroomRecordDefaultArgs<ExtArgs>
+  }
+  export type EvaluacionRecordIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    classroom?: boolean | ClassroomRecordDefaultArgs<ExtArgs>
+  }
+
+  export type $EvaluacionRecordPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "EvaluacionRecord"
+    objects: {
+      classroom: Prisma.$ClassroomRecordPayload<ExtArgs>
+      entregas: Prisma.$EntregaRecordPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenant: string
+      createdAt: Date
+      updatedAt: Date
+      classroomId: string
+      creadoPor: string
+      /**
+       * "examen" (con tiempo) o "tarea" (sin reloj).
+       */
+      tipo: string
+      titulo: string
+      instrucciones: string | null
+      /**
+       * Copia de las preguntas, con su clave. Es copia y no referencia para que
+       * corregir el banco no cambie la nota de un examen ya rendido.
+       */
+      preguntas: Prisma.JsonValue
+      duracionMin: number | null
+      intentosMax: number
+      abreEn: Date | null
+      cierraEn: Date | null
+      /**
+       * "borrador", "publicada" o "cerrada".
+       */
+      estado: string
+    }, ExtArgs["result"]["evaluacionRecord"]>
+    composites: {}
+  }
+
+  type EvaluacionRecordGetPayload<S extends boolean | null | undefined | EvaluacionRecordDefaultArgs> = $Result.GetResult<Prisma.$EvaluacionRecordPayload, S>
+
+  type EvaluacionRecordCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<EvaluacionRecordFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: EvaluacionRecordCountAggregateInputType | true
+    }
+
+  export interface EvaluacionRecordDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['EvaluacionRecord'], meta: { name: 'EvaluacionRecord' } }
+    /**
+     * Find zero or one EvaluacionRecord that matches the filter.
+     * @param {EvaluacionRecordFindUniqueArgs} args - Arguments to find a EvaluacionRecord
+     * @example
+     * // Get one EvaluacionRecord
+     * const evaluacionRecord = await prisma.evaluacionRecord.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends EvaluacionRecordFindUniqueArgs>(args: SelectSubset<T, EvaluacionRecordFindUniqueArgs<ExtArgs>>): Prisma__EvaluacionRecordClient<$Result.GetResult<Prisma.$EvaluacionRecordPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one EvaluacionRecord that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {EvaluacionRecordFindUniqueOrThrowArgs} args - Arguments to find a EvaluacionRecord
+     * @example
+     * // Get one EvaluacionRecord
+     * const evaluacionRecord = await prisma.evaluacionRecord.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends EvaluacionRecordFindUniqueOrThrowArgs>(args: SelectSubset<T, EvaluacionRecordFindUniqueOrThrowArgs<ExtArgs>>): Prisma__EvaluacionRecordClient<$Result.GetResult<Prisma.$EvaluacionRecordPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EvaluacionRecord that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EvaluacionRecordFindFirstArgs} args - Arguments to find a EvaluacionRecord
+     * @example
+     * // Get one EvaluacionRecord
+     * const evaluacionRecord = await prisma.evaluacionRecord.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends EvaluacionRecordFindFirstArgs>(args?: SelectSubset<T, EvaluacionRecordFindFirstArgs<ExtArgs>>): Prisma__EvaluacionRecordClient<$Result.GetResult<Prisma.$EvaluacionRecordPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EvaluacionRecord that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EvaluacionRecordFindFirstOrThrowArgs} args - Arguments to find a EvaluacionRecord
+     * @example
+     * // Get one EvaluacionRecord
+     * const evaluacionRecord = await prisma.evaluacionRecord.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends EvaluacionRecordFindFirstOrThrowArgs>(args?: SelectSubset<T, EvaluacionRecordFindFirstOrThrowArgs<ExtArgs>>): Prisma__EvaluacionRecordClient<$Result.GetResult<Prisma.$EvaluacionRecordPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more EvaluacionRecords that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EvaluacionRecordFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all EvaluacionRecords
+     * const evaluacionRecords = await prisma.evaluacionRecord.findMany()
+     * 
+     * // Get first 10 EvaluacionRecords
+     * const evaluacionRecords = await prisma.evaluacionRecord.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const evaluacionRecordWithIdOnly = await prisma.evaluacionRecord.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends EvaluacionRecordFindManyArgs>(args?: SelectSubset<T, EvaluacionRecordFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EvaluacionRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a EvaluacionRecord.
+     * @param {EvaluacionRecordCreateArgs} args - Arguments to create a EvaluacionRecord.
+     * @example
+     * // Create one EvaluacionRecord
+     * const EvaluacionRecord = await prisma.evaluacionRecord.create({
+     *   data: {
+     *     // ... data to create a EvaluacionRecord
+     *   }
+     * })
+     * 
+     */
+    create<T extends EvaluacionRecordCreateArgs>(args: SelectSubset<T, EvaluacionRecordCreateArgs<ExtArgs>>): Prisma__EvaluacionRecordClient<$Result.GetResult<Prisma.$EvaluacionRecordPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many EvaluacionRecords.
+     * @param {EvaluacionRecordCreateManyArgs} args - Arguments to create many EvaluacionRecords.
+     * @example
+     * // Create many EvaluacionRecords
+     * const evaluacionRecord = await prisma.evaluacionRecord.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends EvaluacionRecordCreateManyArgs>(args?: SelectSubset<T, EvaluacionRecordCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many EvaluacionRecords and returns the data saved in the database.
+     * @param {EvaluacionRecordCreateManyAndReturnArgs} args - Arguments to create many EvaluacionRecords.
+     * @example
+     * // Create many EvaluacionRecords
+     * const evaluacionRecord = await prisma.evaluacionRecord.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many EvaluacionRecords and only return the `id`
+     * const evaluacionRecordWithIdOnly = await prisma.evaluacionRecord.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends EvaluacionRecordCreateManyAndReturnArgs>(args?: SelectSubset<T, EvaluacionRecordCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EvaluacionRecordPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a EvaluacionRecord.
+     * @param {EvaluacionRecordDeleteArgs} args - Arguments to delete one EvaluacionRecord.
+     * @example
+     * // Delete one EvaluacionRecord
+     * const EvaluacionRecord = await prisma.evaluacionRecord.delete({
+     *   where: {
+     *     // ... filter to delete one EvaluacionRecord
+     *   }
+     * })
+     * 
+     */
+    delete<T extends EvaluacionRecordDeleteArgs>(args: SelectSubset<T, EvaluacionRecordDeleteArgs<ExtArgs>>): Prisma__EvaluacionRecordClient<$Result.GetResult<Prisma.$EvaluacionRecordPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one EvaluacionRecord.
+     * @param {EvaluacionRecordUpdateArgs} args - Arguments to update one EvaluacionRecord.
+     * @example
+     * // Update one EvaluacionRecord
+     * const evaluacionRecord = await prisma.evaluacionRecord.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends EvaluacionRecordUpdateArgs>(args: SelectSubset<T, EvaluacionRecordUpdateArgs<ExtArgs>>): Prisma__EvaluacionRecordClient<$Result.GetResult<Prisma.$EvaluacionRecordPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more EvaluacionRecords.
+     * @param {EvaluacionRecordDeleteManyArgs} args - Arguments to filter EvaluacionRecords to delete.
+     * @example
+     * // Delete a few EvaluacionRecords
+     * const { count } = await prisma.evaluacionRecord.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends EvaluacionRecordDeleteManyArgs>(args?: SelectSubset<T, EvaluacionRecordDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more EvaluacionRecords.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EvaluacionRecordUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many EvaluacionRecords
+     * const evaluacionRecord = await prisma.evaluacionRecord.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends EvaluacionRecordUpdateManyArgs>(args: SelectSubset<T, EvaluacionRecordUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more EvaluacionRecords and returns the data updated in the database.
+     * @param {EvaluacionRecordUpdateManyAndReturnArgs} args - Arguments to update many EvaluacionRecords.
+     * @example
+     * // Update many EvaluacionRecords
+     * const evaluacionRecord = await prisma.evaluacionRecord.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more EvaluacionRecords and only return the `id`
+     * const evaluacionRecordWithIdOnly = await prisma.evaluacionRecord.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends EvaluacionRecordUpdateManyAndReturnArgs>(args: SelectSubset<T, EvaluacionRecordUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EvaluacionRecordPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one EvaluacionRecord.
+     * @param {EvaluacionRecordUpsertArgs} args - Arguments to update or create a EvaluacionRecord.
+     * @example
+     * // Update or create a EvaluacionRecord
+     * const evaluacionRecord = await prisma.evaluacionRecord.upsert({
+     *   create: {
+     *     // ... data to create a EvaluacionRecord
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the EvaluacionRecord we want to update
+     *   }
+     * })
+     */
+    upsert<T extends EvaluacionRecordUpsertArgs>(args: SelectSubset<T, EvaluacionRecordUpsertArgs<ExtArgs>>): Prisma__EvaluacionRecordClient<$Result.GetResult<Prisma.$EvaluacionRecordPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of EvaluacionRecords.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EvaluacionRecordCountArgs} args - Arguments to filter EvaluacionRecords to count.
+     * @example
+     * // Count the number of EvaluacionRecords
+     * const count = await prisma.evaluacionRecord.count({
+     *   where: {
+     *     // ... the filter for the EvaluacionRecords we want to count
+     *   }
+     * })
+    **/
+    count<T extends EvaluacionRecordCountArgs>(
+      args?: Subset<T, EvaluacionRecordCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], EvaluacionRecordCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a EvaluacionRecord.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EvaluacionRecordAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends EvaluacionRecordAggregateArgs>(args: Subset<T, EvaluacionRecordAggregateArgs>): Prisma.PrismaPromise<GetEvaluacionRecordAggregateType<T>>
+
+    /**
+     * Group by EvaluacionRecord.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EvaluacionRecordGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends EvaluacionRecordGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: EvaluacionRecordGroupByArgs['orderBy'] }
+        : { orderBy?: EvaluacionRecordGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, EvaluacionRecordGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetEvaluacionRecordGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the EvaluacionRecord model
+   */
+  readonly fields: EvaluacionRecordFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for EvaluacionRecord.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__EvaluacionRecordClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    classroom<T extends ClassroomRecordDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ClassroomRecordDefaultArgs<ExtArgs>>): Prisma__ClassroomRecordClient<$Result.GetResult<Prisma.$ClassroomRecordPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    entregas<T extends EvaluacionRecord$entregasArgs<ExtArgs> = {}>(args?: Subset<T, EvaluacionRecord$entregasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EntregaRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the EvaluacionRecord model
+   */
+  interface EvaluacionRecordFieldRefs {
+    readonly id: FieldRef<"EvaluacionRecord", 'String'>
+    readonly tenant: FieldRef<"EvaluacionRecord", 'String'>
+    readonly createdAt: FieldRef<"EvaluacionRecord", 'DateTime'>
+    readonly updatedAt: FieldRef<"EvaluacionRecord", 'DateTime'>
+    readonly classroomId: FieldRef<"EvaluacionRecord", 'String'>
+    readonly creadoPor: FieldRef<"EvaluacionRecord", 'String'>
+    readonly tipo: FieldRef<"EvaluacionRecord", 'String'>
+    readonly titulo: FieldRef<"EvaluacionRecord", 'String'>
+    readonly instrucciones: FieldRef<"EvaluacionRecord", 'String'>
+    readonly preguntas: FieldRef<"EvaluacionRecord", 'Json'>
+    readonly duracionMin: FieldRef<"EvaluacionRecord", 'Int'>
+    readonly intentosMax: FieldRef<"EvaluacionRecord", 'Int'>
+    readonly abreEn: FieldRef<"EvaluacionRecord", 'DateTime'>
+    readonly cierraEn: FieldRef<"EvaluacionRecord", 'DateTime'>
+    readonly estado: FieldRef<"EvaluacionRecord", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * EvaluacionRecord findUnique
+   */
+  export type EvaluacionRecordFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EvaluacionRecord
+     */
+    select?: EvaluacionRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EvaluacionRecord
+     */
+    omit?: EvaluacionRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which EvaluacionRecord to fetch.
+     */
+    where: EvaluacionRecordWhereUniqueInput
+  }
+
+  /**
+   * EvaluacionRecord findUniqueOrThrow
+   */
+  export type EvaluacionRecordFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EvaluacionRecord
+     */
+    select?: EvaluacionRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EvaluacionRecord
+     */
+    omit?: EvaluacionRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which EvaluacionRecord to fetch.
+     */
+    where: EvaluacionRecordWhereUniqueInput
+  }
+
+  /**
+   * EvaluacionRecord findFirst
+   */
+  export type EvaluacionRecordFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EvaluacionRecord
+     */
+    select?: EvaluacionRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EvaluacionRecord
+     */
+    omit?: EvaluacionRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which EvaluacionRecord to fetch.
+     */
+    where?: EvaluacionRecordWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EvaluacionRecords to fetch.
+     */
+    orderBy?: EvaluacionRecordOrderByWithRelationInput | EvaluacionRecordOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EvaluacionRecords.
+     */
+    cursor?: EvaluacionRecordWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EvaluacionRecords from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EvaluacionRecords.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EvaluacionRecords.
+     */
+    distinct?: EvaluacionRecordScalarFieldEnum | EvaluacionRecordScalarFieldEnum[]
+  }
+
+  /**
+   * EvaluacionRecord findFirstOrThrow
+   */
+  export type EvaluacionRecordFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EvaluacionRecord
+     */
+    select?: EvaluacionRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EvaluacionRecord
+     */
+    omit?: EvaluacionRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which EvaluacionRecord to fetch.
+     */
+    where?: EvaluacionRecordWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EvaluacionRecords to fetch.
+     */
+    orderBy?: EvaluacionRecordOrderByWithRelationInput | EvaluacionRecordOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EvaluacionRecords.
+     */
+    cursor?: EvaluacionRecordWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EvaluacionRecords from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EvaluacionRecords.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EvaluacionRecords.
+     */
+    distinct?: EvaluacionRecordScalarFieldEnum | EvaluacionRecordScalarFieldEnum[]
+  }
+
+  /**
+   * EvaluacionRecord findMany
+   */
+  export type EvaluacionRecordFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EvaluacionRecord
+     */
+    select?: EvaluacionRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EvaluacionRecord
+     */
+    omit?: EvaluacionRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which EvaluacionRecords to fetch.
+     */
+    where?: EvaluacionRecordWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EvaluacionRecords to fetch.
+     */
+    orderBy?: EvaluacionRecordOrderByWithRelationInput | EvaluacionRecordOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing EvaluacionRecords.
+     */
+    cursor?: EvaluacionRecordWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EvaluacionRecords from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EvaluacionRecords.
+     */
+    skip?: number
+    distinct?: EvaluacionRecordScalarFieldEnum | EvaluacionRecordScalarFieldEnum[]
+  }
+
+  /**
+   * EvaluacionRecord create
+   */
+  export type EvaluacionRecordCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EvaluacionRecord
+     */
+    select?: EvaluacionRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EvaluacionRecord
+     */
+    omit?: EvaluacionRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionRecordInclude<ExtArgs> | null
+    /**
+     * The data needed to create a EvaluacionRecord.
+     */
+    data: XOR<EvaluacionRecordCreateInput, EvaluacionRecordUncheckedCreateInput>
+  }
+
+  /**
+   * EvaluacionRecord createMany
+   */
+  export type EvaluacionRecordCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many EvaluacionRecords.
+     */
+    data: EvaluacionRecordCreateManyInput | EvaluacionRecordCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * EvaluacionRecord createManyAndReturn
+   */
+  export type EvaluacionRecordCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EvaluacionRecord
+     */
+    select?: EvaluacionRecordSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the EvaluacionRecord
+     */
+    omit?: EvaluacionRecordOmit<ExtArgs> | null
+    /**
+     * The data used to create many EvaluacionRecords.
+     */
+    data: EvaluacionRecordCreateManyInput | EvaluacionRecordCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionRecordIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * EvaluacionRecord update
+   */
+  export type EvaluacionRecordUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EvaluacionRecord
+     */
+    select?: EvaluacionRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EvaluacionRecord
+     */
+    omit?: EvaluacionRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionRecordInclude<ExtArgs> | null
+    /**
+     * The data needed to update a EvaluacionRecord.
+     */
+    data: XOR<EvaluacionRecordUpdateInput, EvaluacionRecordUncheckedUpdateInput>
+    /**
+     * Choose, which EvaluacionRecord to update.
+     */
+    where: EvaluacionRecordWhereUniqueInput
+  }
+
+  /**
+   * EvaluacionRecord updateMany
+   */
+  export type EvaluacionRecordUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update EvaluacionRecords.
+     */
+    data: XOR<EvaluacionRecordUpdateManyMutationInput, EvaluacionRecordUncheckedUpdateManyInput>
+    /**
+     * Filter which EvaluacionRecords to update
+     */
+    where?: EvaluacionRecordWhereInput
+    /**
+     * Limit how many EvaluacionRecords to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * EvaluacionRecord updateManyAndReturn
+   */
+  export type EvaluacionRecordUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EvaluacionRecord
+     */
+    select?: EvaluacionRecordSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the EvaluacionRecord
+     */
+    omit?: EvaluacionRecordOmit<ExtArgs> | null
+    /**
+     * The data used to update EvaluacionRecords.
+     */
+    data: XOR<EvaluacionRecordUpdateManyMutationInput, EvaluacionRecordUncheckedUpdateManyInput>
+    /**
+     * Filter which EvaluacionRecords to update
+     */
+    where?: EvaluacionRecordWhereInput
+    /**
+     * Limit how many EvaluacionRecords to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionRecordIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * EvaluacionRecord upsert
+   */
+  export type EvaluacionRecordUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EvaluacionRecord
+     */
+    select?: EvaluacionRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EvaluacionRecord
+     */
+    omit?: EvaluacionRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionRecordInclude<ExtArgs> | null
+    /**
+     * The filter to search for the EvaluacionRecord to update in case it exists.
+     */
+    where: EvaluacionRecordWhereUniqueInput
+    /**
+     * In case the EvaluacionRecord found by the `where` argument doesn't exist, create a new EvaluacionRecord with this data.
+     */
+    create: XOR<EvaluacionRecordCreateInput, EvaluacionRecordUncheckedCreateInput>
+    /**
+     * In case the EvaluacionRecord was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<EvaluacionRecordUpdateInput, EvaluacionRecordUncheckedUpdateInput>
+  }
+
+  /**
+   * EvaluacionRecord delete
+   */
+  export type EvaluacionRecordDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EvaluacionRecord
+     */
+    select?: EvaluacionRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EvaluacionRecord
+     */
+    omit?: EvaluacionRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionRecordInclude<ExtArgs> | null
+    /**
+     * Filter which EvaluacionRecord to delete.
+     */
+    where: EvaluacionRecordWhereUniqueInput
+  }
+
+  /**
+   * EvaluacionRecord deleteMany
+   */
+  export type EvaluacionRecordDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EvaluacionRecords to delete
+     */
+    where?: EvaluacionRecordWhereInput
+    /**
+     * Limit how many EvaluacionRecords to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * EvaluacionRecord.entregas
+   */
+  export type EvaluacionRecord$entregasArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EntregaRecord
+     */
+    select?: EntregaRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EntregaRecord
+     */
+    omit?: EntregaRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EntregaRecordInclude<ExtArgs> | null
+    where?: EntregaRecordWhereInput
+    orderBy?: EntregaRecordOrderByWithRelationInput | EntregaRecordOrderByWithRelationInput[]
+    cursor?: EntregaRecordWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: EntregaRecordScalarFieldEnum | EntregaRecordScalarFieldEnum[]
+  }
+
+  /**
+   * EvaluacionRecord without action
+   */
+  export type EvaluacionRecordDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EvaluacionRecord
+     */
+    select?: EvaluacionRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EvaluacionRecord
+     */
+    omit?: EvaluacionRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionRecordInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model EntregaRecord
+   */
+
+  export type AggregateEntregaRecord = {
+    _count: EntregaRecordCountAggregateOutputType | null
+    _avg: EntregaRecordAvgAggregateOutputType | null
+    _sum: EntregaRecordSumAggregateOutputType | null
+    _min: EntregaRecordMinAggregateOutputType | null
+    _max: EntregaRecordMaxAggregateOutputType | null
+  }
+
+  export type EntregaRecordAvgAggregateOutputType = {
+    intento: number | null
+    aciertos: number | null
+    total: number | null
+  }
+
+  export type EntregaRecordSumAggregateOutputType = {
+    intento: number | null
+    aciertos: number | null
+    total: number | null
+  }
+
+  export type EntregaRecordMinAggregateOutputType = {
+    id: string | null
+    tenant: string | null
+    evaluacionId: string | null
+    alumnoId: string | null
+    intento: number | null
+    iniciadaEn: Date | null
+    venceEn: Date | null
+    entregadaEn: Date | null
+    aciertos: number | null
+    total: number | null
+  }
+
+  export type EntregaRecordMaxAggregateOutputType = {
+    id: string | null
+    tenant: string | null
+    evaluacionId: string | null
+    alumnoId: string | null
+    intento: number | null
+    iniciadaEn: Date | null
+    venceEn: Date | null
+    entregadaEn: Date | null
+    aciertos: number | null
+    total: number | null
+  }
+
+  export type EntregaRecordCountAggregateOutputType = {
+    id: number
+    tenant: number
+    evaluacionId: number
+    alumnoId: number
+    intento: number
+    iniciadaEn: number
+    venceEn: number
+    entregadaEn: number
+    respuestas: number
+    aciertos: number
+    total: number
+    _all: number
+  }
+
+
+  export type EntregaRecordAvgAggregateInputType = {
+    intento?: true
+    aciertos?: true
+    total?: true
+  }
+
+  export type EntregaRecordSumAggregateInputType = {
+    intento?: true
+    aciertos?: true
+    total?: true
+  }
+
+  export type EntregaRecordMinAggregateInputType = {
+    id?: true
+    tenant?: true
+    evaluacionId?: true
+    alumnoId?: true
+    intento?: true
+    iniciadaEn?: true
+    venceEn?: true
+    entregadaEn?: true
+    aciertos?: true
+    total?: true
+  }
+
+  export type EntregaRecordMaxAggregateInputType = {
+    id?: true
+    tenant?: true
+    evaluacionId?: true
+    alumnoId?: true
+    intento?: true
+    iniciadaEn?: true
+    venceEn?: true
+    entregadaEn?: true
+    aciertos?: true
+    total?: true
+  }
+
+  export type EntregaRecordCountAggregateInputType = {
+    id?: true
+    tenant?: true
+    evaluacionId?: true
+    alumnoId?: true
+    intento?: true
+    iniciadaEn?: true
+    venceEn?: true
+    entregadaEn?: true
+    respuestas?: true
+    aciertos?: true
+    total?: true
+    _all?: true
+  }
+
+  export type EntregaRecordAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EntregaRecord to aggregate.
+     */
+    where?: EntregaRecordWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EntregaRecords to fetch.
+     */
+    orderBy?: EntregaRecordOrderByWithRelationInput | EntregaRecordOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: EntregaRecordWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EntregaRecords from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EntregaRecords.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned EntregaRecords
+    **/
+    _count?: true | EntregaRecordCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: EntregaRecordAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: EntregaRecordSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: EntregaRecordMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: EntregaRecordMaxAggregateInputType
+  }
+
+  export type GetEntregaRecordAggregateType<T extends EntregaRecordAggregateArgs> = {
+        [P in keyof T & keyof AggregateEntregaRecord]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateEntregaRecord[P]>
+      : GetScalarType<T[P], AggregateEntregaRecord[P]>
+  }
+
+
+
+
+  export type EntregaRecordGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EntregaRecordWhereInput
+    orderBy?: EntregaRecordOrderByWithAggregationInput | EntregaRecordOrderByWithAggregationInput[]
+    by: EntregaRecordScalarFieldEnum[] | EntregaRecordScalarFieldEnum
+    having?: EntregaRecordScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: EntregaRecordCountAggregateInputType | true
+    _avg?: EntregaRecordAvgAggregateInputType
+    _sum?: EntregaRecordSumAggregateInputType
+    _min?: EntregaRecordMinAggregateInputType
+    _max?: EntregaRecordMaxAggregateInputType
+  }
+
+  export type EntregaRecordGroupByOutputType = {
+    id: string
+    tenant: string
+    evaluacionId: string
+    alumnoId: string
+    intento: number
+    iniciadaEn: Date
+    venceEn: Date | null
+    entregadaEn: Date | null
+    respuestas: JsonValue
+    aciertos: number | null
+    total: number | null
+    _count: EntregaRecordCountAggregateOutputType | null
+    _avg: EntregaRecordAvgAggregateOutputType | null
+    _sum: EntregaRecordSumAggregateOutputType | null
+    _min: EntregaRecordMinAggregateOutputType | null
+    _max: EntregaRecordMaxAggregateOutputType | null
+  }
+
+  type GetEntregaRecordGroupByPayload<T extends EntregaRecordGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<EntregaRecordGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof EntregaRecordGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], EntregaRecordGroupByOutputType[P]>
+            : GetScalarType<T[P], EntregaRecordGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type EntregaRecordSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant?: boolean
+    evaluacionId?: boolean
+    alumnoId?: boolean
+    intento?: boolean
+    iniciadaEn?: boolean
+    venceEn?: boolean
+    entregadaEn?: boolean
+    respuestas?: boolean
+    aciertos?: boolean
+    total?: boolean
+    evaluacion?: boolean | EvaluacionRecordDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["entregaRecord"]>
+
+  export type EntregaRecordSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant?: boolean
+    evaluacionId?: boolean
+    alumnoId?: boolean
+    intento?: boolean
+    iniciadaEn?: boolean
+    venceEn?: boolean
+    entregadaEn?: boolean
+    respuestas?: boolean
+    aciertos?: boolean
+    total?: boolean
+    evaluacion?: boolean | EvaluacionRecordDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["entregaRecord"]>
+
+  export type EntregaRecordSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant?: boolean
+    evaluacionId?: boolean
+    alumnoId?: boolean
+    intento?: boolean
+    iniciadaEn?: boolean
+    venceEn?: boolean
+    entregadaEn?: boolean
+    respuestas?: boolean
+    aciertos?: boolean
+    total?: boolean
+    evaluacion?: boolean | EvaluacionRecordDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["entregaRecord"]>
+
+  export type EntregaRecordSelectScalar = {
+    id?: boolean
+    tenant?: boolean
+    evaluacionId?: boolean
+    alumnoId?: boolean
+    intento?: boolean
+    iniciadaEn?: boolean
+    venceEn?: boolean
+    entregadaEn?: boolean
+    respuestas?: boolean
+    aciertos?: boolean
+    total?: boolean
+  }
+
+  export type EntregaRecordOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant" | "evaluacionId" | "alumnoId" | "intento" | "iniciadaEn" | "venceEn" | "entregadaEn" | "respuestas" | "aciertos" | "total", ExtArgs["result"]["entregaRecord"]>
+  export type EntregaRecordInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    evaluacion?: boolean | EvaluacionRecordDefaultArgs<ExtArgs>
+  }
+  export type EntregaRecordIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    evaluacion?: boolean | EvaluacionRecordDefaultArgs<ExtArgs>
+  }
+  export type EntregaRecordIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    evaluacion?: boolean | EvaluacionRecordDefaultArgs<ExtArgs>
+  }
+
+  export type $EntregaRecordPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "EntregaRecord"
+    objects: {
+      evaluacion: Prisma.$EvaluacionRecordPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenant: string
+      evaluacionId: string
+      alumnoId: string
+      intento: number
+      iniciadaEn: Date
+      venceEn: Date | null
+      entregadaEn: Date | null
+      respuestas: Prisma.JsonValue
+      aciertos: number | null
+      total: number | null
+    }, ExtArgs["result"]["entregaRecord"]>
+    composites: {}
+  }
+
+  type EntregaRecordGetPayload<S extends boolean | null | undefined | EntregaRecordDefaultArgs> = $Result.GetResult<Prisma.$EntregaRecordPayload, S>
+
+  type EntregaRecordCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<EntregaRecordFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: EntregaRecordCountAggregateInputType | true
+    }
+
+  export interface EntregaRecordDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['EntregaRecord'], meta: { name: 'EntregaRecord' } }
+    /**
+     * Find zero or one EntregaRecord that matches the filter.
+     * @param {EntregaRecordFindUniqueArgs} args - Arguments to find a EntregaRecord
+     * @example
+     * // Get one EntregaRecord
+     * const entregaRecord = await prisma.entregaRecord.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends EntregaRecordFindUniqueArgs>(args: SelectSubset<T, EntregaRecordFindUniqueArgs<ExtArgs>>): Prisma__EntregaRecordClient<$Result.GetResult<Prisma.$EntregaRecordPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one EntregaRecord that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {EntregaRecordFindUniqueOrThrowArgs} args - Arguments to find a EntregaRecord
+     * @example
+     * // Get one EntregaRecord
+     * const entregaRecord = await prisma.entregaRecord.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends EntregaRecordFindUniqueOrThrowArgs>(args: SelectSubset<T, EntregaRecordFindUniqueOrThrowArgs<ExtArgs>>): Prisma__EntregaRecordClient<$Result.GetResult<Prisma.$EntregaRecordPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EntregaRecord that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EntregaRecordFindFirstArgs} args - Arguments to find a EntregaRecord
+     * @example
+     * // Get one EntregaRecord
+     * const entregaRecord = await prisma.entregaRecord.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends EntregaRecordFindFirstArgs>(args?: SelectSubset<T, EntregaRecordFindFirstArgs<ExtArgs>>): Prisma__EntregaRecordClient<$Result.GetResult<Prisma.$EntregaRecordPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EntregaRecord that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EntregaRecordFindFirstOrThrowArgs} args - Arguments to find a EntregaRecord
+     * @example
+     * // Get one EntregaRecord
+     * const entregaRecord = await prisma.entregaRecord.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends EntregaRecordFindFirstOrThrowArgs>(args?: SelectSubset<T, EntregaRecordFindFirstOrThrowArgs<ExtArgs>>): Prisma__EntregaRecordClient<$Result.GetResult<Prisma.$EntregaRecordPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more EntregaRecords that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EntregaRecordFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all EntregaRecords
+     * const entregaRecords = await prisma.entregaRecord.findMany()
+     * 
+     * // Get first 10 EntregaRecords
+     * const entregaRecords = await prisma.entregaRecord.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const entregaRecordWithIdOnly = await prisma.entregaRecord.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends EntregaRecordFindManyArgs>(args?: SelectSubset<T, EntregaRecordFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EntregaRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a EntregaRecord.
+     * @param {EntregaRecordCreateArgs} args - Arguments to create a EntregaRecord.
+     * @example
+     * // Create one EntregaRecord
+     * const EntregaRecord = await prisma.entregaRecord.create({
+     *   data: {
+     *     // ... data to create a EntregaRecord
+     *   }
+     * })
+     * 
+     */
+    create<T extends EntregaRecordCreateArgs>(args: SelectSubset<T, EntregaRecordCreateArgs<ExtArgs>>): Prisma__EntregaRecordClient<$Result.GetResult<Prisma.$EntregaRecordPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many EntregaRecords.
+     * @param {EntregaRecordCreateManyArgs} args - Arguments to create many EntregaRecords.
+     * @example
+     * // Create many EntregaRecords
+     * const entregaRecord = await prisma.entregaRecord.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends EntregaRecordCreateManyArgs>(args?: SelectSubset<T, EntregaRecordCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many EntregaRecords and returns the data saved in the database.
+     * @param {EntregaRecordCreateManyAndReturnArgs} args - Arguments to create many EntregaRecords.
+     * @example
+     * // Create many EntregaRecords
+     * const entregaRecord = await prisma.entregaRecord.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many EntregaRecords and only return the `id`
+     * const entregaRecordWithIdOnly = await prisma.entregaRecord.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends EntregaRecordCreateManyAndReturnArgs>(args?: SelectSubset<T, EntregaRecordCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EntregaRecordPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a EntregaRecord.
+     * @param {EntregaRecordDeleteArgs} args - Arguments to delete one EntregaRecord.
+     * @example
+     * // Delete one EntregaRecord
+     * const EntregaRecord = await prisma.entregaRecord.delete({
+     *   where: {
+     *     // ... filter to delete one EntregaRecord
+     *   }
+     * })
+     * 
+     */
+    delete<T extends EntregaRecordDeleteArgs>(args: SelectSubset<T, EntregaRecordDeleteArgs<ExtArgs>>): Prisma__EntregaRecordClient<$Result.GetResult<Prisma.$EntregaRecordPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one EntregaRecord.
+     * @param {EntregaRecordUpdateArgs} args - Arguments to update one EntregaRecord.
+     * @example
+     * // Update one EntregaRecord
+     * const entregaRecord = await prisma.entregaRecord.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends EntregaRecordUpdateArgs>(args: SelectSubset<T, EntregaRecordUpdateArgs<ExtArgs>>): Prisma__EntregaRecordClient<$Result.GetResult<Prisma.$EntregaRecordPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more EntregaRecords.
+     * @param {EntregaRecordDeleteManyArgs} args - Arguments to filter EntregaRecords to delete.
+     * @example
+     * // Delete a few EntregaRecords
+     * const { count } = await prisma.entregaRecord.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends EntregaRecordDeleteManyArgs>(args?: SelectSubset<T, EntregaRecordDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more EntregaRecords.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EntregaRecordUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many EntregaRecords
+     * const entregaRecord = await prisma.entregaRecord.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends EntregaRecordUpdateManyArgs>(args: SelectSubset<T, EntregaRecordUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more EntregaRecords and returns the data updated in the database.
+     * @param {EntregaRecordUpdateManyAndReturnArgs} args - Arguments to update many EntregaRecords.
+     * @example
+     * // Update many EntregaRecords
+     * const entregaRecord = await prisma.entregaRecord.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more EntregaRecords and only return the `id`
+     * const entregaRecordWithIdOnly = await prisma.entregaRecord.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends EntregaRecordUpdateManyAndReturnArgs>(args: SelectSubset<T, EntregaRecordUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EntregaRecordPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one EntregaRecord.
+     * @param {EntregaRecordUpsertArgs} args - Arguments to update or create a EntregaRecord.
+     * @example
+     * // Update or create a EntregaRecord
+     * const entregaRecord = await prisma.entregaRecord.upsert({
+     *   create: {
+     *     // ... data to create a EntregaRecord
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the EntregaRecord we want to update
+     *   }
+     * })
+     */
+    upsert<T extends EntregaRecordUpsertArgs>(args: SelectSubset<T, EntregaRecordUpsertArgs<ExtArgs>>): Prisma__EntregaRecordClient<$Result.GetResult<Prisma.$EntregaRecordPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of EntregaRecords.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EntregaRecordCountArgs} args - Arguments to filter EntregaRecords to count.
+     * @example
+     * // Count the number of EntregaRecords
+     * const count = await prisma.entregaRecord.count({
+     *   where: {
+     *     // ... the filter for the EntregaRecords we want to count
+     *   }
+     * })
+    **/
+    count<T extends EntregaRecordCountArgs>(
+      args?: Subset<T, EntregaRecordCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], EntregaRecordCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a EntregaRecord.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EntregaRecordAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends EntregaRecordAggregateArgs>(args: Subset<T, EntregaRecordAggregateArgs>): Prisma.PrismaPromise<GetEntregaRecordAggregateType<T>>
+
+    /**
+     * Group by EntregaRecord.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EntregaRecordGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends EntregaRecordGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: EntregaRecordGroupByArgs['orderBy'] }
+        : { orderBy?: EntregaRecordGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, EntregaRecordGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetEntregaRecordGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the EntregaRecord model
+   */
+  readonly fields: EntregaRecordFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for EntregaRecord.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__EntregaRecordClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    evaluacion<T extends EvaluacionRecordDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EvaluacionRecordDefaultArgs<ExtArgs>>): Prisma__EvaluacionRecordClient<$Result.GetResult<Prisma.$EvaluacionRecordPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the EntregaRecord model
+   */
+  interface EntregaRecordFieldRefs {
+    readonly id: FieldRef<"EntregaRecord", 'String'>
+    readonly tenant: FieldRef<"EntregaRecord", 'String'>
+    readonly evaluacionId: FieldRef<"EntregaRecord", 'String'>
+    readonly alumnoId: FieldRef<"EntregaRecord", 'String'>
+    readonly intento: FieldRef<"EntregaRecord", 'Int'>
+    readonly iniciadaEn: FieldRef<"EntregaRecord", 'DateTime'>
+    readonly venceEn: FieldRef<"EntregaRecord", 'DateTime'>
+    readonly entregadaEn: FieldRef<"EntregaRecord", 'DateTime'>
+    readonly respuestas: FieldRef<"EntregaRecord", 'Json'>
+    readonly aciertos: FieldRef<"EntregaRecord", 'Int'>
+    readonly total: FieldRef<"EntregaRecord", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * EntregaRecord findUnique
+   */
+  export type EntregaRecordFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EntregaRecord
+     */
+    select?: EntregaRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EntregaRecord
+     */
+    omit?: EntregaRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EntregaRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which EntregaRecord to fetch.
+     */
+    where: EntregaRecordWhereUniqueInput
+  }
+
+  /**
+   * EntregaRecord findUniqueOrThrow
+   */
+  export type EntregaRecordFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EntregaRecord
+     */
+    select?: EntregaRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EntregaRecord
+     */
+    omit?: EntregaRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EntregaRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which EntregaRecord to fetch.
+     */
+    where: EntregaRecordWhereUniqueInput
+  }
+
+  /**
+   * EntregaRecord findFirst
+   */
+  export type EntregaRecordFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EntregaRecord
+     */
+    select?: EntregaRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EntregaRecord
+     */
+    omit?: EntregaRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EntregaRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which EntregaRecord to fetch.
+     */
+    where?: EntregaRecordWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EntregaRecords to fetch.
+     */
+    orderBy?: EntregaRecordOrderByWithRelationInput | EntregaRecordOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EntregaRecords.
+     */
+    cursor?: EntregaRecordWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EntregaRecords from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EntregaRecords.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EntregaRecords.
+     */
+    distinct?: EntregaRecordScalarFieldEnum | EntregaRecordScalarFieldEnum[]
+  }
+
+  /**
+   * EntregaRecord findFirstOrThrow
+   */
+  export type EntregaRecordFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EntregaRecord
+     */
+    select?: EntregaRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EntregaRecord
+     */
+    omit?: EntregaRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EntregaRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which EntregaRecord to fetch.
+     */
+    where?: EntregaRecordWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EntregaRecords to fetch.
+     */
+    orderBy?: EntregaRecordOrderByWithRelationInput | EntregaRecordOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EntregaRecords.
+     */
+    cursor?: EntregaRecordWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EntregaRecords from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EntregaRecords.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EntregaRecords.
+     */
+    distinct?: EntregaRecordScalarFieldEnum | EntregaRecordScalarFieldEnum[]
+  }
+
+  /**
+   * EntregaRecord findMany
+   */
+  export type EntregaRecordFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EntregaRecord
+     */
+    select?: EntregaRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EntregaRecord
+     */
+    omit?: EntregaRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EntregaRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which EntregaRecords to fetch.
+     */
+    where?: EntregaRecordWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EntregaRecords to fetch.
+     */
+    orderBy?: EntregaRecordOrderByWithRelationInput | EntregaRecordOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing EntregaRecords.
+     */
+    cursor?: EntregaRecordWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EntregaRecords from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EntregaRecords.
+     */
+    skip?: number
+    distinct?: EntregaRecordScalarFieldEnum | EntregaRecordScalarFieldEnum[]
+  }
+
+  /**
+   * EntregaRecord create
+   */
+  export type EntregaRecordCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EntregaRecord
+     */
+    select?: EntregaRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EntregaRecord
+     */
+    omit?: EntregaRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EntregaRecordInclude<ExtArgs> | null
+    /**
+     * The data needed to create a EntregaRecord.
+     */
+    data: XOR<EntregaRecordCreateInput, EntregaRecordUncheckedCreateInput>
+  }
+
+  /**
+   * EntregaRecord createMany
+   */
+  export type EntregaRecordCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many EntregaRecords.
+     */
+    data: EntregaRecordCreateManyInput | EntregaRecordCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * EntregaRecord createManyAndReturn
+   */
+  export type EntregaRecordCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EntregaRecord
+     */
+    select?: EntregaRecordSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the EntregaRecord
+     */
+    omit?: EntregaRecordOmit<ExtArgs> | null
+    /**
+     * The data used to create many EntregaRecords.
+     */
+    data: EntregaRecordCreateManyInput | EntregaRecordCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EntregaRecordIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * EntregaRecord update
+   */
+  export type EntregaRecordUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EntregaRecord
+     */
+    select?: EntregaRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EntregaRecord
+     */
+    omit?: EntregaRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EntregaRecordInclude<ExtArgs> | null
+    /**
+     * The data needed to update a EntregaRecord.
+     */
+    data: XOR<EntregaRecordUpdateInput, EntregaRecordUncheckedUpdateInput>
+    /**
+     * Choose, which EntregaRecord to update.
+     */
+    where: EntregaRecordWhereUniqueInput
+  }
+
+  /**
+   * EntregaRecord updateMany
+   */
+  export type EntregaRecordUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update EntregaRecords.
+     */
+    data: XOR<EntregaRecordUpdateManyMutationInput, EntregaRecordUncheckedUpdateManyInput>
+    /**
+     * Filter which EntregaRecords to update
+     */
+    where?: EntregaRecordWhereInput
+    /**
+     * Limit how many EntregaRecords to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * EntregaRecord updateManyAndReturn
+   */
+  export type EntregaRecordUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EntregaRecord
+     */
+    select?: EntregaRecordSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the EntregaRecord
+     */
+    omit?: EntregaRecordOmit<ExtArgs> | null
+    /**
+     * The data used to update EntregaRecords.
+     */
+    data: XOR<EntregaRecordUpdateManyMutationInput, EntregaRecordUncheckedUpdateManyInput>
+    /**
+     * Filter which EntregaRecords to update
+     */
+    where?: EntregaRecordWhereInput
+    /**
+     * Limit how many EntregaRecords to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EntregaRecordIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * EntregaRecord upsert
+   */
+  export type EntregaRecordUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EntregaRecord
+     */
+    select?: EntregaRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EntregaRecord
+     */
+    omit?: EntregaRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EntregaRecordInclude<ExtArgs> | null
+    /**
+     * The filter to search for the EntregaRecord to update in case it exists.
+     */
+    where: EntregaRecordWhereUniqueInput
+    /**
+     * In case the EntregaRecord found by the `where` argument doesn't exist, create a new EntregaRecord with this data.
+     */
+    create: XOR<EntregaRecordCreateInput, EntregaRecordUncheckedCreateInput>
+    /**
+     * In case the EntregaRecord was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<EntregaRecordUpdateInput, EntregaRecordUncheckedUpdateInput>
+  }
+
+  /**
+   * EntregaRecord delete
+   */
+  export type EntregaRecordDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EntregaRecord
+     */
+    select?: EntregaRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EntregaRecord
+     */
+    omit?: EntregaRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EntregaRecordInclude<ExtArgs> | null
+    /**
+     * Filter which EntregaRecord to delete.
+     */
+    where: EntregaRecordWhereUniqueInput
+  }
+
+  /**
+   * EntregaRecord deleteMany
+   */
+  export type EntregaRecordDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EntregaRecords to delete
+     */
+    where?: EntregaRecordWhereInput
+    /**
+     * Limit how many EntregaRecords to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * EntregaRecord without action
+   */
+  export type EntregaRecordDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EntregaRecord
+     */
+    select?: EntregaRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EntregaRecord
+     */
+    omit?: EntregaRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EntregaRecordInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PartidaRecord
+   */
+
+  export type AggregatePartidaRecord = {
+    _count: PartidaRecordCountAggregateOutputType | null
+    _avg: PartidaRecordAvgAggregateOutputType | null
+    _sum: PartidaRecordSumAggregateOutputType | null
+    _min: PartidaRecordMinAggregateOutputType | null
+    _max: PartidaRecordMaxAggregateOutputType | null
+  }
+
+  export type PartidaRecordAvgAggregateOutputType = {
+    nivel: number | null
+    estrellas: number | null
+    duracionSeg: number | null
+  }
+
+  export type PartidaRecordSumAggregateOutputType = {
+    nivel: number | null
+    estrellas: number | null
+    duracionSeg: number | null
+  }
+
+  export type PartidaRecordMinAggregateOutputType = {
+    id: string | null
+    tenant: string | null
+    alumnoId: string | null
+    creadaEn: Date | null
+    juego: string | null
+    nivel: number | null
+    estrellas: number | null
+    duracionSeg: number | null
+  }
+
+  export type PartidaRecordMaxAggregateOutputType = {
+    id: string | null
+    tenant: string | null
+    alumnoId: string | null
+    creadaEn: Date | null
+    juego: string | null
+    nivel: number | null
+    estrellas: number | null
+    duracionSeg: number | null
+  }
+
+  export type PartidaRecordCountAggregateOutputType = {
+    id: number
+    tenant: number
+    alumnoId: number
+    creadaEn: number
+    juego: number
+    nivel: number
+    estrellas: number
+    duracionSeg: number
+    guardado: number
+    _all: number
+  }
+
+
+  export type PartidaRecordAvgAggregateInputType = {
+    nivel?: true
+    estrellas?: true
+    duracionSeg?: true
+  }
+
+  export type PartidaRecordSumAggregateInputType = {
+    nivel?: true
+    estrellas?: true
+    duracionSeg?: true
+  }
+
+  export type PartidaRecordMinAggregateInputType = {
+    id?: true
+    tenant?: true
+    alumnoId?: true
+    creadaEn?: true
+    juego?: true
+    nivel?: true
+    estrellas?: true
+    duracionSeg?: true
+  }
+
+  export type PartidaRecordMaxAggregateInputType = {
+    id?: true
+    tenant?: true
+    alumnoId?: true
+    creadaEn?: true
+    juego?: true
+    nivel?: true
+    estrellas?: true
+    duracionSeg?: true
+  }
+
+  export type PartidaRecordCountAggregateInputType = {
+    id?: true
+    tenant?: true
+    alumnoId?: true
+    creadaEn?: true
+    juego?: true
+    nivel?: true
+    estrellas?: true
+    duracionSeg?: true
+    guardado?: true
+    _all?: true
+  }
+
+  export type PartidaRecordAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PartidaRecord to aggregate.
+     */
+    where?: PartidaRecordWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PartidaRecords to fetch.
+     */
+    orderBy?: PartidaRecordOrderByWithRelationInput | PartidaRecordOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PartidaRecordWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PartidaRecords from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PartidaRecords.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PartidaRecords
+    **/
+    _count?: true | PartidaRecordCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PartidaRecordAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PartidaRecordSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PartidaRecordMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PartidaRecordMaxAggregateInputType
+  }
+
+  export type GetPartidaRecordAggregateType<T extends PartidaRecordAggregateArgs> = {
+        [P in keyof T & keyof AggregatePartidaRecord]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePartidaRecord[P]>
+      : GetScalarType<T[P], AggregatePartidaRecord[P]>
+  }
+
+
+
+
+  export type PartidaRecordGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PartidaRecordWhereInput
+    orderBy?: PartidaRecordOrderByWithAggregationInput | PartidaRecordOrderByWithAggregationInput[]
+    by: PartidaRecordScalarFieldEnum[] | PartidaRecordScalarFieldEnum
+    having?: PartidaRecordScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PartidaRecordCountAggregateInputType | true
+    _avg?: PartidaRecordAvgAggregateInputType
+    _sum?: PartidaRecordSumAggregateInputType
+    _min?: PartidaRecordMinAggregateInputType
+    _max?: PartidaRecordMaxAggregateInputType
+  }
+
+  export type PartidaRecordGroupByOutputType = {
+    id: string
+    tenant: string
+    alumnoId: string
+    creadaEn: Date
+    juego: string
+    nivel: number
+    estrellas: number
+    duracionSeg: number
+    guardado: JsonValue | null
+    _count: PartidaRecordCountAggregateOutputType | null
+    _avg: PartidaRecordAvgAggregateOutputType | null
+    _sum: PartidaRecordSumAggregateOutputType | null
+    _min: PartidaRecordMinAggregateOutputType | null
+    _max: PartidaRecordMaxAggregateOutputType | null
+  }
+
+  type GetPartidaRecordGroupByPayload<T extends PartidaRecordGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PartidaRecordGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PartidaRecordGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PartidaRecordGroupByOutputType[P]>
+            : GetScalarType<T[P], PartidaRecordGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PartidaRecordSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant?: boolean
+    alumnoId?: boolean
+    creadaEn?: boolean
+    juego?: boolean
+    nivel?: boolean
+    estrellas?: boolean
+    duracionSeg?: boolean
+    guardado?: boolean
+  }, ExtArgs["result"]["partidaRecord"]>
+
+  export type PartidaRecordSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant?: boolean
+    alumnoId?: boolean
+    creadaEn?: boolean
+    juego?: boolean
+    nivel?: boolean
+    estrellas?: boolean
+    duracionSeg?: boolean
+    guardado?: boolean
+  }, ExtArgs["result"]["partidaRecord"]>
+
+  export type PartidaRecordSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant?: boolean
+    alumnoId?: boolean
+    creadaEn?: boolean
+    juego?: boolean
+    nivel?: boolean
+    estrellas?: boolean
+    duracionSeg?: boolean
+    guardado?: boolean
+  }, ExtArgs["result"]["partidaRecord"]>
+
+  export type PartidaRecordSelectScalar = {
+    id?: boolean
+    tenant?: boolean
+    alumnoId?: boolean
+    creadaEn?: boolean
+    juego?: boolean
+    nivel?: boolean
+    estrellas?: boolean
+    duracionSeg?: boolean
+    guardado?: boolean
+  }
+
+  export type PartidaRecordOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant" | "alumnoId" | "creadaEn" | "juego" | "nivel" | "estrellas" | "duracionSeg" | "guardado", ExtArgs["result"]["partidaRecord"]>
+
+  export type $PartidaRecordPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PartidaRecord"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenant: string
+      alumnoId: string
+      creadaEn: Date
+      juego: string
+      nivel: number
+      estrellas: number
+      duracionSeg: number
+      /**
+       * Lo que el juego guarda en el aparato, para seguir desde otro.
+       */
+      guardado: Prisma.JsonValue | null
+    }, ExtArgs["result"]["partidaRecord"]>
+    composites: {}
+  }
+
+  type PartidaRecordGetPayload<S extends boolean | null | undefined | PartidaRecordDefaultArgs> = $Result.GetResult<Prisma.$PartidaRecordPayload, S>
+
+  type PartidaRecordCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PartidaRecordFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PartidaRecordCountAggregateInputType | true
+    }
+
+  export interface PartidaRecordDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PartidaRecord'], meta: { name: 'PartidaRecord' } }
+    /**
+     * Find zero or one PartidaRecord that matches the filter.
+     * @param {PartidaRecordFindUniqueArgs} args - Arguments to find a PartidaRecord
+     * @example
+     * // Get one PartidaRecord
+     * const partidaRecord = await prisma.partidaRecord.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PartidaRecordFindUniqueArgs>(args: SelectSubset<T, PartidaRecordFindUniqueArgs<ExtArgs>>): Prisma__PartidaRecordClient<$Result.GetResult<Prisma.$PartidaRecordPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one PartidaRecord that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PartidaRecordFindUniqueOrThrowArgs} args - Arguments to find a PartidaRecord
+     * @example
+     * // Get one PartidaRecord
+     * const partidaRecord = await prisma.partidaRecord.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PartidaRecordFindUniqueOrThrowArgs>(args: SelectSubset<T, PartidaRecordFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PartidaRecordClient<$Result.GetResult<Prisma.$PartidaRecordPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PartidaRecord that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PartidaRecordFindFirstArgs} args - Arguments to find a PartidaRecord
+     * @example
+     * // Get one PartidaRecord
+     * const partidaRecord = await prisma.partidaRecord.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PartidaRecordFindFirstArgs>(args?: SelectSubset<T, PartidaRecordFindFirstArgs<ExtArgs>>): Prisma__PartidaRecordClient<$Result.GetResult<Prisma.$PartidaRecordPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PartidaRecord that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PartidaRecordFindFirstOrThrowArgs} args - Arguments to find a PartidaRecord
+     * @example
+     * // Get one PartidaRecord
+     * const partidaRecord = await prisma.partidaRecord.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PartidaRecordFindFirstOrThrowArgs>(args?: SelectSubset<T, PartidaRecordFindFirstOrThrowArgs<ExtArgs>>): Prisma__PartidaRecordClient<$Result.GetResult<Prisma.$PartidaRecordPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more PartidaRecords that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PartidaRecordFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PartidaRecords
+     * const partidaRecords = await prisma.partidaRecord.findMany()
+     * 
+     * // Get first 10 PartidaRecords
+     * const partidaRecords = await prisma.partidaRecord.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const partidaRecordWithIdOnly = await prisma.partidaRecord.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PartidaRecordFindManyArgs>(args?: SelectSubset<T, PartidaRecordFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PartidaRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a PartidaRecord.
+     * @param {PartidaRecordCreateArgs} args - Arguments to create a PartidaRecord.
+     * @example
+     * // Create one PartidaRecord
+     * const PartidaRecord = await prisma.partidaRecord.create({
+     *   data: {
+     *     // ... data to create a PartidaRecord
+     *   }
+     * })
+     * 
+     */
+    create<T extends PartidaRecordCreateArgs>(args: SelectSubset<T, PartidaRecordCreateArgs<ExtArgs>>): Prisma__PartidaRecordClient<$Result.GetResult<Prisma.$PartidaRecordPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many PartidaRecords.
+     * @param {PartidaRecordCreateManyArgs} args - Arguments to create many PartidaRecords.
+     * @example
+     * // Create many PartidaRecords
+     * const partidaRecord = await prisma.partidaRecord.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PartidaRecordCreateManyArgs>(args?: SelectSubset<T, PartidaRecordCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PartidaRecords and returns the data saved in the database.
+     * @param {PartidaRecordCreateManyAndReturnArgs} args - Arguments to create many PartidaRecords.
+     * @example
+     * // Create many PartidaRecords
+     * const partidaRecord = await prisma.partidaRecord.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PartidaRecords and only return the `id`
+     * const partidaRecordWithIdOnly = await prisma.partidaRecord.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PartidaRecordCreateManyAndReturnArgs>(args?: SelectSubset<T, PartidaRecordCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PartidaRecordPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a PartidaRecord.
+     * @param {PartidaRecordDeleteArgs} args - Arguments to delete one PartidaRecord.
+     * @example
+     * // Delete one PartidaRecord
+     * const PartidaRecord = await prisma.partidaRecord.delete({
+     *   where: {
+     *     // ... filter to delete one PartidaRecord
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PartidaRecordDeleteArgs>(args: SelectSubset<T, PartidaRecordDeleteArgs<ExtArgs>>): Prisma__PartidaRecordClient<$Result.GetResult<Prisma.$PartidaRecordPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one PartidaRecord.
+     * @param {PartidaRecordUpdateArgs} args - Arguments to update one PartidaRecord.
+     * @example
+     * // Update one PartidaRecord
+     * const partidaRecord = await prisma.partidaRecord.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PartidaRecordUpdateArgs>(args: SelectSubset<T, PartidaRecordUpdateArgs<ExtArgs>>): Prisma__PartidaRecordClient<$Result.GetResult<Prisma.$PartidaRecordPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more PartidaRecords.
+     * @param {PartidaRecordDeleteManyArgs} args - Arguments to filter PartidaRecords to delete.
+     * @example
+     * // Delete a few PartidaRecords
+     * const { count } = await prisma.partidaRecord.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PartidaRecordDeleteManyArgs>(args?: SelectSubset<T, PartidaRecordDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PartidaRecords.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PartidaRecordUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PartidaRecords
+     * const partidaRecord = await prisma.partidaRecord.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PartidaRecordUpdateManyArgs>(args: SelectSubset<T, PartidaRecordUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PartidaRecords and returns the data updated in the database.
+     * @param {PartidaRecordUpdateManyAndReturnArgs} args - Arguments to update many PartidaRecords.
+     * @example
+     * // Update many PartidaRecords
+     * const partidaRecord = await prisma.partidaRecord.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more PartidaRecords and only return the `id`
+     * const partidaRecordWithIdOnly = await prisma.partidaRecord.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends PartidaRecordUpdateManyAndReturnArgs>(args: SelectSubset<T, PartidaRecordUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PartidaRecordPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one PartidaRecord.
+     * @param {PartidaRecordUpsertArgs} args - Arguments to update or create a PartidaRecord.
+     * @example
+     * // Update or create a PartidaRecord
+     * const partidaRecord = await prisma.partidaRecord.upsert({
+     *   create: {
+     *     // ... data to create a PartidaRecord
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PartidaRecord we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PartidaRecordUpsertArgs>(args: SelectSubset<T, PartidaRecordUpsertArgs<ExtArgs>>): Prisma__PartidaRecordClient<$Result.GetResult<Prisma.$PartidaRecordPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of PartidaRecords.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PartidaRecordCountArgs} args - Arguments to filter PartidaRecords to count.
+     * @example
+     * // Count the number of PartidaRecords
+     * const count = await prisma.partidaRecord.count({
+     *   where: {
+     *     // ... the filter for the PartidaRecords we want to count
+     *   }
+     * })
+    **/
+    count<T extends PartidaRecordCountArgs>(
+      args?: Subset<T, PartidaRecordCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PartidaRecordCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PartidaRecord.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PartidaRecordAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PartidaRecordAggregateArgs>(args: Subset<T, PartidaRecordAggregateArgs>): Prisma.PrismaPromise<GetPartidaRecordAggregateType<T>>
+
+    /**
+     * Group by PartidaRecord.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PartidaRecordGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PartidaRecordGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PartidaRecordGroupByArgs['orderBy'] }
+        : { orderBy?: PartidaRecordGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PartidaRecordGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPartidaRecordGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PartidaRecord model
+   */
+  readonly fields: PartidaRecordFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PartidaRecord.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PartidaRecordClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PartidaRecord model
+   */
+  interface PartidaRecordFieldRefs {
+    readonly id: FieldRef<"PartidaRecord", 'String'>
+    readonly tenant: FieldRef<"PartidaRecord", 'String'>
+    readonly alumnoId: FieldRef<"PartidaRecord", 'String'>
+    readonly creadaEn: FieldRef<"PartidaRecord", 'DateTime'>
+    readonly juego: FieldRef<"PartidaRecord", 'String'>
+    readonly nivel: FieldRef<"PartidaRecord", 'Int'>
+    readonly estrellas: FieldRef<"PartidaRecord", 'Int'>
+    readonly duracionSeg: FieldRef<"PartidaRecord", 'Int'>
+    readonly guardado: FieldRef<"PartidaRecord", 'Json'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PartidaRecord findUnique
+   */
+  export type PartidaRecordFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PartidaRecord
+     */
+    select?: PartidaRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PartidaRecord
+     */
+    omit?: PartidaRecordOmit<ExtArgs> | null
+    /**
+     * Filter, which PartidaRecord to fetch.
+     */
+    where: PartidaRecordWhereUniqueInput
+  }
+
+  /**
+   * PartidaRecord findUniqueOrThrow
+   */
+  export type PartidaRecordFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PartidaRecord
+     */
+    select?: PartidaRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PartidaRecord
+     */
+    omit?: PartidaRecordOmit<ExtArgs> | null
+    /**
+     * Filter, which PartidaRecord to fetch.
+     */
+    where: PartidaRecordWhereUniqueInput
+  }
+
+  /**
+   * PartidaRecord findFirst
+   */
+  export type PartidaRecordFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PartidaRecord
+     */
+    select?: PartidaRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PartidaRecord
+     */
+    omit?: PartidaRecordOmit<ExtArgs> | null
+    /**
+     * Filter, which PartidaRecord to fetch.
+     */
+    where?: PartidaRecordWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PartidaRecords to fetch.
+     */
+    orderBy?: PartidaRecordOrderByWithRelationInput | PartidaRecordOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PartidaRecords.
+     */
+    cursor?: PartidaRecordWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PartidaRecords from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PartidaRecords.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PartidaRecords.
+     */
+    distinct?: PartidaRecordScalarFieldEnum | PartidaRecordScalarFieldEnum[]
+  }
+
+  /**
+   * PartidaRecord findFirstOrThrow
+   */
+  export type PartidaRecordFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PartidaRecord
+     */
+    select?: PartidaRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PartidaRecord
+     */
+    omit?: PartidaRecordOmit<ExtArgs> | null
+    /**
+     * Filter, which PartidaRecord to fetch.
+     */
+    where?: PartidaRecordWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PartidaRecords to fetch.
+     */
+    orderBy?: PartidaRecordOrderByWithRelationInput | PartidaRecordOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PartidaRecords.
+     */
+    cursor?: PartidaRecordWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PartidaRecords from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PartidaRecords.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PartidaRecords.
+     */
+    distinct?: PartidaRecordScalarFieldEnum | PartidaRecordScalarFieldEnum[]
+  }
+
+  /**
+   * PartidaRecord findMany
+   */
+  export type PartidaRecordFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PartidaRecord
+     */
+    select?: PartidaRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PartidaRecord
+     */
+    omit?: PartidaRecordOmit<ExtArgs> | null
+    /**
+     * Filter, which PartidaRecords to fetch.
+     */
+    where?: PartidaRecordWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PartidaRecords to fetch.
+     */
+    orderBy?: PartidaRecordOrderByWithRelationInput | PartidaRecordOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PartidaRecords.
+     */
+    cursor?: PartidaRecordWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PartidaRecords from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PartidaRecords.
+     */
+    skip?: number
+    distinct?: PartidaRecordScalarFieldEnum | PartidaRecordScalarFieldEnum[]
+  }
+
+  /**
+   * PartidaRecord create
+   */
+  export type PartidaRecordCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PartidaRecord
+     */
+    select?: PartidaRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PartidaRecord
+     */
+    omit?: PartidaRecordOmit<ExtArgs> | null
+    /**
+     * The data needed to create a PartidaRecord.
+     */
+    data: XOR<PartidaRecordCreateInput, PartidaRecordUncheckedCreateInput>
+  }
+
+  /**
+   * PartidaRecord createMany
+   */
+  export type PartidaRecordCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PartidaRecords.
+     */
+    data: PartidaRecordCreateManyInput | PartidaRecordCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PartidaRecord createManyAndReturn
+   */
+  export type PartidaRecordCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PartidaRecord
+     */
+    select?: PartidaRecordSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PartidaRecord
+     */
+    omit?: PartidaRecordOmit<ExtArgs> | null
+    /**
+     * The data used to create many PartidaRecords.
+     */
+    data: PartidaRecordCreateManyInput | PartidaRecordCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PartidaRecord update
+   */
+  export type PartidaRecordUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PartidaRecord
+     */
+    select?: PartidaRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PartidaRecord
+     */
+    omit?: PartidaRecordOmit<ExtArgs> | null
+    /**
+     * The data needed to update a PartidaRecord.
+     */
+    data: XOR<PartidaRecordUpdateInput, PartidaRecordUncheckedUpdateInput>
+    /**
+     * Choose, which PartidaRecord to update.
+     */
+    where: PartidaRecordWhereUniqueInput
+  }
+
+  /**
+   * PartidaRecord updateMany
+   */
+  export type PartidaRecordUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PartidaRecords.
+     */
+    data: XOR<PartidaRecordUpdateManyMutationInput, PartidaRecordUncheckedUpdateManyInput>
+    /**
+     * Filter which PartidaRecords to update
+     */
+    where?: PartidaRecordWhereInput
+    /**
+     * Limit how many PartidaRecords to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * PartidaRecord updateManyAndReturn
+   */
+  export type PartidaRecordUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PartidaRecord
+     */
+    select?: PartidaRecordSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PartidaRecord
+     */
+    omit?: PartidaRecordOmit<ExtArgs> | null
+    /**
+     * The data used to update PartidaRecords.
+     */
+    data: XOR<PartidaRecordUpdateManyMutationInput, PartidaRecordUncheckedUpdateManyInput>
+    /**
+     * Filter which PartidaRecords to update
+     */
+    where?: PartidaRecordWhereInput
+    /**
+     * Limit how many PartidaRecords to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * PartidaRecord upsert
+   */
+  export type PartidaRecordUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PartidaRecord
+     */
+    select?: PartidaRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PartidaRecord
+     */
+    omit?: PartidaRecordOmit<ExtArgs> | null
+    /**
+     * The filter to search for the PartidaRecord to update in case it exists.
+     */
+    where: PartidaRecordWhereUniqueInput
+    /**
+     * In case the PartidaRecord found by the `where` argument doesn't exist, create a new PartidaRecord with this data.
+     */
+    create: XOR<PartidaRecordCreateInput, PartidaRecordUncheckedCreateInput>
+    /**
+     * In case the PartidaRecord was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PartidaRecordUpdateInput, PartidaRecordUncheckedUpdateInput>
+  }
+
+  /**
+   * PartidaRecord delete
+   */
+  export type PartidaRecordDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PartidaRecord
+     */
+    select?: PartidaRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PartidaRecord
+     */
+    omit?: PartidaRecordOmit<ExtArgs> | null
+    /**
+     * Filter which PartidaRecord to delete.
+     */
+    where: PartidaRecordWhereUniqueInput
+  }
+
+  /**
+   * PartidaRecord deleteMany
+   */
+  export type PartidaRecordDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PartidaRecords to delete
+     */
+    where?: PartidaRecordWhereInput
+    /**
+     * Limit how many PartidaRecords to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * PartidaRecord without action
+   */
+  export type PartidaRecordDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PartidaRecord
+     */
+    select?: PartidaRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PartidaRecord
+     */
+    omit?: PartidaRecordOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model AvisoRecord
+   */
+
+  export type AggregateAvisoRecord = {
+    _count: AvisoRecordCountAggregateOutputType | null
+    _min: AvisoRecordMinAggregateOutputType | null
+    _max: AvisoRecordMaxAggregateOutputType | null
+  }
+
+  export type AvisoRecordMinAggregateOutputType = {
+    id: string | null
+    tenant: string | null
+    createdAt: Date | null
+    classroomId: string | null
+    creadoPor: string | null
+    titulo: string | null
+    texto: string | null
+  }
+
+  export type AvisoRecordMaxAggregateOutputType = {
+    id: string | null
+    tenant: string | null
+    createdAt: Date | null
+    classroomId: string | null
+    creadoPor: string | null
+    titulo: string | null
+    texto: string | null
+  }
+
+  export type AvisoRecordCountAggregateOutputType = {
+    id: number
+    tenant: number
+    createdAt: number
+    classroomId: number
+    creadoPor: number
+    titulo: number
+    texto: number
+    _all: number
+  }
+
+
+  export type AvisoRecordMinAggregateInputType = {
+    id?: true
+    tenant?: true
+    createdAt?: true
+    classroomId?: true
+    creadoPor?: true
+    titulo?: true
+    texto?: true
+  }
+
+  export type AvisoRecordMaxAggregateInputType = {
+    id?: true
+    tenant?: true
+    createdAt?: true
+    classroomId?: true
+    creadoPor?: true
+    titulo?: true
+    texto?: true
+  }
+
+  export type AvisoRecordCountAggregateInputType = {
+    id?: true
+    tenant?: true
+    createdAt?: true
+    classroomId?: true
+    creadoPor?: true
+    titulo?: true
+    texto?: true
+    _all?: true
+  }
+
+  export type AvisoRecordAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AvisoRecord to aggregate.
+     */
+    where?: AvisoRecordWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AvisoRecords to fetch.
+     */
+    orderBy?: AvisoRecordOrderByWithRelationInput | AvisoRecordOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AvisoRecordWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AvisoRecords from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AvisoRecords.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AvisoRecords
+    **/
+    _count?: true | AvisoRecordCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AvisoRecordMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AvisoRecordMaxAggregateInputType
+  }
+
+  export type GetAvisoRecordAggregateType<T extends AvisoRecordAggregateArgs> = {
+        [P in keyof T & keyof AggregateAvisoRecord]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAvisoRecord[P]>
+      : GetScalarType<T[P], AggregateAvisoRecord[P]>
+  }
+
+
+
+
+  export type AvisoRecordGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AvisoRecordWhereInput
+    orderBy?: AvisoRecordOrderByWithAggregationInput | AvisoRecordOrderByWithAggregationInput[]
+    by: AvisoRecordScalarFieldEnum[] | AvisoRecordScalarFieldEnum
+    having?: AvisoRecordScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AvisoRecordCountAggregateInputType | true
+    _min?: AvisoRecordMinAggregateInputType
+    _max?: AvisoRecordMaxAggregateInputType
+  }
+
+  export type AvisoRecordGroupByOutputType = {
+    id: string
+    tenant: string
+    createdAt: Date
+    classroomId: string
+    creadoPor: string
+    titulo: string
+    texto: string
+    _count: AvisoRecordCountAggregateOutputType | null
+    _min: AvisoRecordMinAggregateOutputType | null
+    _max: AvisoRecordMaxAggregateOutputType | null
+  }
+
+  type GetAvisoRecordGroupByPayload<T extends AvisoRecordGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AvisoRecordGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AvisoRecordGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AvisoRecordGroupByOutputType[P]>
+            : GetScalarType<T[P], AvisoRecordGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AvisoRecordSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant?: boolean
+    createdAt?: boolean
+    classroomId?: boolean
+    creadoPor?: boolean
+    titulo?: boolean
+    texto?: boolean
+    classroom?: boolean | ClassroomRecordDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["avisoRecord"]>
+
+  export type AvisoRecordSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant?: boolean
+    createdAt?: boolean
+    classroomId?: boolean
+    creadoPor?: boolean
+    titulo?: boolean
+    texto?: boolean
+    classroom?: boolean | ClassroomRecordDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["avisoRecord"]>
+
+  export type AvisoRecordSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant?: boolean
+    createdAt?: boolean
+    classroomId?: boolean
+    creadoPor?: boolean
+    titulo?: boolean
+    texto?: boolean
+    classroom?: boolean | ClassroomRecordDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["avisoRecord"]>
+
+  export type AvisoRecordSelectScalar = {
+    id?: boolean
+    tenant?: boolean
+    createdAt?: boolean
+    classroomId?: boolean
+    creadoPor?: boolean
+    titulo?: boolean
+    texto?: boolean
+  }
+
+  export type AvisoRecordOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant" | "createdAt" | "classroomId" | "creadoPor" | "titulo" | "texto", ExtArgs["result"]["avisoRecord"]>
+  export type AvisoRecordInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    classroom?: boolean | ClassroomRecordDefaultArgs<ExtArgs>
+  }
+  export type AvisoRecordIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    classroom?: boolean | ClassroomRecordDefaultArgs<ExtArgs>
+  }
+  export type AvisoRecordIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    classroom?: boolean | ClassroomRecordDefaultArgs<ExtArgs>
+  }
+
+  export type $AvisoRecordPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AvisoRecord"
+    objects: {
+      classroom: Prisma.$ClassroomRecordPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenant: string
+      createdAt: Date
+      classroomId: string
+      creadoPor: string
+      titulo: string
+      texto: string
+    }, ExtArgs["result"]["avisoRecord"]>
+    composites: {}
+  }
+
+  type AvisoRecordGetPayload<S extends boolean | null | undefined | AvisoRecordDefaultArgs> = $Result.GetResult<Prisma.$AvisoRecordPayload, S>
+
+  type AvisoRecordCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AvisoRecordFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AvisoRecordCountAggregateInputType | true
+    }
+
+  export interface AvisoRecordDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AvisoRecord'], meta: { name: 'AvisoRecord' } }
+    /**
+     * Find zero or one AvisoRecord that matches the filter.
+     * @param {AvisoRecordFindUniqueArgs} args - Arguments to find a AvisoRecord
+     * @example
+     * // Get one AvisoRecord
+     * const avisoRecord = await prisma.avisoRecord.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AvisoRecordFindUniqueArgs>(args: SelectSubset<T, AvisoRecordFindUniqueArgs<ExtArgs>>): Prisma__AvisoRecordClient<$Result.GetResult<Prisma.$AvisoRecordPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one AvisoRecord that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AvisoRecordFindUniqueOrThrowArgs} args - Arguments to find a AvisoRecord
+     * @example
+     * // Get one AvisoRecord
+     * const avisoRecord = await prisma.avisoRecord.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AvisoRecordFindUniqueOrThrowArgs>(args: SelectSubset<T, AvisoRecordFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AvisoRecordClient<$Result.GetResult<Prisma.$AvisoRecordPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AvisoRecord that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AvisoRecordFindFirstArgs} args - Arguments to find a AvisoRecord
+     * @example
+     * // Get one AvisoRecord
+     * const avisoRecord = await prisma.avisoRecord.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AvisoRecordFindFirstArgs>(args?: SelectSubset<T, AvisoRecordFindFirstArgs<ExtArgs>>): Prisma__AvisoRecordClient<$Result.GetResult<Prisma.$AvisoRecordPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AvisoRecord that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AvisoRecordFindFirstOrThrowArgs} args - Arguments to find a AvisoRecord
+     * @example
+     * // Get one AvisoRecord
+     * const avisoRecord = await prisma.avisoRecord.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AvisoRecordFindFirstOrThrowArgs>(args?: SelectSubset<T, AvisoRecordFindFirstOrThrowArgs<ExtArgs>>): Prisma__AvisoRecordClient<$Result.GetResult<Prisma.$AvisoRecordPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more AvisoRecords that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AvisoRecordFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AvisoRecords
+     * const avisoRecords = await prisma.avisoRecord.findMany()
+     * 
+     * // Get first 10 AvisoRecords
+     * const avisoRecords = await prisma.avisoRecord.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const avisoRecordWithIdOnly = await prisma.avisoRecord.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AvisoRecordFindManyArgs>(args?: SelectSubset<T, AvisoRecordFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AvisoRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a AvisoRecord.
+     * @param {AvisoRecordCreateArgs} args - Arguments to create a AvisoRecord.
+     * @example
+     * // Create one AvisoRecord
+     * const AvisoRecord = await prisma.avisoRecord.create({
+     *   data: {
+     *     // ... data to create a AvisoRecord
+     *   }
+     * })
+     * 
+     */
+    create<T extends AvisoRecordCreateArgs>(args: SelectSubset<T, AvisoRecordCreateArgs<ExtArgs>>): Prisma__AvisoRecordClient<$Result.GetResult<Prisma.$AvisoRecordPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many AvisoRecords.
+     * @param {AvisoRecordCreateManyArgs} args - Arguments to create many AvisoRecords.
+     * @example
+     * // Create many AvisoRecords
+     * const avisoRecord = await prisma.avisoRecord.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AvisoRecordCreateManyArgs>(args?: SelectSubset<T, AvisoRecordCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many AvisoRecords and returns the data saved in the database.
+     * @param {AvisoRecordCreateManyAndReturnArgs} args - Arguments to create many AvisoRecords.
+     * @example
+     * // Create many AvisoRecords
+     * const avisoRecord = await prisma.avisoRecord.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many AvisoRecords and only return the `id`
+     * const avisoRecordWithIdOnly = await prisma.avisoRecord.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AvisoRecordCreateManyAndReturnArgs>(args?: SelectSubset<T, AvisoRecordCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AvisoRecordPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a AvisoRecord.
+     * @param {AvisoRecordDeleteArgs} args - Arguments to delete one AvisoRecord.
+     * @example
+     * // Delete one AvisoRecord
+     * const AvisoRecord = await prisma.avisoRecord.delete({
+     *   where: {
+     *     // ... filter to delete one AvisoRecord
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AvisoRecordDeleteArgs>(args: SelectSubset<T, AvisoRecordDeleteArgs<ExtArgs>>): Prisma__AvisoRecordClient<$Result.GetResult<Prisma.$AvisoRecordPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one AvisoRecord.
+     * @param {AvisoRecordUpdateArgs} args - Arguments to update one AvisoRecord.
+     * @example
+     * // Update one AvisoRecord
+     * const avisoRecord = await prisma.avisoRecord.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AvisoRecordUpdateArgs>(args: SelectSubset<T, AvisoRecordUpdateArgs<ExtArgs>>): Prisma__AvisoRecordClient<$Result.GetResult<Prisma.$AvisoRecordPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more AvisoRecords.
+     * @param {AvisoRecordDeleteManyArgs} args - Arguments to filter AvisoRecords to delete.
+     * @example
+     * // Delete a few AvisoRecords
+     * const { count } = await prisma.avisoRecord.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AvisoRecordDeleteManyArgs>(args?: SelectSubset<T, AvisoRecordDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AvisoRecords.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AvisoRecordUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AvisoRecords
+     * const avisoRecord = await prisma.avisoRecord.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AvisoRecordUpdateManyArgs>(args: SelectSubset<T, AvisoRecordUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AvisoRecords and returns the data updated in the database.
+     * @param {AvisoRecordUpdateManyAndReturnArgs} args - Arguments to update many AvisoRecords.
+     * @example
+     * // Update many AvisoRecords
+     * const avisoRecord = await prisma.avisoRecord.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more AvisoRecords and only return the `id`
+     * const avisoRecordWithIdOnly = await prisma.avisoRecord.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends AvisoRecordUpdateManyAndReturnArgs>(args: SelectSubset<T, AvisoRecordUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AvisoRecordPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one AvisoRecord.
+     * @param {AvisoRecordUpsertArgs} args - Arguments to update or create a AvisoRecord.
+     * @example
+     * // Update or create a AvisoRecord
+     * const avisoRecord = await prisma.avisoRecord.upsert({
+     *   create: {
+     *     // ... data to create a AvisoRecord
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AvisoRecord we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AvisoRecordUpsertArgs>(args: SelectSubset<T, AvisoRecordUpsertArgs<ExtArgs>>): Prisma__AvisoRecordClient<$Result.GetResult<Prisma.$AvisoRecordPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of AvisoRecords.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AvisoRecordCountArgs} args - Arguments to filter AvisoRecords to count.
+     * @example
+     * // Count the number of AvisoRecords
+     * const count = await prisma.avisoRecord.count({
+     *   where: {
+     *     // ... the filter for the AvisoRecords we want to count
+     *   }
+     * })
+    **/
+    count<T extends AvisoRecordCountArgs>(
+      args?: Subset<T, AvisoRecordCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AvisoRecordCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AvisoRecord.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AvisoRecordAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AvisoRecordAggregateArgs>(args: Subset<T, AvisoRecordAggregateArgs>): Prisma.PrismaPromise<GetAvisoRecordAggregateType<T>>
+
+    /**
+     * Group by AvisoRecord.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AvisoRecordGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AvisoRecordGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AvisoRecordGroupByArgs['orderBy'] }
+        : { orderBy?: AvisoRecordGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AvisoRecordGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAvisoRecordGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AvisoRecord model
+   */
+  readonly fields: AvisoRecordFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AvisoRecord.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AvisoRecordClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    classroom<T extends ClassroomRecordDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ClassroomRecordDefaultArgs<ExtArgs>>): Prisma__ClassroomRecordClient<$Result.GetResult<Prisma.$ClassroomRecordPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AvisoRecord model
+   */
+  interface AvisoRecordFieldRefs {
+    readonly id: FieldRef<"AvisoRecord", 'String'>
+    readonly tenant: FieldRef<"AvisoRecord", 'String'>
+    readonly createdAt: FieldRef<"AvisoRecord", 'DateTime'>
+    readonly classroomId: FieldRef<"AvisoRecord", 'String'>
+    readonly creadoPor: FieldRef<"AvisoRecord", 'String'>
+    readonly titulo: FieldRef<"AvisoRecord", 'String'>
+    readonly texto: FieldRef<"AvisoRecord", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AvisoRecord findUnique
+   */
+  export type AvisoRecordFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AvisoRecord
+     */
+    select?: AvisoRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AvisoRecord
+     */
+    omit?: AvisoRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AvisoRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which AvisoRecord to fetch.
+     */
+    where: AvisoRecordWhereUniqueInput
+  }
+
+  /**
+   * AvisoRecord findUniqueOrThrow
+   */
+  export type AvisoRecordFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AvisoRecord
+     */
+    select?: AvisoRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AvisoRecord
+     */
+    omit?: AvisoRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AvisoRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which AvisoRecord to fetch.
+     */
+    where: AvisoRecordWhereUniqueInput
+  }
+
+  /**
+   * AvisoRecord findFirst
+   */
+  export type AvisoRecordFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AvisoRecord
+     */
+    select?: AvisoRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AvisoRecord
+     */
+    omit?: AvisoRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AvisoRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which AvisoRecord to fetch.
+     */
+    where?: AvisoRecordWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AvisoRecords to fetch.
+     */
+    orderBy?: AvisoRecordOrderByWithRelationInput | AvisoRecordOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AvisoRecords.
+     */
+    cursor?: AvisoRecordWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AvisoRecords from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AvisoRecords.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AvisoRecords.
+     */
+    distinct?: AvisoRecordScalarFieldEnum | AvisoRecordScalarFieldEnum[]
+  }
+
+  /**
+   * AvisoRecord findFirstOrThrow
+   */
+  export type AvisoRecordFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AvisoRecord
+     */
+    select?: AvisoRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AvisoRecord
+     */
+    omit?: AvisoRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AvisoRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which AvisoRecord to fetch.
+     */
+    where?: AvisoRecordWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AvisoRecords to fetch.
+     */
+    orderBy?: AvisoRecordOrderByWithRelationInput | AvisoRecordOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AvisoRecords.
+     */
+    cursor?: AvisoRecordWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AvisoRecords from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AvisoRecords.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AvisoRecords.
+     */
+    distinct?: AvisoRecordScalarFieldEnum | AvisoRecordScalarFieldEnum[]
+  }
+
+  /**
+   * AvisoRecord findMany
+   */
+  export type AvisoRecordFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AvisoRecord
+     */
+    select?: AvisoRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AvisoRecord
+     */
+    omit?: AvisoRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AvisoRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which AvisoRecords to fetch.
+     */
+    where?: AvisoRecordWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AvisoRecords to fetch.
+     */
+    orderBy?: AvisoRecordOrderByWithRelationInput | AvisoRecordOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AvisoRecords.
+     */
+    cursor?: AvisoRecordWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AvisoRecords from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AvisoRecords.
+     */
+    skip?: number
+    distinct?: AvisoRecordScalarFieldEnum | AvisoRecordScalarFieldEnum[]
+  }
+
+  /**
+   * AvisoRecord create
+   */
+  export type AvisoRecordCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AvisoRecord
+     */
+    select?: AvisoRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AvisoRecord
+     */
+    omit?: AvisoRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AvisoRecordInclude<ExtArgs> | null
+    /**
+     * The data needed to create a AvisoRecord.
+     */
+    data: XOR<AvisoRecordCreateInput, AvisoRecordUncheckedCreateInput>
+  }
+
+  /**
+   * AvisoRecord createMany
+   */
+  export type AvisoRecordCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AvisoRecords.
+     */
+    data: AvisoRecordCreateManyInput | AvisoRecordCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AvisoRecord createManyAndReturn
+   */
+  export type AvisoRecordCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AvisoRecord
+     */
+    select?: AvisoRecordSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AvisoRecord
+     */
+    omit?: AvisoRecordOmit<ExtArgs> | null
+    /**
+     * The data used to create many AvisoRecords.
+     */
+    data: AvisoRecordCreateManyInput | AvisoRecordCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AvisoRecordIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AvisoRecord update
+   */
+  export type AvisoRecordUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AvisoRecord
+     */
+    select?: AvisoRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AvisoRecord
+     */
+    omit?: AvisoRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AvisoRecordInclude<ExtArgs> | null
+    /**
+     * The data needed to update a AvisoRecord.
+     */
+    data: XOR<AvisoRecordUpdateInput, AvisoRecordUncheckedUpdateInput>
+    /**
+     * Choose, which AvisoRecord to update.
+     */
+    where: AvisoRecordWhereUniqueInput
+  }
+
+  /**
+   * AvisoRecord updateMany
+   */
+  export type AvisoRecordUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AvisoRecords.
+     */
+    data: XOR<AvisoRecordUpdateManyMutationInput, AvisoRecordUncheckedUpdateManyInput>
+    /**
+     * Filter which AvisoRecords to update
+     */
+    where?: AvisoRecordWhereInput
+    /**
+     * Limit how many AvisoRecords to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AvisoRecord updateManyAndReturn
+   */
+  export type AvisoRecordUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AvisoRecord
+     */
+    select?: AvisoRecordSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AvisoRecord
+     */
+    omit?: AvisoRecordOmit<ExtArgs> | null
+    /**
+     * The data used to update AvisoRecords.
+     */
+    data: XOR<AvisoRecordUpdateManyMutationInput, AvisoRecordUncheckedUpdateManyInput>
+    /**
+     * Filter which AvisoRecords to update
+     */
+    where?: AvisoRecordWhereInput
+    /**
+     * Limit how many AvisoRecords to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AvisoRecordIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AvisoRecord upsert
+   */
+  export type AvisoRecordUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AvisoRecord
+     */
+    select?: AvisoRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AvisoRecord
+     */
+    omit?: AvisoRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AvisoRecordInclude<ExtArgs> | null
+    /**
+     * The filter to search for the AvisoRecord to update in case it exists.
+     */
+    where: AvisoRecordWhereUniqueInput
+    /**
+     * In case the AvisoRecord found by the `where` argument doesn't exist, create a new AvisoRecord with this data.
+     */
+    create: XOR<AvisoRecordCreateInput, AvisoRecordUncheckedCreateInput>
+    /**
+     * In case the AvisoRecord was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AvisoRecordUpdateInput, AvisoRecordUncheckedUpdateInput>
+  }
+
+  /**
+   * AvisoRecord delete
+   */
+  export type AvisoRecordDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AvisoRecord
+     */
+    select?: AvisoRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AvisoRecord
+     */
+    omit?: AvisoRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AvisoRecordInclude<ExtArgs> | null
+    /**
+     * Filter which AvisoRecord to delete.
+     */
+    where: AvisoRecordWhereUniqueInput
+  }
+
+  /**
+   * AvisoRecord deleteMany
+   */
+  export type AvisoRecordDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AvisoRecords to delete
+     */
+    where?: AvisoRecordWhereInput
+    /**
+     * Limit how many AvisoRecords to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * AvisoRecord without action
+   */
+  export type AvisoRecordDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AvisoRecord
+     */
+    select?: AvisoRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AvisoRecord
+     */
+    omit?: AvisoRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AvisoRecordInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model AsistenciaRecord
+   */
+
+  export type AggregateAsistenciaRecord = {
+    _count: AsistenciaRecordCountAggregateOutputType | null
+    _min: AsistenciaRecordMinAggregateOutputType | null
+    _max: AsistenciaRecordMaxAggregateOutputType | null
+  }
+
+  export type AsistenciaRecordMinAggregateOutputType = {
+    id: string | null
+    tenant: string | null
+    classroomId: string | null
+    perfilId: string | null
+    fecha: string | null
+    estado: string | null
+  }
+
+  export type AsistenciaRecordMaxAggregateOutputType = {
+    id: string | null
+    tenant: string | null
+    classroomId: string | null
+    perfilId: string | null
+    fecha: string | null
+    estado: string | null
+  }
+
+  export type AsistenciaRecordCountAggregateOutputType = {
+    id: number
+    tenant: number
+    classroomId: number
+    perfilId: number
+    fecha: number
+    estado: number
+    _all: number
+  }
+
+
+  export type AsistenciaRecordMinAggregateInputType = {
+    id?: true
+    tenant?: true
+    classroomId?: true
+    perfilId?: true
+    fecha?: true
+    estado?: true
+  }
+
+  export type AsistenciaRecordMaxAggregateInputType = {
+    id?: true
+    tenant?: true
+    classroomId?: true
+    perfilId?: true
+    fecha?: true
+    estado?: true
+  }
+
+  export type AsistenciaRecordCountAggregateInputType = {
+    id?: true
+    tenant?: true
+    classroomId?: true
+    perfilId?: true
+    fecha?: true
+    estado?: true
+    _all?: true
+  }
+
+  export type AsistenciaRecordAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AsistenciaRecord to aggregate.
+     */
+    where?: AsistenciaRecordWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AsistenciaRecords to fetch.
+     */
+    orderBy?: AsistenciaRecordOrderByWithRelationInput | AsistenciaRecordOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AsistenciaRecordWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AsistenciaRecords from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AsistenciaRecords.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AsistenciaRecords
+    **/
+    _count?: true | AsistenciaRecordCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AsistenciaRecordMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AsistenciaRecordMaxAggregateInputType
+  }
+
+  export type GetAsistenciaRecordAggregateType<T extends AsistenciaRecordAggregateArgs> = {
+        [P in keyof T & keyof AggregateAsistenciaRecord]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAsistenciaRecord[P]>
+      : GetScalarType<T[P], AggregateAsistenciaRecord[P]>
+  }
+
+
+
+
+  export type AsistenciaRecordGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AsistenciaRecordWhereInput
+    orderBy?: AsistenciaRecordOrderByWithAggregationInput | AsistenciaRecordOrderByWithAggregationInput[]
+    by: AsistenciaRecordScalarFieldEnum[] | AsistenciaRecordScalarFieldEnum
+    having?: AsistenciaRecordScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AsistenciaRecordCountAggregateInputType | true
+    _min?: AsistenciaRecordMinAggregateInputType
+    _max?: AsistenciaRecordMaxAggregateInputType
+  }
+
+  export type AsistenciaRecordGroupByOutputType = {
+    id: string
+    tenant: string
+    classroomId: string
+    perfilId: string
+    fecha: string
+    estado: string
+    _count: AsistenciaRecordCountAggregateOutputType | null
+    _min: AsistenciaRecordMinAggregateOutputType | null
+    _max: AsistenciaRecordMaxAggregateOutputType | null
+  }
+
+  type GetAsistenciaRecordGroupByPayload<T extends AsistenciaRecordGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AsistenciaRecordGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AsistenciaRecordGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AsistenciaRecordGroupByOutputType[P]>
+            : GetScalarType<T[P], AsistenciaRecordGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AsistenciaRecordSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant?: boolean
+    classroomId?: boolean
+    perfilId?: boolean
+    fecha?: boolean
+    estado?: boolean
+    classroom?: boolean | ClassroomRecordDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["asistenciaRecord"]>
+
+  export type AsistenciaRecordSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant?: boolean
+    classroomId?: boolean
+    perfilId?: boolean
+    fecha?: boolean
+    estado?: boolean
+    classroom?: boolean | ClassroomRecordDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["asistenciaRecord"]>
+
+  export type AsistenciaRecordSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant?: boolean
+    classroomId?: boolean
+    perfilId?: boolean
+    fecha?: boolean
+    estado?: boolean
+    classroom?: boolean | ClassroomRecordDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["asistenciaRecord"]>
+
+  export type AsistenciaRecordSelectScalar = {
+    id?: boolean
+    tenant?: boolean
+    classroomId?: boolean
+    perfilId?: boolean
+    fecha?: boolean
+    estado?: boolean
+  }
+
+  export type AsistenciaRecordOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant" | "classroomId" | "perfilId" | "fecha" | "estado", ExtArgs["result"]["asistenciaRecord"]>
+  export type AsistenciaRecordInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    classroom?: boolean | ClassroomRecordDefaultArgs<ExtArgs>
+  }
+  export type AsistenciaRecordIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    classroom?: boolean | ClassroomRecordDefaultArgs<ExtArgs>
+  }
+  export type AsistenciaRecordIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    classroom?: boolean | ClassroomRecordDefaultArgs<ExtArgs>
+  }
+
+  export type $AsistenciaRecordPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AsistenciaRecord"
+    objects: {
+      classroom: Prisma.$ClassroomRecordPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenant: string
+      classroomId: string
+      perfilId: string
+      /**
+       * Dia en hora de Lima, "AAAA-MM-DD".
+       */
+      fecha: string
+      /**
+       * "presente", "tarde" o "falta".
+       */
+      estado: string
+    }, ExtArgs["result"]["asistenciaRecord"]>
+    composites: {}
+  }
+
+  type AsistenciaRecordGetPayload<S extends boolean | null | undefined | AsistenciaRecordDefaultArgs> = $Result.GetResult<Prisma.$AsistenciaRecordPayload, S>
+
+  type AsistenciaRecordCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AsistenciaRecordFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AsistenciaRecordCountAggregateInputType | true
+    }
+
+  export interface AsistenciaRecordDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AsistenciaRecord'], meta: { name: 'AsistenciaRecord' } }
+    /**
+     * Find zero or one AsistenciaRecord that matches the filter.
+     * @param {AsistenciaRecordFindUniqueArgs} args - Arguments to find a AsistenciaRecord
+     * @example
+     * // Get one AsistenciaRecord
+     * const asistenciaRecord = await prisma.asistenciaRecord.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AsistenciaRecordFindUniqueArgs>(args: SelectSubset<T, AsistenciaRecordFindUniqueArgs<ExtArgs>>): Prisma__AsistenciaRecordClient<$Result.GetResult<Prisma.$AsistenciaRecordPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one AsistenciaRecord that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AsistenciaRecordFindUniqueOrThrowArgs} args - Arguments to find a AsistenciaRecord
+     * @example
+     * // Get one AsistenciaRecord
+     * const asistenciaRecord = await prisma.asistenciaRecord.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AsistenciaRecordFindUniqueOrThrowArgs>(args: SelectSubset<T, AsistenciaRecordFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AsistenciaRecordClient<$Result.GetResult<Prisma.$AsistenciaRecordPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AsistenciaRecord that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AsistenciaRecordFindFirstArgs} args - Arguments to find a AsistenciaRecord
+     * @example
+     * // Get one AsistenciaRecord
+     * const asistenciaRecord = await prisma.asistenciaRecord.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AsistenciaRecordFindFirstArgs>(args?: SelectSubset<T, AsistenciaRecordFindFirstArgs<ExtArgs>>): Prisma__AsistenciaRecordClient<$Result.GetResult<Prisma.$AsistenciaRecordPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AsistenciaRecord that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AsistenciaRecordFindFirstOrThrowArgs} args - Arguments to find a AsistenciaRecord
+     * @example
+     * // Get one AsistenciaRecord
+     * const asistenciaRecord = await prisma.asistenciaRecord.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AsistenciaRecordFindFirstOrThrowArgs>(args?: SelectSubset<T, AsistenciaRecordFindFirstOrThrowArgs<ExtArgs>>): Prisma__AsistenciaRecordClient<$Result.GetResult<Prisma.$AsistenciaRecordPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more AsistenciaRecords that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AsistenciaRecordFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AsistenciaRecords
+     * const asistenciaRecords = await prisma.asistenciaRecord.findMany()
+     * 
+     * // Get first 10 AsistenciaRecords
+     * const asistenciaRecords = await prisma.asistenciaRecord.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const asistenciaRecordWithIdOnly = await prisma.asistenciaRecord.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AsistenciaRecordFindManyArgs>(args?: SelectSubset<T, AsistenciaRecordFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AsistenciaRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a AsistenciaRecord.
+     * @param {AsistenciaRecordCreateArgs} args - Arguments to create a AsistenciaRecord.
+     * @example
+     * // Create one AsistenciaRecord
+     * const AsistenciaRecord = await prisma.asistenciaRecord.create({
+     *   data: {
+     *     // ... data to create a AsistenciaRecord
+     *   }
+     * })
+     * 
+     */
+    create<T extends AsistenciaRecordCreateArgs>(args: SelectSubset<T, AsistenciaRecordCreateArgs<ExtArgs>>): Prisma__AsistenciaRecordClient<$Result.GetResult<Prisma.$AsistenciaRecordPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many AsistenciaRecords.
+     * @param {AsistenciaRecordCreateManyArgs} args - Arguments to create many AsistenciaRecords.
+     * @example
+     * // Create many AsistenciaRecords
+     * const asistenciaRecord = await prisma.asistenciaRecord.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AsistenciaRecordCreateManyArgs>(args?: SelectSubset<T, AsistenciaRecordCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many AsistenciaRecords and returns the data saved in the database.
+     * @param {AsistenciaRecordCreateManyAndReturnArgs} args - Arguments to create many AsistenciaRecords.
+     * @example
+     * // Create many AsistenciaRecords
+     * const asistenciaRecord = await prisma.asistenciaRecord.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many AsistenciaRecords and only return the `id`
+     * const asistenciaRecordWithIdOnly = await prisma.asistenciaRecord.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AsistenciaRecordCreateManyAndReturnArgs>(args?: SelectSubset<T, AsistenciaRecordCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AsistenciaRecordPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a AsistenciaRecord.
+     * @param {AsistenciaRecordDeleteArgs} args - Arguments to delete one AsistenciaRecord.
+     * @example
+     * // Delete one AsistenciaRecord
+     * const AsistenciaRecord = await prisma.asistenciaRecord.delete({
+     *   where: {
+     *     // ... filter to delete one AsistenciaRecord
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AsistenciaRecordDeleteArgs>(args: SelectSubset<T, AsistenciaRecordDeleteArgs<ExtArgs>>): Prisma__AsistenciaRecordClient<$Result.GetResult<Prisma.$AsistenciaRecordPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one AsistenciaRecord.
+     * @param {AsistenciaRecordUpdateArgs} args - Arguments to update one AsistenciaRecord.
+     * @example
+     * // Update one AsistenciaRecord
+     * const asistenciaRecord = await prisma.asistenciaRecord.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AsistenciaRecordUpdateArgs>(args: SelectSubset<T, AsistenciaRecordUpdateArgs<ExtArgs>>): Prisma__AsistenciaRecordClient<$Result.GetResult<Prisma.$AsistenciaRecordPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more AsistenciaRecords.
+     * @param {AsistenciaRecordDeleteManyArgs} args - Arguments to filter AsistenciaRecords to delete.
+     * @example
+     * // Delete a few AsistenciaRecords
+     * const { count } = await prisma.asistenciaRecord.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AsistenciaRecordDeleteManyArgs>(args?: SelectSubset<T, AsistenciaRecordDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AsistenciaRecords.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AsistenciaRecordUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AsistenciaRecords
+     * const asistenciaRecord = await prisma.asistenciaRecord.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AsistenciaRecordUpdateManyArgs>(args: SelectSubset<T, AsistenciaRecordUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AsistenciaRecords and returns the data updated in the database.
+     * @param {AsistenciaRecordUpdateManyAndReturnArgs} args - Arguments to update many AsistenciaRecords.
+     * @example
+     * // Update many AsistenciaRecords
+     * const asistenciaRecord = await prisma.asistenciaRecord.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more AsistenciaRecords and only return the `id`
+     * const asistenciaRecordWithIdOnly = await prisma.asistenciaRecord.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends AsistenciaRecordUpdateManyAndReturnArgs>(args: SelectSubset<T, AsistenciaRecordUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AsistenciaRecordPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one AsistenciaRecord.
+     * @param {AsistenciaRecordUpsertArgs} args - Arguments to update or create a AsistenciaRecord.
+     * @example
+     * // Update or create a AsistenciaRecord
+     * const asistenciaRecord = await prisma.asistenciaRecord.upsert({
+     *   create: {
+     *     // ... data to create a AsistenciaRecord
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AsistenciaRecord we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AsistenciaRecordUpsertArgs>(args: SelectSubset<T, AsistenciaRecordUpsertArgs<ExtArgs>>): Prisma__AsistenciaRecordClient<$Result.GetResult<Prisma.$AsistenciaRecordPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of AsistenciaRecords.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AsistenciaRecordCountArgs} args - Arguments to filter AsistenciaRecords to count.
+     * @example
+     * // Count the number of AsistenciaRecords
+     * const count = await prisma.asistenciaRecord.count({
+     *   where: {
+     *     // ... the filter for the AsistenciaRecords we want to count
+     *   }
+     * })
+    **/
+    count<T extends AsistenciaRecordCountArgs>(
+      args?: Subset<T, AsistenciaRecordCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AsistenciaRecordCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AsistenciaRecord.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AsistenciaRecordAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AsistenciaRecordAggregateArgs>(args: Subset<T, AsistenciaRecordAggregateArgs>): Prisma.PrismaPromise<GetAsistenciaRecordAggregateType<T>>
+
+    /**
+     * Group by AsistenciaRecord.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AsistenciaRecordGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AsistenciaRecordGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AsistenciaRecordGroupByArgs['orderBy'] }
+        : { orderBy?: AsistenciaRecordGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AsistenciaRecordGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAsistenciaRecordGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AsistenciaRecord model
+   */
+  readonly fields: AsistenciaRecordFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AsistenciaRecord.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AsistenciaRecordClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    classroom<T extends ClassroomRecordDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ClassroomRecordDefaultArgs<ExtArgs>>): Prisma__ClassroomRecordClient<$Result.GetResult<Prisma.$ClassroomRecordPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AsistenciaRecord model
+   */
+  interface AsistenciaRecordFieldRefs {
+    readonly id: FieldRef<"AsistenciaRecord", 'String'>
+    readonly tenant: FieldRef<"AsistenciaRecord", 'String'>
+    readonly classroomId: FieldRef<"AsistenciaRecord", 'String'>
+    readonly perfilId: FieldRef<"AsistenciaRecord", 'String'>
+    readonly fecha: FieldRef<"AsistenciaRecord", 'String'>
+    readonly estado: FieldRef<"AsistenciaRecord", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AsistenciaRecord findUnique
+   */
+  export type AsistenciaRecordFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AsistenciaRecord
+     */
+    select?: AsistenciaRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AsistenciaRecord
+     */
+    omit?: AsistenciaRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AsistenciaRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which AsistenciaRecord to fetch.
+     */
+    where: AsistenciaRecordWhereUniqueInput
+  }
+
+  /**
+   * AsistenciaRecord findUniqueOrThrow
+   */
+  export type AsistenciaRecordFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AsistenciaRecord
+     */
+    select?: AsistenciaRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AsistenciaRecord
+     */
+    omit?: AsistenciaRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AsistenciaRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which AsistenciaRecord to fetch.
+     */
+    where: AsistenciaRecordWhereUniqueInput
+  }
+
+  /**
+   * AsistenciaRecord findFirst
+   */
+  export type AsistenciaRecordFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AsistenciaRecord
+     */
+    select?: AsistenciaRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AsistenciaRecord
+     */
+    omit?: AsistenciaRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AsistenciaRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which AsistenciaRecord to fetch.
+     */
+    where?: AsistenciaRecordWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AsistenciaRecords to fetch.
+     */
+    orderBy?: AsistenciaRecordOrderByWithRelationInput | AsistenciaRecordOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AsistenciaRecords.
+     */
+    cursor?: AsistenciaRecordWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AsistenciaRecords from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AsistenciaRecords.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AsistenciaRecords.
+     */
+    distinct?: AsistenciaRecordScalarFieldEnum | AsistenciaRecordScalarFieldEnum[]
+  }
+
+  /**
+   * AsistenciaRecord findFirstOrThrow
+   */
+  export type AsistenciaRecordFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AsistenciaRecord
+     */
+    select?: AsistenciaRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AsistenciaRecord
+     */
+    omit?: AsistenciaRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AsistenciaRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which AsistenciaRecord to fetch.
+     */
+    where?: AsistenciaRecordWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AsistenciaRecords to fetch.
+     */
+    orderBy?: AsistenciaRecordOrderByWithRelationInput | AsistenciaRecordOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AsistenciaRecords.
+     */
+    cursor?: AsistenciaRecordWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AsistenciaRecords from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AsistenciaRecords.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AsistenciaRecords.
+     */
+    distinct?: AsistenciaRecordScalarFieldEnum | AsistenciaRecordScalarFieldEnum[]
+  }
+
+  /**
+   * AsistenciaRecord findMany
+   */
+  export type AsistenciaRecordFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AsistenciaRecord
+     */
+    select?: AsistenciaRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AsistenciaRecord
+     */
+    omit?: AsistenciaRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AsistenciaRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which AsistenciaRecords to fetch.
+     */
+    where?: AsistenciaRecordWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AsistenciaRecords to fetch.
+     */
+    orderBy?: AsistenciaRecordOrderByWithRelationInput | AsistenciaRecordOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AsistenciaRecords.
+     */
+    cursor?: AsistenciaRecordWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AsistenciaRecords from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AsistenciaRecords.
+     */
+    skip?: number
+    distinct?: AsistenciaRecordScalarFieldEnum | AsistenciaRecordScalarFieldEnum[]
+  }
+
+  /**
+   * AsistenciaRecord create
+   */
+  export type AsistenciaRecordCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AsistenciaRecord
+     */
+    select?: AsistenciaRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AsistenciaRecord
+     */
+    omit?: AsistenciaRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AsistenciaRecordInclude<ExtArgs> | null
+    /**
+     * The data needed to create a AsistenciaRecord.
+     */
+    data: XOR<AsistenciaRecordCreateInput, AsistenciaRecordUncheckedCreateInput>
+  }
+
+  /**
+   * AsistenciaRecord createMany
+   */
+  export type AsistenciaRecordCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AsistenciaRecords.
+     */
+    data: AsistenciaRecordCreateManyInput | AsistenciaRecordCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AsistenciaRecord createManyAndReturn
+   */
+  export type AsistenciaRecordCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AsistenciaRecord
+     */
+    select?: AsistenciaRecordSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AsistenciaRecord
+     */
+    omit?: AsistenciaRecordOmit<ExtArgs> | null
+    /**
+     * The data used to create many AsistenciaRecords.
+     */
+    data: AsistenciaRecordCreateManyInput | AsistenciaRecordCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AsistenciaRecordIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AsistenciaRecord update
+   */
+  export type AsistenciaRecordUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AsistenciaRecord
+     */
+    select?: AsistenciaRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AsistenciaRecord
+     */
+    omit?: AsistenciaRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AsistenciaRecordInclude<ExtArgs> | null
+    /**
+     * The data needed to update a AsistenciaRecord.
+     */
+    data: XOR<AsistenciaRecordUpdateInput, AsistenciaRecordUncheckedUpdateInput>
+    /**
+     * Choose, which AsistenciaRecord to update.
+     */
+    where: AsistenciaRecordWhereUniqueInput
+  }
+
+  /**
+   * AsistenciaRecord updateMany
+   */
+  export type AsistenciaRecordUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AsistenciaRecords.
+     */
+    data: XOR<AsistenciaRecordUpdateManyMutationInput, AsistenciaRecordUncheckedUpdateManyInput>
+    /**
+     * Filter which AsistenciaRecords to update
+     */
+    where?: AsistenciaRecordWhereInput
+    /**
+     * Limit how many AsistenciaRecords to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AsistenciaRecord updateManyAndReturn
+   */
+  export type AsistenciaRecordUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AsistenciaRecord
+     */
+    select?: AsistenciaRecordSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AsistenciaRecord
+     */
+    omit?: AsistenciaRecordOmit<ExtArgs> | null
+    /**
+     * The data used to update AsistenciaRecords.
+     */
+    data: XOR<AsistenciaRecordUpdateManyMutationInput, AsistenciaRecordUncheckedUpdateManyInput>
+    /**
+     * Filter which AsistenciaRecords to update
+     */
+    where?: AsistenciaRecordWhereInput
+    /**
+     * Limit how many AsistenciaRecords to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AsistenciaRecordIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AsistenciaRecord upsert
+   */
+  export type AsistenciaRecordUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AsistenciaRecord
+     */
+    select?: AsistenciaRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AsistenciaRecord
+     */
+    omit?: AsistenciaRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AsistenciaRecordInclude<ExtArgs> | null
+    /**
+     * The filter to search for the AsistenciaRecord to update in case it exists.
+     */
+    where: AsistenciaRecordWhereUniqueInput
+    /**
+     * In case the AsistenciaRecord found by the `where` argument doesn't exist, create a new AsistenciaRecord with this data.
+     */
+    create: XOR<AsistenciaRecordCreateInput, AsistenciaRecordUncheckedCreateInput>
+    /**
+     * In case the AsistenciaRecord was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AsistenciaRecordUpdateInput, AsistenciaRecordUncheckedUpdateInput>
+  }
+
+  /**
+   * AsistenciaRecord delete
+   */
+  export type AsistenciaRecordDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AsistenciaRecord
+     */
+    select?: AsistenciaRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AsistenciaRecord
+     */
+    omit?: AsistenciaRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AsistenciaRecordInclude<ExtArgs> | null
+    /**
+     * Filter which AsistenciaRecord to delete.
+     */
+    where: AsistenciaRecordWhereUniqueInput
+  }
+
+  /**
+   * AsistenciaRecord deleteMany
+   */
+  export type AsistenciaRecordDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AsistenciaRecords to delete
+     */
+    where?: AsistenciaRecordWhereInput
+    /**
+     * Limit how many AsistenciaRecords to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * AsistenciaRecord without action
+   */
+  export type AsistenciaRecordDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AsistenciaRecord
+     */
+    select?: AsistenciaRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AsistenciaRecord
+     */
+    omit?: AsistenciaRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AsistenciaRecordInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -16227,7 +22523,8 @@ export namespace Prisma {
     updatedAt: 'updatedAt',
     eje: 'eje',
     nombre: 'nombre',
-    orden: 'orden'
+    orden: 'orden',
+    instituciones: 'instituciones'
   };
 
   export type AsignaturaRecordScalarFieldEnum = (typeof AsignaturaRecordScalarFieldEnum)[keyof typeof AsignaturaRecordScalarFieldEnum]
@@ -16302,6 +22599,84 @@ export namespace Prisma {
   };
 
   export type ProgresoTemaRecordScalarFieldEnum = (typeof ProgresoTemaRecordScalarFieldEnum)[keyof typeof ProgresoTemaRecordScalarFieldEnum]
+
+
+  export const EvaluacionRecordScalarFieldEnum: {
+    id: 'id',
+    tenant: 'tenant',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt',
+    classroomId: 'classroomId',
+    creadoPor: 'creadoPor',
+    tipo: 'tipo',
+    titulo: 'titulo',
+    instrucciones: 'instrucciones',
+    preguntas: 'preguntas',
+    duracionMin: 'duracionMin',
+    intentosMax: 'intentosMax',
+    abreEn: 'abreEn',
+    cierraEn: 'cierraEn',
+    estado: 'estado'
+  };
+
+  export type EvaluacionRecordScalarFieldEnum = (typeof EvaluacionRecordScalarFieldEnum)[keyof typeof EvaluacionRecordScalarFieldEnum]
+
+
+  export const EntregaRecordScalarFieldEnum: {
+    id: 'id',
+    tenant: 'tenant',
+    evaluacionId: 'evaluacionId',
+    alumnoId: 'alumnoId',
+    intento: 'intento',
+    iniciadaEn: 'iniciadaEn',
+    venceEn: 'venceEn',
+    entregadaEn: 'entregadaEn',
+    respuestas: 'respuestas',
+    aciertos: 'aciertos',
+    total: 'total'
+  };
+
+  export type EntregaRecordScalarFieldEnum = (typeof EntregaRecordScalarFieldEnum)[keyof typeof EntregaRecordScalarFieldEnum]
+
+
+  export const PartidaRecordScalarFieldEnum: {
+    id: 'id',
+    tenant: 'tenant',
+    alumnoId: 'alumnoId',
+    creadaEn: 'creadaEn',
+    juego: 'juego',
+    nivel: 'nivel',
+    estrellas: 'estrellas',
+    duracionSeg: 'duracionSeg',
+    guardado: 'guardado'
+  };
+
+  export type PartidaRecordScalarFieldEnum = (typeof PartidaRecordScalarFieldEnum)[keyof typeof PartidaRecordScalarFieldEnum]
+
+
+  export const AvisoRecordScalarFieldEnum: {
+    id: 'id',
+    tenant: 'tenant',
+    createdAt: 'createdAt',
+    classroomId: 'classroomId',
+    creadoPor: 'creadoPor',
+    titulo: 'titulo',
+    texto: 'texto'
+  };
+
+  export type AvisoRecordScalarFieldEnum = (typeof AvisoRecordScalarFieldEnum)[keyof typeof AvisoRecordScalarFieldEnum]
+
+
+  export const AsistenciaRecordScalarFieldEnum: {
+    id: 'id',
+    tenant: 'tenant',
+    classroomId: 'classroomId',
+    perfilId: 'perfilId',
+    fecha: 'fecha',
+    estado: 'estado'
+  };
+
+  export type AsistenciaRecordScalarFieldEnum = (typeof AsistenciaRecordScalarFieldEnum)[keyof typeof AsistenciaRecordScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -16788,6 +23163,9 @@ export namespace Prisma {
     learningPath?: XOR<LearningPathRecordNullableScalarRelationFilter, LearningPathRecordWhereInput> | null
     enrollments?: StudentEnrollmentRecordListRelationFilter
     meetings?: ClassroomMeetingRecordListRelationFilter
+    evaluaciones?: EvaluacionRecordListRelationFilter
+    avisos?: AvisoRecordListRelationFilter
+    asistencias?: AsistenciaRecordListRelationFilter
   }
 
   export type ClassroomRecordOrderByWithRelationInput = {
@@ -16807,6 +23185,9 @@ export namespace Prisma {
     learningPath?: LearningPathRecordOrderByWithRelationInput
     enrollments?: StudentEnrollmentRecordOrderByRelationAggregateInput
     meetings?: ClassroomMeetingRecordOrderByRelationAggregateInput
+    evaluaciones?: EvaluacionRecordOrderByRelationAggregateInput
+    avisos?: AvisoRecordOrderByRelationAggregateInput
+    asistencias?: AsistenciaRecordOrderByRelationAggregateInput
   }
 
   export type ClassroomRecordWhereUniqueInput = Prisma.AtLeast<{
@@ -16829,6 +23210,9 @@ export namespace Prisma {
     learningPath?: XOR<LearningPathRecordNullableScalarRelationFilter, LearningPathRecordWhereInput> | null
     enrollments?: StudentEnrollmentRecordListRelationFilter
     meetings?: ClassroomMeetingRecordListRelationFilter
+    evaluaciones?: EvaluacionRecordListRelationFilter
+    avisos?: AvisoRecordListRelationFilter
+    asistencias?: AsistenciaRecordListRelationFilter
   }, "id" | "classCode">
 
   export type ClassroomRecordOrderByWithAggregationInput = {
@@ -17123,6 +23507,7 @@ export namespace Prisma {
     eje?: StringFilter<"AsignaturaRecord"> | string
     nombre?: StringFilter<"AsignaturaRecord"> | string
     orden?: IntFilter<"AsignaturaRecord"> | number
+    instituciones?: StringNullableListFilter<"AsignaturaRecord">
     temas?: TemaRecordListRelationFilter
   }
 
@@ -17133,6 +23518,7 @@ export namespace Prisma {
     eje?: SortOrder
     nombre?: SortOrder
     orden?: SortOrder
+    instituciones?: SortOrder
     temas?: TemaRecordOrderByRelationAggregateInput
   }
 
@@ -17147,6 +23533,7 @@ export namespace Prisma {
     eje?: StringFilter<"AsignaturaRecord"> | string
     nombre?: StringFilter<"AsignaturaRecord"> | string
     orden?: IntFilter<"AsignaturaRecord"> | number
+    instituciones?: StringNullableListFilter<"AsignaturaRecord">
     temas?: TemaRecordListRelationFilter
   }, "id" | "eje_nombre">
 
@@ -17157,6 +23544,7 @@ export namespace Prisma {
     eje?: SortOrder
     nombre?: SortOrder
     orden?: SortOrder
+    instituciones?: SortOrder
     _count?: AsignaturaRecordCountOrderByAggregateInput
     _avg?: AsignaturaRecordAvgOrderByAggregateInput
     _max?: AsignaturaRecordMaxOrderByAggregateInput
@@ -17174,6 +23562,7 @@ export namespace Prisma {
     eje?: StringWithAggregatesFilter<"AsignaturaRecord"> | string
     nombre?: StringWithAggregatesFilter<"AsignaturaRecord"> | string
     orden?: IntWithAggregatesFilter<"AsignaturaRecord"> | number
+    instituciones?: StringNullableListFilter<"AsignaturaRecord">
   }
 
   export type TemaRecordWhereInput = {
@@ -17536,6 +23925,404 @@ export namespace Prisma {
     consolidado?: BoolWithAggregatesFilter<"ProgresoTemaRecord"> | boolean
     theta?: FloatWithAggregatesFilter<"ProgresoTemaRecord"> | number
     ultimoIntentoEn?: DateTimeNullableWithAggregatesFilter<"ProgresoTemaRecord"> | Date | string | null
+  }
+
+  export type EvaluacionRecordWhereInput = {
+    AND?: EvaluacionRecordWhereInput | EvaluacionRecordWhereInput[]
+    OR?: EvaluacionRecordWhereInput[]
+    NOT?: EvaluacionRecordWhereInput | EvaluacionRecordWhereInput[]
+    id?: StringFilter<"EvaluacionRecord"> | string
+    tenant?: StringFilter<"EvaluacionRecord"> | string
+    createdAt?: DateTimeFilter<"EvaluacionRecord"> | Date | string
+    updatedAt?: DateTimeFilter<"EvaluacionRecord"> | Date | string
+    classroomId?: StringFilter<"EvaluacionRecord"> | string
+    creadoPor?: StringFilter<"EvaluacionRecord"> | string
+    tipo?: StringFilter<"EvaluacionRecord"> | string
+    titulo?: StringFilter<"EvaluacionRecord"> | string
+    instrucciones?: StringNullableFilter<"EvaluacionRecord"> | string | null
+    preguntas?: JsonFilter<"EvaluacionRecord">
+    duracionMin?: IntNullableFilter<"EvaluacionRecord"> | number | null
+    intentosMax?: IntFilter<"EvaluacionRecord"> | number
+    abreEn?: DateTimeNullableFilter<"EvaluacionRecord"> | Date | string | null
+    cierraEn?: DateTimeNullableFilter<"EvaluacionRecord"> | Date | string | null
+    estado?: StringFilter<"EvaluacionRecord"> | string
+    classroom?: XOR<ClassroomRecordScalarRelationFilter, ClassroomRecordWhereInput>
+    entregas?: EntregaRecordListRelationFilter
+  }
+
+  export type EvaluacionRecordOrderByWithRelationInput = {
+    id?: SortOrder
+    tenant?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    classroomId?: SortOrder
+    creadoPor?: SortOrder
+    tipo?: SortOrder
+    titulo?: SortOrder
+    instrucciones?: SortOrderInput | SortOrder
+    preguntas?: SortOrder
+    duracionMin?: SortOrderInput | SortOrder
+    intentosMax?: SortOrder
+    abreEn?: SortOrderInput | SortOrder
+    cierraEn?: SortOrderInput | SortOrder
+    estado?: SortOrder
+    classroom?: ClassroomRecordOrderByWithRelationInput
+    entregas?: EntregaRecordOrderByRelationAggregateInput
+  }
+
+  export type EvaluacionRecordWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: EvaluacionRecordWhereInput | EvaluacionRecordWhereInput[]
+    OR?: EvaluacionRecordWhereInput[]
+    NOT?: EvaluacionRecordWhereInput | EvaluacionRecordWhereInput[]
+    tenant?: StringFilter<"EvaluacionRecord"> | string
+    createdAt?: DateTimeFilter<"EvaluacionRecord"> | Date | string
+    updatedAt?: DateTimeFilter<"EvaluacionRecord"> | Date | string
+    classroomId?: StringFilter<"EvaluacionRecord"> | string
+    creadoPor?: StringFilter<"EvaluacionRecord"> | string
+    tipo?: StringFilter<"EvaluacionRecord"> | string
+    titulo?: StringFilter<"EvaluacionRecord"> | string
+    instrucciones?: StringNullableFilter<"EvaluacionRecord"> | string | null
+    preguntas?: JsonFilter<"EvaluacionRecord">
+    duracionMin?: IntNullableFilter<"EvaluacionRecord"> | number | null
+    intentosMax?: IntFilter<"EvaluacionRecord"> | number
+    abreEn?: DateTimeNullableFilter<"EvaluacionRecord"> | Date | string | null
+    cierraEn?: DateTimeNullableFilter<"EvaluacionRecord"> | Date | string | null
+    estado?: StringFilter<"EvaluacionRecord"> | string
+    classroom?: XOR<ClassroomRecordScalarRelationFilter, ClassroomRecordWhereInput>
+    entregas?: EntregaRecordListRelationFilter
+  }, "id">
+
+  export type EvaluacionRecordOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenant?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    classroomId?: SortOrder
+    creadoPor?: SortOrder
+    tipo?: SortOrder
+    titulo?: SortOrder
+    instrucciones?: SortOrderInput | SortOrder
+    preguntas?: SortOrder
+    duracionMin?: SortOrderInput | SortOrder
+    intentosMax?: SortOrder
+    abreEn?: SortOrderInput | SortOrder
+    cierraEn?: SortOrderInput | SortOrder
+    estado?: SortOrder
+    _count?: EvaluacionRecordCountOrderByAggregateInput
+    _avg?: EvaluacionRecordAvgOrderByAggregateInput
+    _max?: EvaluacionRecordMaxOrderByAggregateInput
+    _min?: EvaluacionRecordMinOrderByAggregateInput
+    _sum?: EvaluacionRecordSumOrderByAggregateInput
+  }
+
+  export type EvaluacionRecordScalarWhereWithAggregatesInput = {
+    AND?: EvaluacionRecordScalarWhereWithAggregatesInput | EvaluacionRecordScalarWhereWithAggregatesInput[]
+    OR?: EvaluacionRecordScalarWhereWithAggregatesInput[]
+    NOT?: EvaluacionRecordScalarWhereWithAggregatesInput | EvaluacionRecordScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"EvaluacionRecord"> | string
+    tenant?: StringWithAggregatesFilter<"EvaluacionRecord"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"EvaluacionRecord"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"EvaluacionRecord"> | Date | string
+    classroomId?: StringWithAggregatesFilter<"EvaluacionRecord"> | string
+    creadoPor?: StringWithAggregatesFilter<"EvaluacionRecord"> | string
+    tipo?: StringWithAggregatesFilter<"EvaluacionRecord"> | string
+    titulo?: StringWithAggregatesFilter<"EvaluacionRecord"> | string
+    instrucciones?: StringNullableWithAggregatesFilter<"EvaluacionRecord"> | string | null
+    preguntas?: JsonWithAggregatesFilter<"EvaluacionRecord">
+    duracionMin?: IntNullableWithAggregatesFilter<"EvaluacionRecord"> | number | null
+    intentosMax?: IntWithAggregatesFilter<"EvaluacionRecord"> | number
+    abreEn?: DateTimeNullableWithAggregatesFilter<"EvaluacionRecord"> | Date | string | null
+    cierraEn?: DateTimeNullableWithAggregatesFilter<"EvaluacionRecord"> | Date | string | null
+    estado?: StringWithAggregatesFilter<"EvaluacionRecord"> | string
+  }
+
+  export type EntregaRecordWhereInput = {
+    AND?: EntregaRecordWhereInput | EntregaRecordWhereInput[]
+    OR?: EntregaRecordWhereInput[]
+    NOT?: EntregaRecordWhereInput | EntregaRecordWhereInput[]
+    id?: StringFilter<"EntregaRecord"> | string
+    tenant?: StringFilter<"EntregaRecord"> | string
+    evaluacionId?: StringFilter<"EntregaRecord"> | string
+    alumnoId?: StringFilter<"EntregaRecord"> | string
+    intento?: IntFilter<"EntregaRecord"> | number
+    iniciadaEn?: DateTimeFilter<"EntregaRecord"> | Date | string
+    venceEn?: DateTimeNullableFilter<"EntregaRecord"> | Date | string | null
+    entregadaEn?: DateTimeNullableFilter<"EntregaRecord"> | Date | string | null
+    respuestas?: JsonFilter<"EntregaRecord">
+    aciertos?: IntNullableFilter<"EntregaRecord"> | number | null
+    total?: IntNullableFilter<"EntregaRecord"> | number | null
+    evaluacion?: XOR<EvaluacionRecordScalarRelationFilter, EvaluacionRecordWhereInput>
+  }
+
+  export type EntregaRecordOrderByWithRelationInput = {
+    id?: SortOrder
+    tenant?: SortOrder
+    evaluacionId?: SortOrder
+    alumnoId?: SortOrder
+    intento?: SortOrder
+    iniciadaEn?: SortOrder
+    venceEn?: SortOrderInput | SortOrder
+    entregadaEn?: SortOrderInput | SortOrder
+    respuestas?: SortOrder
+    aciertos?: SortOrderInput | SortOrder
+    total?: SortOrderInput | SortOrder
+    evaluacion?: EvaluacionRecordOrderByWithRelationInput
+  }
+
+  export type EntregaRecordWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    evaluacionId_alumnoId_intento?: EntregaRecordEvaluacionIdAlumnoIdIntentoCompoundUniqueInput
+    AND?: EntregaRecordWhereInput | EntregaRecordWhereInput[]
+    OR?: EntregaRecordWhereInput[]
+    NOT?: EntregaRecordWhereInput | EntregaRecordWhereInput[]
+    tenant?: StringFilter<"EntregaRecord"> | string
+    evaluacionId?: StringFilter<"EntregaRecord"> | string
+    alumnoId?: StringFilter<"EntregaRecord"> | string
+    intento?: IntFilter<"EntregaRecord"> | number
+    iniciadaEn?: DateTimeFilter<"EntregaRecord"> | Date | string
+    venceEn?: DateTimeNullableFilter<"EntregaRecord"> | Date | string | null
+    entregadaEn?: DateTimeNullableFilter<"EntregaRecord"> | Date | string | null
+    respuestas?: JsonFilter<"EntregaRecord">
+    aciertos?: IntNullableFilter<"EntregaRecord"> | number | null
+    total?: IntNullableFilter<"EntregaRecord"> | number | null
+    evaluacion?: XOR<EvaluacionRecordScalarRelationFilter, EvaluacionRecordWhereInput>
+  }, "id" | "evaluacionId_alumnoId_intento">
+
+  export type EntregaRecordOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenant?: SortOrder
+    evaluacionId?: SortOrder
+    alumnoId?: SortOrder
+    intento?: SortOrder
+    iniciadaEn?: SortOrder
+    venceEn?: SortOrderInput | SortOrder
+    entregadaEn?: SortOrderInput | SortOrder
+    respuestas?: SortOrder
+    aciertos?: SortOrderInput | SortOrder
+    total?: SortOrderInput | SortOrder
+    _count?: EntregaRecordCountOrderByAggregateInput
+    _avg?: EntregaRecordAvgOrderByAggregateInput
+    _max?: EntregaRecordMaxOrderByAggregateInput
+    _min?: EntregaRecordMinOrderByAggregateInput
+    _sum?: EntregaRecordSumOrderByAggregateInput
+  }
+
+  export type EntregaRecordScalarWhereWithAggregatesInput = {
+    AND?: EntregaRecordScalarWhereWithAggregatesInput | EntregaRecordScalarWhereWithAggregatesInput[]
+    OR?: EntregaRecordScalarWhereWithAggregatesInput[]
+    NOT?: EntregaRecordScalarWhereWithAggregatesInput | EntregaRecordScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"EntregaRecord"> | string
+    tenant?: StringWithAggregatesFilter<"EntregaRecord"> | string
+    evaluacionId?: StringWithAggregatesFilter<"EntregaRecord"> | string
+    alumnoId?: StringWithAggregatesFilter<"EntregaRecord"> | string
+    intento?: IntWithAggregatesFilter<"EntregaRecord"> | number
+    iniciadaEn?: DateTimeWithAggregatesFilter<"EntregaRecord"> | Date | string
+    venceEn?: DateTimeNullableWithAggregatesFilter<"EntregaRecord"> | Date | string | null
+    entregadaEn?: DateTimeNullableWithAggregatesFilter<"EntregaRecord"> | Date | string | null
+    respuestas?: JsonWithAggregatesFilter<"EntregaRecord">
+    aciertos?: IntNullableWithAggregatesFilter<"EntregaRecord"> | number | null
+    total?: IntNullableWithAggregatesFilter<"EntregaRecord"> | number | null
+  }
+
+  export type PartidaRecordWhereInput = {
+    AND?: PartidaRecordWhereInput | PartidaRecordWhereInput[]
+    OR?: PartidaRecordWhereInput[]
+    NOT?: PartidaRecordWhereInput | PartidaRecordWhereInput[]
+    id?: StringFilter<"PartidaRecord"> | string
+    tenant?: StringFilter<"PartidaRecord"> | string
+    alumnoId?: StringFilter<"PartidaRecord"> | string
+    creadaEn?: DateTimeFilter<"PartidaRecord"> | Date | string
+    juego?: StringFilter<"PartidaRecord"> | string
+    nivel?: IntFilter<"PartidaRecord"> | number
+    estrellas?: IntFilter<"PartidaRecord"> | number
+    duracionSeg?: IntFilter<"PartidaRecord"> | number
+    guardado?: JsonNullableFilter<"PartidaRecord">
+  }
+
+  export type PartidaRecordOrderByWithRelationInput = {
+    id?: SortOrder
+    tenant?: SortOrder
+    alumnoId?: SortOrder
+    creadaEn?: SortOrder
+    juego?: SortOrder
+    nivel?: SortOrder
+    estrellas?: SortOrder
+    duracionSeg?: SortOrder
+    guardado?: SortOrderInput | SortOrder
+  }
+
+  export type PartidaRecordWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: PartidaRecordWhereInput | PartidaRecordWhereInput[]
+    OR?: PartidaRecordWhereInput[]
+    NOT?: PartidaRecordWhereInput | PartidaRecordWhereInput[]
+    tenant?: StringFilter<"PartidaRecord"> | string
+    alumnoId?: StringFilter<"PartidaRecord"> | string
+    creadaEn?: DateTimeFilter<"PartidaRecord"> | Date | string
+    juego?: StringFilter<"PartidaRecord"> | string
+    nivel?: IntFilter<"PartidaRecord"> | number
+    estrellas?: IntFilter<"PartidaRecord"> | number
+    duracionSeg?: IntFilter<"PartidaRecord"> | number
+    guardado?: JsonNullableFilter<"PartidaRecord">
+  }, "id">
+
+  export type PartidaRecordOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenant?: SortOrder
+    alumnoId?: SortOrder
+    creadaEn?: SortOrder
+    juego?: SortOrder
+    nivel?: SortOrder
+    estrellas?: SortOrder
+    duracionSeg?: SortOrder
+    guardado?: SortOrderInput | SortOrder
+    _count?: PartidaRecordCountOrderByAggregateInput
+    _avg?: PartidaRecordAvgOrderByAggregateInput
+    _max?: PartidaRecordMaxOrderByAggregateInput
+    _min?: PartidaRecordMinOrderByAggregateInput
+    _sum?: PartidaRecordSumOrderByAggregateInput
+  }
+
+  export type PartidaRecordScalarWhereWithAggregatesInput = {
+    AND?: PartidaRecordScalarWhereWithAggregatesInput | PartidaRecordScalarWhereWithAggregatesInput[]
+    OR?: PartidaRecordScalarWhereWithAggregatesInput[]
+    NOT?: PartidaRecordScalarWhereWithAggregatesInput | PartidaRecordScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PartidaRecord"> | string
+    tenant?: StringWithAggregatesFilter<"PartidaRecord"> | string
+    alumnoId?: StringWithAggregatesFilter<"PartidaRecord"> | string
+    creadaEn?: DateTimeWithAggregatesFilter<"PartidaRecord"> | Date | string
+    juego?: StringWithAggregatesFilter<"PartidaRecord"> | string
+    nivel?: IntWithAggregatesFilter<"PartidaRecord"> | number
+    estrellas?: IntWithAggregatesFilter<"PartidaRecord"> | number
+    duracionSeg?: IntWithAggregatesFilter<"PartidaRecord"> | number
+    guardado?: JsonNullableWithAggregatesFilter<"PartidaRecord">
+  }
+
+  export type AvisoRecordWhereInput = {
+    AND?: AvisoRecordWhereInput | AvisoRecordWhereInput[]
+    OR?: AvisoRecordWhereInput[]
+    NOT?: AvisoRecordWhereInput | AvisoRecordWhereInput[]
+    id?: StringFilter<"AvisoRecord"> | string
+    tenant?: StringFilter<"AvisoRecord"> | string
+    createdAt?: DateTimeFilter<"AvisoRecord"> | Date | string
+    classroomId?: StringFilter<"AvisoRecord"> | string
+    creadoPor?: StringFilter<"AvisoRecord"> | string
+    titulo?: StringFilter<"AvisoRecord"> | string
+    texto?: StringFilter<"AvisoRecord"> | string
+    classroom?: XOR<ClassroomRecordScalarRelationFilter, ClassroomRecordWhereInput>
+  }
+
+  export type AvisoRecordOrderByWithRelationInput = {
+    id?: SortOrder
+    tenant?: SortOrder
+    createdAt?: SortOrder
+    classroomId?: SortOrder
+    creadoPor?: SortOrder
+    titulo?: SortOrder
+    texto?: SortOrder
+    classroom?: ClassroomRecordOrderByWithRelationInput
+  }
+
+  export type AvisoRecordWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: AvisoRecordWhereInput | AvisoRecordWhereInput[]
+    OR?: AvisoRecordWhereInput[]
+    NOT?: AvisoRecordWhereInput | AvisoRecordWhereInput[]
+    tenant?: StringFilter<"AvisoRecord"> | string
+    createdAt?: DateTimeFilter<"AvisoRecord"> | Date | string
+    classroomId?: StringFilter<"AvisoRecord"> | string
+    creadoPor?: StringFilter<"AvisoRecord"> | string
+    titulo?: StringFilter<"AvisoRecord"> | string
+    texto?: StringFilter<"AvisoRecord"> | string
+    classroom?: XOR<ClassroomRecordScalarRelationFilter, ClassroomRecordWhereInput>
+  }, "id">
+
+  export type AvisoRecordOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenant?: SortOrder
+    createdAt?: SortOrder
+    classroomId?: SortOrder
+    creadoPor?: SortOrder
+    titulo?: SortOrder
+    texto?: SortOrder
+    _count?: AvisoRecordCountOrderByAggregateInput
+    _max?: AvisoRecordMaxOrderByAggregateInput
+    _min?: AvisoRecordMinOrderByAggregateInput
+  }
+
+  export type AvisoRecordScalarWhereWithAggregatesInput = {
+    AND?: AvisoRecordScalarWhereWithAggregatesInput | AvisoRecordScalarWhereWithAggregatesInput[]
+    OR?: AvisoRecordScalarWhereWithAggregatesInput[]
+    NOT?: AvisoRecordScalarWhereWithAggregatesInput | AvisoRecordScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"AvisoRecord"> | string
+    tenant?: StringWithAggregatesFilter<"AvisoRecord"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"AvisoRecord"> | Date | string
+    classroomId?: StringWithAggregatesFilter<"AvisoRecord"> | string
+    creadoPor?: StringWithAggregatesFilter<"AvisoRecord"> | string
+    titulo?: StringWithAggregatesFilter<"AvisoRecord"> | string
+    texto?: StringWithAggregatesFilter<"AvisoRecord"> | string
+  }
+
+  export type AsistenciaRecordWhereInput = {
+    AND?: AsistenciaRecordWhereInput | AsistenciaRecordWhereInput[]
+    OR?: AsistenciaRecordWhereInput[]
+    NOT?: AsistenciaRecordWhereInput | AsistenciaRecordWhereInput[]
+    id?: StringFilter<"AsistenciaRecord"> | string
+    tenant?: StringFilter<"AsistenciaRecord"> | string
+    classroomId?: StringFilter<"AsistenciaRecord"> | string
+    perfilId?: StringFilter<"AsistenciaRecord"> | string
+    fecha?: StringFilter<"AsistenciaRecord"> | string
+    estado?: StringFilter<"AsistenciaRecord"> | string
+    classroom?: XOR<ClassroomRecordScalarRelationFilter, ClassroomRecordWhereInput>
+  }
+
+  export type AsistenciaRecordOrderByWithRelationInput = {
+    id?: SortOrder
+    tenant?: SortOrder
+    classroomId?: SortOrder
+    perfilId?: SortOrder
+    fecha?: SortOrder
+    estado?: SortOrder
+    classroom?: ClassroomRecordOrderByWithRelationInput
+  }
+
+  export type AsistenciaRecordWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    classroomId_perfilId_fecha?: AsistenciaRecordClassroomIdPerfilIdFechaCompoundUniqueInput
+    AND?: AsistenciaRecordWhereInput | AsistenciaRecordWhereInput[]
+    OR?: AsistenciaRecordWhereInput[]
+    NOT?: AsistenciaRecordWhereInput | AsistenciaRecordWhereInput[]
+    tenant?: StringFilter<"AsistenciaRecord"> | string
+    classroomId?: StringFilter<"AsistenciaRecord"> | string
+    perfilId?: StringFilter<"AsistenciaRecord"> | string
+    fecha?: StringFilter<"AsistenciaRecord"> | string
+    estado?: StringFilter<"AsistenciaRecord"> | string
+    classroom?: XOR<ClassroomRecordScalarRelationFilter, ClassroomRecordWhereInput>
+  }, "id" | "classroomId_perfilId_fecha">
+
+  export type AsistenciaRecordOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenant?: SortOrder
+    classroomId?: SortOrder
+    perfilId?: SortOrder
+    fecha?: SortOrder
+    estado?: SortOrder
+    _count?: AsistenciaRecordCountOrderByAggregateInput
+    _max?: AsistenciaRecordMaxOrderByAggregateInput
+    _min?: AsistenciaRecordMinOrderByAggregateInput
+  }
+
+  export type AsistenciaRecordScalarWhereWithAggregatesInput = {
+    AND?: AsistenciaRecordScalarWhereWithAggregatesInput | AsistenciaRecordScalarWhereWithAggregatesInput[]
+    OR?: AsistenciaRecordScalarWhereWithAggregatesInput[]
+    NOT?: AsistenciaRecordScalarWhereWithAggregatesInput | AsistenciaRecordScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"AsistenciaRecord"> | string
+    tenant?: StringWithAggregatesFilter<"AsistenciaRecord"> | string
+    classroomId?: StringWithAggregatesFilter<"AsistenciaRecord"> | string
+    perfilId?: StringWithAggregatesFilter<"AsistenciaRecord"> | string
+    fecha?: StringWithAggregatesFilter<"AsistenciaRecord"> | string
+    estado?: StringWithAggregatesFilter<"AsistenciaRecord"> | string
   }
 
   export type LearningPathRecordCreateInput = {
@@ -17953,6 +24740,9 @@ export namespace Prisma {
     learningPath?: LearningPathRecordCreateNestedOneWithoutClassroomsInput
     enrollments?: StudentEnrollmentRecordCreateNestedManyWithoutClassroomInput
     meetings?: ClassroomMeetingRecordCreateNestedManyWithoutClassroomInput
+    evaluaciones?: EvaluacionRecordCreateNestedManyWithoutClassroomInput
+    avisos?: AvisoRecordCreateNestedManyWithoutClassroomInput
+    asistencias?: AsistenciaRecordCreateNestedManyWithoutClassroomInput
   }
 
   export type ClassroomRecordUncheckedCreateInput = {
@@ -17971,6 +24761,9 @@ export namespace Prisma {
     learningPathId?: string | null
     enrollments?: StudentEnrollmentRecordUncheckedCreateNestedManyWithoutClassroomInput
     meetings?: ClassroomMeetingRecordUncheckedCreateNestedManyWithoutClassroomInput
+    evaluaciones?: EvaluacionRecordUncheckedCreateNestedManyWithoutClassroomInput
+    avisos?: AvisoRecordUncheckedCreateNestedManyWithoutClassroomInput
+    asistencias?: AsistenciaRecordUncheckedCreateNestedManyWithoutClassroomInput
   }
 
   export type ClassroomRecordUpdateInput = {
@@ -17989,6 +24782,9 @@ export namespace Prisma {
     learningPath?: LearningPathRecordUpdateOneWithoutClassroomsNestedInput
     enrollments?: StudentEnrollmentRecordUpdateManyWithoutClassroomNestedInput
     meetings?: ClassroomMeetingRecordUpdateManyWithoutClassroomNestedInput
+    evaluaciones?: EvaluacionRecordUpdateManyWithoutClassroomNestedInput
+    avisos?: AvisoRecordUpdateManyWithoutClassroomNestedInput
+    asistencias?: AsistenciaRecordUpdateManyWithoutClassroomNestedInput
   }
 
   export type ClassroomRecordUncheckedUpdateInput = {
@@ -18007,6 +24803,9 @@ export namespace Prisma {
     learningPathId?: NullableStringFieldUpdateOperationsInput | string | null
     enrollments?: StudentEnrollmentRecordUncheckedUpdateManyWithoutClassroomNestedInput
     meetings?: ClassroomMeetingRecordUncheckedUpdateManyWithoutClassroomNestedInput
+    evaluaciones?: EvaluacionRecordUncheckedUpdateManyWithoutClassroomNestedInput
+    avisos?: AvisoRecordUncheckedUpdateManyWithoutClassroomNestedInput
+    asistencias?: AsistenciaRecordUncheckedUpdateManyWithoutClassroomNestedInput
   }
 
   export type ClassroomRecordCreateManyInput = {
@@ -18337,6 +25136,7 @@ export namespace Prisma {
     eje: string
     nombre: string
     orden: number
+    instituciones?: AsignaturaRecordCreateinstitucionesInput | string[]
     temas?: TemaRecordCreateNestedManyWithoutAsignaturaInput
   }
 
@@ -18347,6 +25147,7 @@ export namespace Prisma {
     eje: string
     nombre: string
     orden: number
+    instituciones?: AsignaturaRecordCreateinstitucionesInput | string[]
     temas?: TemaRecordUncheckedCreateNestedManyWithoutAsignaturaInput
   }
 
@@ -18357,6 +25158,7 @@ export namespace Prisma {
     eje?: StringFieldUpdateOperationsInput | string
     nombre?: StringFieldUpdateOperationsInput | string
     orden?: IntFieldUpdateOperationsInput | number
+    instituciones?: AsignaturaRecordUpdateinstitucionesInput | string[]
     temas?: TemaRecordUpdateManyWithoutAsignaturaNestedInput
   }
 
@@ -18367,6 +25169,7 @@ export namespace Prisma {
     eje?: StringFieldUpdateOperationsInput | string
     nombre?: StringFieldUpdateOperationsInput | string
     orden?: IntFieldUpdateOperationsInput | number
+    instituciones?: AsignaturaRecordUpdateinstitucionesInput | string[]
     temas?: TemaRecordUncheckedUpdateManyWithoutAsignaturaNestedInput
   }
 
@@ -18377,6 +25180,7 @@ export namespace Prisma {
     eje: string
     nombre: string
     orden: number
+    instituciones?: AsignaturaRecordCreateinstitucionesInput | string[]
   }
 
   export type AsignaturaRecordUpdateManyMutationInput = {
@@ -18386,6 +25190,7 @@ export namespace Prisma {
     eje?: StringFieldUpdateOperationsInput | string
     nombre?: StringFieldUpdateOperationsInput | string
     orden?: IntFieldUpdateOperationsInput | number
+    instituciones?: AsignaturaRecordUpdateinstitucionesInput | string[]
   }
 
   export type AsignaturaRecordUncheckedUpdateManyInput = {
@@ -18395,6 +25200,7 @@ export namespace Prisma {
     eje?: StringFieldUpdateOperationsInput | string
     nombre?: StringFieldUpdateOperationsInput | string
     orden?: IntFieldUpdateOperationsInput | number
+    instituciones?: AsignaturaRecordUpdateinstitucionesInput | string[]
   }
 
   export type TemaRecordCreateInput = {
@@ -18810,6 +25616,447 @@ export namespace Prisma {
     consolidado?: BoolFieldUpdateOperationsInput | boolean
     theta?: FloatFieldUpdateOperationsInput | number
     ultimoIntentoEn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type EvaluacionRecordCreateInput = {
+    id: string
+    tenant: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    creadoPor: string
+    tipo: string
+    titulo: string
+    instrucciones?: string | null
+    preguntas: JsonNullValueInput | InputJsonValue
+    duracionMin?: number | null
+    intentosMax?: number
+    abreEn?: Date | string | null
+    cierraEn?: Date | string | null
+    estado?: string
+    classroom: ClassroomRecordCreateNestedOneWithoutEvaluacionesInput
+    entregas?: EntregaRecordCreateNestedManyWithoutEvaluacionInput
+  }
+
+  export type EvaluacionRecordUncheckedCreateInput = {
+    id: string
+    tenant: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    classroomId: string
+    creadoPor: string
+    tipo: string
+    titulo: string
+    instrucciones?: string | null
+    preguntas: JsonNullValueInput | InputJsonValue
+    duracionMin?: number | null
+    intentosMax?: number
+    abreEn?: Date | string | null
+    cierraEn?: Date | string | null
+    estado?: string
+    entregas?: EntregaRecordUncheckedCreateNestedManyWithoutEvaluacionInput
+  }
+
+  export type EvaluacionRecordUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    creadoPor?: StringFieldUpdateOperationsInput | string
+    tipo?: StringFieldUpdateOperationsInput | string
+    titulo?: StringFieldUpdateOperationsInput | string
+    instrucciones?: NullableStringFieldUpdateOperationsInput | string | null
+    preguntas?: JsonNullValueInput | InputJsonValue
+    duracionMin?: NullableIntFieldUpdateOperationsInput | number | null
+    intentosMax?: IntFieldUpdateOperationsInput | number
+    abreEn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cierraEn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    estado?: StringFieldUpdateOperationsInput | string
+    classroom?: ClassroomRecordUpdateOneRequiredWithoutEvaluacionesNestedInput
+    entregas?: EntregaRecordUpdateManyWithoutEvaluacionNestedInput
+  }
+
+  export type EvaluacionRecordUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    classroomId?: StringFieldUpdateOperationsInput | string
+    creadoPor?: StringFieldUpdateOperationsInput | string
+    tipo?: StringFieldUpdateOperationsInput | string
+    titulo?: StringFieldUpdateOperationsInput | string
+    instrucciones?: NullableStringFieldUpdateOperationsInput | string | null
+    preguntas?: JsonNullValueInput | InputJsonValue
+    duracionMin?: NullableIntFieldUpdateOperationsInput | number | null
+    intentosMax?: IntFieldUpdateOperationsInput | number
+    abreEn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cierraEn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    estado?: StringFieldUpdateOperationsInput | string
+    entregas?: EntregaRecordUncheckedUpdateManyWithoutEvaluacionNestedInput
+  }
+
+  export type EvaluacionRecordCreateManyInput = {
+    id: string
+    tenant: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    classroomId: string
+    creadoPor: string
+    tipo: string
+    titulo: string
+    instrucciones?: string | null
+    preguntas: JsonNullValueInput | InputJsonValue
+    duracionMin?: number | null
+    intentosMax?: number
+    abreEn?: Date | string | null
+    cierraEn?: Date | string | null
+    estado?: string
+  }
+
+  export type EvaluacionRecordUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    creadoPor?: StringFieldUpdateOperationsInput | string
+    tipo?: StringFieldUpdateOperationsInput | string
+    titulo?: StringFieldUpdateOperationsInput | string
+    instrucciones?: NullableStringFieldUpdateOperationsInput | string | null
+    preguntas?: JsonNullValueInput | InputJsonValue
+    duracionMin?: NullableIntFieldUpdateOperationsInput | number | null
+    intentosMax?: IntFieldUpdateOperationsInput | number
+    abreEn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cierraEn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    estado?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type EvaluacionRecordUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    classroomId?: StringFieldUpdateOperationsInput | string
+    creadoPor?: StringFieldUpdateOperationsInput | string
+    tipo?: StringFieldUpdateOperationsInput | string
+    titulo?: StringFieldUpdateOperationsInput | string
+    instrucciones?: NullableStringFieldUpdateOperationsInput | string | null
+    preguntas?: JsonNullValueInput | InputJsonValue
+    duracionMin?: NullableIntFieldUpdateOperationsInput | number | null
+    intentosMax?: IntFieldUpdateOperationsInput | number
+    abreEn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cierraEn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    estado?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type EntregaRecordCreateInput = {
+    id: string
+    tenant: string
+    alumnoId: string
+    intento: number
+    iniciadaEn?: Date | string
+    venceEn?: Date | string | null
+    entregadaEn?: Date | string | null
+    respuestas?: JsonNullValueInput | InputJsonValue
+    aciertos?: number | null
+    total?: number | null
+    evaluacion: EvaluacionRecordCreateNestedOneWithoutEntregasInput
+  }
+
+  export type EntregaRecordUncheckedCreateInput = {
+    id: string
+    tenant: string
+    evaluacionId: string
+    alumnoId: string
+    intento: number
+    iniciadaEn?: Date | string
+    venceEn?: Date | string | null
+    entregadaEn?: Date | string | null
+    respuestas?: JsonNullValueInput | InputJsonValue
+    aciertos?: number | null
+    total?: number | null
+  }
+
+  export type EntregaRecordUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
+    alumnoId?: StringFieldUpdateOperationsInput | string
+    intento?: IntFieldUpdateOperationsInput | number
+    iniciadaEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    venceEn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    entregadaEn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    respuestas?: JsonNullValueInput | InputJsonValue
+    aciertos?: NullableIntFieldUpdateOperationsInput | number | null
+    total?: NullableIntFieldUpdateOperationsInput | number | null
+    evaluacion?: EvaluacionRecordUpdateOneRequiredWithoutEntregasNestedInput
+  }
+
+  export type EntregaRecordUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
+    evaluacionId?: StringFieldUpdateOperationsInput | string
+    alumnoId?: StringFieldUpdateOperationsInput | string
+    intento?: IntFieldUpdateOperationsInput | number
+    iniciadaEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    venceEn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    entregadaEn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    respuestas?: JsonNullValueInput | InputJsonValue
+    aciertos?: NullableIntFieldUpdateOperationsInput | number | null
+    total?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type EntregaRecordCreateManyInput = {
+    id: string
+    tenant: string
+    evaluacionId: string
+    alumnoId: string
+    intento: number
+    iniciadaEn?: Date | string
+    venceEn?: Date | string | null
+    entregadaEn?: Date | string | null
+    respuestas?: JsonNullValueInput | InputJsonValue
+    aciertos?: number | null
+    total?: number | null
+  }
+
+  export type EntregaRecordUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
+    alumnoId?: StringFieldUpdateOperationsInput | string
+    intento?: IntFieldUpdateOperationsInput | number
+    iniciadaEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    venceEn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    entregadaEn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    respuestas?: JsonNullValueInput | InputJsonValue
+    aciertos?: NullableIntFieldUpdateOperationsInput | number | null
+    total?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type EntregaRecordUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
+    evaluacionId?: StringFieldUpdateOperationsInput | string
+    alumnoId?: StringFieldUpdateOperationsInput | string
+    intento?: IntFieldUpdateOperationsInput | number
+    iniciadaEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    venceEn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    entregadaEn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    respuestas?: JsonNullValueInput | InputJsonValue
+    aciertos?: NullableIntFieldUpdateOperationsInput | number | null
+    total?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type PartidaRecordCreateInput = {
+    id: string
+    tenant: string
+    alumnoId: string
+    creadaEn?: Date | string
+    juego: string
+    nivel: number
+    estrellas: number
+    duracionSeg: number
+    guardado?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type PartidaRecordUncheckedCreateInput = {
+    id: string
+    tenant: string
+    alumnoId: string
+    creadaEn?: Date | string
+    juego: string
+    nivel: number
+    estrellas: number
+    duracionSeg: number
+    guardado?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type PartidaRecordUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
+    alumnoId?: StringFieldUpdateOperationsInput | string
+    creadaEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    juego?: StringFieldUpdateOperationsInput | string
+    nivel?: IntFieldUpdateOperationsInput | number
+    estrellas?: IntFieldUpdateOperationsInput | number
+    duracionSeg?: IntFieldUpdateOperationsInput | number
+    guardado?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type PartidaRecordUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
+    alumnoId?: StringFieldUpdateOperationsInput | string
+    creadaEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    juego?: StringFieldUpdateOperationsInput | string
+    nivel?: IntFieldUpdateOperationsInput | number
+    estrellas?: IntFieldUpdateOperationsInput | number
+    duracionSeg?: IntFieldUpdateOperationsInput | number
+    guardado?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type PartidaRecordCreateManyInput = {
+    id: string
+    tenant: string
+    alumnoId: string
+    creadaEn?: Date | string
+    juego: string
+    nivel: number
+    estrellas: number
+    duracionSeg: number
+    guardado?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type PartidaRecordUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
+    alumnoId?: StringFieldUpdateOperationsInput | string
+    creadaEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    juego?: StringFieldUpdateOperationsInput | string
+    nivel?: IntFieldUpdateOperationsInput | number
+    estrellas?: IntFieldUpdateOperationsInput | number
+    duracionSeg?: IntFieldUpdateOperationsInput | number
+    guardado?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type PartidaRecordUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
+    alumnoId?: StringFieldUpdateOperationsInput | string
+    creadaEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    juego?: StringFieldUpdateOperationsInput | string
+    nivel?: IntFieldUpdateOperationsInput | number
+    estrellas?: IntFieldUpdateOperationsInput | number
+    duracionSeg?: IntFieldUpdateOperationsInput | number
+    guardado?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type AvisoRecordCreateInput = {
+    id: string
+    tenant: string
+    createdAt?: Date | string
+    creadoPor: string
+    titulo: string
+    texto: string
+    classroom: ClassroomRecordCreateNestedOneWithoutAvisosInput
+  }
+
+  export type AvisoRecordUncheckedCreateInput = {
+    id: string
+    tenant: string
+    createdAt?: Date | string
+    classroomId: string
+    creadoPor: string
+    titulo: string
+    texto: string
+  }
+
+  export type AvisoRecordUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    creadoPor?: StringFieldUpdateOperationsInput | string
+    titulo?: StringFieldUpdateOperationsInput | string
+    texto?: StringFieldUpdateOperationsInput | string
+    classroom?: ClassroomRecordUpdateOneRequiredWithoutAvisosNestedInput
+  }
+
+  export type AvisoRecordUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    classroomId?: StringFieldUpdateOperationsInput | string
+    creadoPor?: StringFieldUpdateOperationsInput | string
+    titulo?: StringFieldUpdateOperationsInput | string
+    texto?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type AvisoRecordCreateManyInput = {
+    id: string
+    tenant: string
+    createdAt?: Date | string
+    classroomId: string
+    creadoPor: string
+    titulo: string
+    texto: string
+  }
+
+  export type AvisoRecordUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    creadoPor?: StringFieldUpdateOperationsInput | string
+    titulo?: StringFieldUpdateOperationsInput | string
+    texto?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type AvisoRecordUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    classroomId?: StringFieldUpdateOperationsInput | string
+    creadoPor?: StringFieldUpdateOperationsInput | string
+    titulo?: StringFieldUpdateOperationsInput | string
+    texto?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type AsistenciaRecordCreateInput = {
+    id: string
+    tenant: string
+    perfilId: string
+    fecha: string
+    estado: string
+    classroom: ClassroomRecordCreateNestedOneWithoutAsistenciasInput
+  }
+
+  export type AsistenciaRecordUncheckedCreateInput = {
+    id: string
+    tenant: string
+    classroomId: string
+    perfilId: string
+    fecha: string
+    estado: string
+  }
+
+  export type AsistenciaRecordUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
+    perfilId?: StringFieldUpdateOperationsInput | string
+    fecha?: StringFieldUpdateOperationsInput | string
+    estado?: StringFieldUpdateOperationsInput | string
+    classroom?: ClassroomRecordUpdateOneRequiredWithoutAsistenciasNestedInput
+  }
+
+  export type AsistenciaRecordUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
+    classroomId?: StringFieldUpdateOperationsInput | string
+    perfilId?: StringFieldUpdateOperationsInput | string
+    fecha?: StringFieldUpdateOperationsInput | string
+    estado?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type AsistenciaRecordCreateManyInput = {
+    id: string
+    tenant: string
+    classroomId: string
+    perfilId: string
+    fecha: string
+    estado: string
+  }
+
+  export type AsistenciaRecordUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
+    perfilId?: StringFieldUpdateOperationsInput | string
+    fecha?: StringFieldUpdateOperationsInput | string
+    estado?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type AsistenciaRecordUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
+    classroomId?: StringFieldUpdateOperationsInput | string
+    perfilId?: StringFieldUpdateOperationsInput | string
+    fecha?: StringFieldUpdateOperationsInput | string
+    estado?: StringFieldUpdateOperationsInput | string
   }
 
   export type StringFilter<$PrismaModel = never> = {
@@ -19257,11 +26504,41 @@ export namespace Prisma {
     none?: ClassroomMeetingRecordWhereInput
   }
 
+  export type EvaluacionRecordListRelationFilter = {
+    every?: EvaluacionRecordWhereInput
+    some?: EvaluacionRecordWhereInput
+    none?: EvaluacionRecordWhereInput
+  }
+
+  export type AvisoRecordListRelationFilter = {
+    every?: AvisoRecordWhereInput
+    some?: AvisoRecordWhereInput
+    none?: AvisoRecordWhereInput
+  }
+
+  export type AsistenciaRecordListRelationFilter = {
+    every?: AsistenciaRecordWhereInput
+    some?: AsistenciaRecordWhereInput
+    none?: AsistenciaRecordWhereInput
+  }
+
   export type StudentEnrollmentRecordOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
   export type ClassroomMeetingRecordOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type EvaluacionRecordOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type AvisoRecordOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type AsistenciaRecordOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -19479,6 +26756,7 @@ export namespace Prisma {
     eje?: SortOrder
     nombre?: SortOrder
     orden?: SortOrder
+    instituciones?: SortOrder
   }
 
   export type AsignaturaRecordAvgOrderByAggregateInput = {
@@ -19848,6 +27126,250 @@ export namespace Prisma {
     theta?: SortOrder
   }
 
+  export type EntregaRecordListRelationFilter = {
+    every?: EntregaRecordWhereInput
+    some?: EntregaRecordWhereInput
+    none?: EntregaRecordWhereInput
+  }
+
+  export type EntregaRecordOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type EvaluacionRecordCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenant?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    classroomId?: SortOrder
+    creadoPor?: SortOrder
+    tipo?: SortOrder
+    titulo?: SortOrder
+    instrucciones?: SortOrder
+    preguntas?: SortOrder
+    duracionMin?: SortOrder
+    intentosMax?: SortOrder
+    abreEn?: SortOrder
+    cierraEn?: SortOrder
+    estado?: SortOrder
+  }
+
+  export type EvaluacionRecordAvgOrderByAggregateInput = {
+    duracionMin?: SortOrder
+    intentosMax?: SortOrder
+  }
+
+  export type EvaluacionRecordMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenant?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    classroomId?: SortOrder
+    creadoPor?: SortOrder
+    tipo?: SortOrder
+    titulo?: SortOrder
+    instrucciones?: SortOrder
+    duracionMin?: SortOrder
+    intentosMax?: SortOrder
+    abreEn?: SortOrder
+    cierraEn?: SortOrder
+    estado?: SortOrder
+  }
+
+  export type EvaluacionRecordMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenant?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    classroomId?: SortOrder
+    creadoPor?: SortOrder
+    tipo?: SortOrder
+    titulo?: SortOrder
+    instrucciones?: SortOrder
+    duracionMin?: SortOrder
+    intentosMax?: SortOrder
+    abreEn?: SortOrder
+    cierraEn?: SortOrder
+    estado?: SortOrder
+  }
+
+  export type EvaluacionRecordSumOrderByAggregateInput = {
+    duracionMin?: SortOrder
+    intentosMax?: SortOrder
+  }
+
+  export type EvaluacionRecordScalarRelationFilter = {
+    is?: EvaluacionRecordWhereInput
+    isNot?: EvaluacionRecordWhereInput
+  }
+
+  export type EntregaRecordEvaluacionIdAlumnoIdIntentoCompoundUniqueInput = {
+    evaluacionId: string
+    alumnoId: string
+    intento: number
+  }
+
+  export type EntregaRecordCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenant?: SortOrder
+    evaluacionId?: SortOrder
+    alumnoId?: SortOrder
+    intento?: SortOrder
+    iniciadaEn?: SortOrder
+    venceEn?: SortOrder
+    entregadaEn?: SortOrder
+    respuestas?: SortOrder
+    aciertos?: SortOrder
+    total?: SortOrder
+  }
+
+  export type EntregaRecordAvgOrderByAggregateInput = {
+    intento?: SortOrder
+    aciertos?: SortOrder
+    total?: SortOrder
+  }
+
+  export type EntregaRecordMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenant?: SortOrder
+    evaluacionId?: SortOrder
+    alumnoId?: SortOrder
+    intento?: SortOrder
+    iniciadaEn?: SortOrder
+    venceEn?: SortOrder
+    entregadaEn?: SortOrder
+    aciertos?: SortOrder
+    total?: SortOrder
+  }
+
+  export type EntregaRecordMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenant?: SortOrder
+    evaluacionId?: SortOrder
+    alumnoId?: SortOrder
+    intento?: SortOrder
+    iniciadaEn?: SortOrder
+    venceEn?: SortOrder
+    entregadaEn?: SortOrder
+    aciertos?: SortOrder
+    total?: SortOrder
+  }
+
+  export type EntregaRecordSumOrderByAggregateInput = {
+    intento?: SortOrder
+    aciertos?: SortOrder
+    total?: SortOrder
+  }
+
+  export type PartidaRecordCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenant?: SortOrder
+    alumnoId?: SortOrder
+    creadaEn?: SortOrder
+    juego?: SortOrder
+    nivel?: SortOrder
+    estrellas?: SortOrder
+    duracionSeg?: SortOrder
+    guardado?: SortOrder
+  }
+
+  export type PartidaRecordAvgOrderByAggregateInput = {
+    nivel?: SortOrder
+    estrellas?: SortOrder
+    duracionSeg?: SortOrder
+  }
+
+  export type PartidaRecordMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenant?: SortOrder
+    alumnoId?: SortOrder
+    creadaEn?: SortOrder
+    juego?: SortOrder
+    nivel?: SortOrder
+    estrellas?: SortOrder
+    duracionSeg?: SortOrder
+  }
+
+  export type PartidaRecordMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenant?: SortOrder
+    alumnoId?: SortOrder
+    creadaEn?: SortOrder
+    juego?: SortOrder
+    nivel?: SortOrder
+    estrellas?: SortOrder
+    duracionSeg?: SortOrder
+  }
+
+  export type PartidaRecordSumOrderByAggregateInput = {
+    nivel?: SortOrder
+    estrellas?: SortOrder
+    duracionSeg?: SortOrder
+  }
+
+  export type AvisoRecordCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenant?: SortOrder
+    createdAt?: SortOrder
+    classroomId?: SortOrder
+    creadoPor?: SortOrder
+    titulo?: SortOrder
+    texto?: SortOrder
+  }
+
+  export type AvisoRecordMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenant?: SortOrder
+    createdAt?: SortOrder
+    classroomId?: SortOrder
+    creadoPor?: SortOrder
+    titulo?: SortOrder
+    texto?: SortOrder
+  }
+
+  export type AvisoRecordMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenant?: SortOrder
+    createdAt?: SortOrder
+    classroomId?: SortOrder
+    creadoPor?: SortOrder
+    titulo?: SortOrder
+    texto?: SortOrder
+  }
+
+  export type AsistenciaRecordClassroomIdPerfilIdFechaCompoundUniqueInput = {
+    classroomId: string
+    perfilId: string
+    fecha: string
+  }
+
+  export type AsistenciaRecordCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenant?: SortOrder
+    classroomId?: SortOrder
+    perfilId?: SortOrder
+    fecha?: SortOrder
+    estado?: SortOrder
+  }
+
+  export type AsistenciaRecordMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenant?: SortOrder
+    classroomId?: SortOrder
+    perfilId?: SortOrder
+    fecha?: SortOrder
+    estado?: SortOrder
+  }
+
+  export type AsistenciaRecordMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenant?: SortOrder
+    classroomId?: SortOrder
+    perfilId?: SortOrder
+    fecha?: SortOrder
+    estado?: SortOrder
+  }
+
   export type LearningPathRecordCreateaudienceRolesInput = {
     set: string[]
   }
@@ -20071,6 +27593,27 @@ export namespace Prisma {
     connect?: ClassroomMeetingRecordWhereUniqueInput | ClassroomMeetingRecordWhereUniqueInput[]
   }
 
+  export type EvaluacionRecordCreateNestedManyWithoutClassroomInput = {
+    create?: XOR<EvaluacionRecordCreateWithoutClassroomInput, EvaluacionRecordUncheckedCreateWithoutClassroomInput> | EvaluacionRecordCreateWithoutClassroomInput[] | EvaluacionRecordUncheckedCreateWithoutClassroomInput[]
+    connectOrCreate?: EvaluacionRecordCreateOrConnectWithoutClassroomInput | EvaluacionRecordCreateOrConnectWithoutClassroomInput[]
+    createMany?: EvaluacionRecordCreateManyClassroomInputEnvelope
+    connect?: EvaluacionRecordWhereUniqueInput | EvaluacionRecordWhereUniqueInput[]
+  }
+
+  export type AvisoRecordCreateNestedManyWithoutClassroomInput = {
+    create?: XOR<AvisoRecordCreateWithoutClassroomInput, AvisoRecordUncheckedCreateWithoutClassroomInput> | AvisoRecordCreateWithoutClassroomInput[] | AvisoRecordUncheckedCreateWithoutClassroomInput[]
+    connectOrCreate?: AvisoRecordCreateOrConnectWithoutClassroomInput | AvisoRecordCreateOrConnectWithoutClassroomInput[]
+    createMany?: AvisoRecordCreateManyClassroomInputEnvelope
+    connect?: AvisoRecordWhereUniqueInput | AvisoRecordWhereUniqueInput[]
+  }
+
+  export type AsistenciaRecordCreateNestedManyWithoutClassroomInput = {
+    create?: XOR<AsistenciaRecordCreateWithoutClassroomInput, AsistenciaRecordUncheckedCreateWithoutClassroomInput> | AsistenciaRecordCreateWithoutClassroomInput[] | AsistenciaRecordUncheckedCreateWithoutClassroomInput[]
+    connectOrCreate?: AsistenciaRecordCreateOrConnectWithoutClassroomInput | AsistenciaRecordCreateOrConnectWithoutClassroomInput[]
+    createMany?: AsistenciaRecordCreateManyClassroomInputEnvelope
+    connect?: AsistenciaRecordWhereUniqueInput | AsistenciaRecordWhereUniqueInput[]
+  }
+
   export type StudentEnrollmentRecordUncheckedCreateNestedManyWithoutClassroomInput = {
     create?: XOR<StudentEnrollmentRecordCreateWithoutClassroomInput, StudentEnrollmentRecordUncheckedCreateWithoutClassroomInput> | StudentEnrollmentRecordCreateWithoutClassroomInput[] | StudentEnrollmentRecordUncheckedCreateWithoutClassroomInput[]
     connectOrCreate?: StudentEnrollmentRecordCreateOrConnectWithoutClassroomInput | StudentEnrollmentRecordCreateOrConnectWithoutClassroomInput[]
@@ -20083,6 +27626,27 @@ export namespace Prisma {
     connectOrCreate?: ClassroomMeetingRecordCreateOrConnectWithoutClassroomInput | ClassroomMeetingRecordCreateOrConnectWithoutClassroomInput[]
     createMany?: ClassroomMeetingRecordCreateManyClassroomInputEnvelope
     connect?: ClassroomMeetingRecordWhereUniqueInput | ClassroomMeetingRecordWhereUniqueInput[]
+  }
+
+  export type EvaluacionRecordUncheckedCreateNestedManyWithoutClassroomInput = {
+    create?: XOR<EvaluacionRecordCreateWithoutClassroomInput, EvaluacionRecordUncheckedCreateWithoutClassroomInput> | EvaluacionRecordCreateWithoutClassroomInput[] | EvaluacionRecordUncheckedCreateWithoutClassroomInput[]
+    connectOrCreate?: EvaluacionRecordCreateOrConnectWithoutClassroomInput | EvaluacionRecordCreateOrConnectWithoutClassroomInput[]
+    createMany?: EvaluacionRecordCreateManyClassroomInputEnvelope
+    connect?: EvaluacionRecordWhereUniqueInput | EvaluacionRecordWhereUniqueInput[]
+  }
+
+  export type AvisoRecordUncheckedCreateNestedManyWithoutClassroomInput = {
+    create?: XOR<AvisoRecordCreateWithoutClassroomInput, AvisoRecordUncheckedCreateWithoutClassroomInput> | AvisoRecordCreateWithoutClassroomInput[] | AvisoRecordUncheckedCreateWithoutClassroomInput[]
+    connectOrCreate?: AvisoRecordCreateOrConnectWithoutClassroomInput | AvisoRecordCreateOrConnectWithoutClassroomInput[]
+    createMany?: AvisoRecordCreateManyClassroomInputEnvelope
+    connect?: AvisoRecordWhereUniqueInput | AvisoRecordWhereUniqueInput[]
+  }
+
+  export type AsistenciaRecordUncheckedCreateNestedManyWithoutClassroomInput = {
+    create?: XOR<AsistenciaRecordCreateWithoutClassroomInput, AsistenciaRecordUncheckedCreateWithoutClassroomInput> | AsistenciaRecordCreateWithoutClassroomInput[] | AsistenciaRecordUncheckedCreateWithoutClassroomInput[]
+    connectOrCreate?: AsistenciaRecordCreateOrConnectWithoutClassroomInput | AsistenciaRecordCreateOrConnectWithoutClassroomInput[]
+    createMany?: AsistenciaRecordCreateManyClassroomInputEnvelope
+    connect?: AsistenciaRecordWhereUniqueInput | AsistenciaRecordWhereUniqueInput[]
   }
 
   export type ClassroomRecordUpdateassignedModuleIdsInput = {
@@ -20133,6 +27697,48 @@ export namespace Prisma {
     deleteMany?: ClassroomMeetingRecordScalarWhereInput | ClassroomMeetingRecordScalarWhereInput[]
   }
 
+  export type EvaluacionRecordUpdateManyWithoutClassroomNestedInput = {
+    create?: XOR<EvaluacionRecordCreateWithoutClassroomInput, EvaluacionRecordUncheckedCreateWithoutClassroomInput> | EvaluacionRecordCreateWithoutClassroomInput[] | EvaluacionRecordUncheckedCreateWithoutClassroomInput[]
+    connectOrCreate?: EvaluacionRecordCreateOrConnectWithoutClassroomInput | EvaluacionRecordCreateOrConnectWithoutClassroomInput[]
+    upsert?: EvaluacionRecordUpsertWithWhereUniqueWithoutClassroomInput | EvaluacionRecordUpsertWithWhereUniqueWithoutClassroomInput[]
+    createMany?: EvaluacionRecordCreateManyClassroomInputEnvelope
+    set?: EvaluacionRecordWhereUniqueInput | EvaluacionRecordWhereUniqueInput[]
+    disconnect?: EvaluacionRecordWhereUniqueInput | EvaluacionRecordWhereUniqueInput[]
+    delete?: EvaluacionRecordWhereUniqueInput | EvaluacionRecordWhereUniqueInput[]
+    connect?: EvaluacionRecordWhereUniqueInput | EvaluacionRecordWhereUniqueInput[]
+    update?: EvaluacionRecordUpdateWithWhereUniqueWithoutClassroomInput | EvaluacionRecordUpdateWithWhereUniqueWithoutClassroomInput[]
+    updateMany?: EvaluacionRecordUpdateManyWithWhereWithoutClassroomInput | EvaluacionRecordUpdateManyWithWhereWithoutClassroomInput[]
+    deleteMany?: EvaluacionRecordScalarWhereInput | EvaluacionRecordScalarWhereInput[]
+  }
+
+  export type AvisoRecordUpdateManyWithoutClassroomNestedInput = {
+    create?: XOR<AvisoRecordCreateWithoutClassroomInput, AvisoRecordUncheckedCreateWithoutClassroomInput> | AvisoRecordCreateWithoutClassroomInput[] | AvisoRecordUncheckedCreateWithoutClassroomInput[]
+    connectOrCreate?: AvisoRecordCreateOrConnectWithoutClassroomInput | AvisoRecordCreateOrConnectWithoutClassroomInput[]
+    upsert?: AvisoRecordUpsertWithWhereUniqueWithoutClassroomInput | AvisoRecordUpsertWithWhereUniqueWithoutClassroomInput[]
+    createMany?: AvisoRecordCreateManyClassroomInputEnvelope
+    set?: AvisoRecordWhereUniqueInput | AvisoRecordWhereUniqueInput[]
+    disconnect?: AvisoRecordWhereUniqueInput | AvisoRecordWhereUniqueInput[]
+    delete?: AvisoRecordWhereUniqueInput | AvisoRecordWhereUniqueInput[]
+    connect?: AvisoRecordWhereUniqueInput | AvisoRecordWhereUniqueInput[]
+    update?: AvisoRecordUpdateWithWhereUniqueWithoutClassroomInput | AvisoRecordUpdateWithWhereUniqueWithoutClassroomInput[]
+    updateMany?: AvisoRecordUpdateManyWithWhereWithoutClassroomInput | AvisoRecordUpdateManyWithWhereWithoutClassroomInput[]
+    deleteMany?: AvisoRecordScalarWhereInput | AvisoRecordScalarWhereInput[]
+  }
+
+  export type AsistenciaRecordUpdateManyWithoutClassroomNestedInput = {
+    create?: XOR<AsistenciaRecordCreateWithoutClassroomInput, AsistenciaRecordUncheckedCreateWithoutClassroomInput> | AsistenciaRecordCreateWithoutClassroomInput[] | AsistenciaRecordUncheckedCreateWithoutClassroomInput[]
+    connectOrCreate?: AsistenciaRecordCreateOrConnectWithoutClassroomInput | AsistenciaRecordCreateOrConnectWithoutClassroomInput[]
+    upsert?: AsistenciaRecordUpsertWithWhereUniqueWithoutClassroomInput | AsistenciaRecordUpsertWithWhereUniqueWithoutClassroomInput[]
+    createMany?: AsistenciaRecordCreateManyClassroomInputEnvelope
+    set?: AsistenciaRecordWhereUniqueInput | AsistenciaRecordWhereUniqueInput[]
+    disconnect?: AsistenciaRecordWhereUniqueInput | AsistenciaRecordWhereUniqueInput[]
+    delete?: AsistenciaRecordWhereUniqueInput | AsistenciaRecordWhereUniqueInput[]
+    connect?: AsistenciaRecordWhereUniqueInput | AsistenciaRecordWhereUniqueInput[]
+    update?: AsistenciaRecordUpdateWithWhereUniqueWithoutClassroomInput | AsistenciaRecordUpdateWithWhereUniqueWithoutClassroomInput[]
+    updateMany?: AsistenciaRecordUpdateManyWithWhereWithoutClassroomInput | AsistenciaRecordUpdateManyWithWhereWithoutClassroomInput[]
+    deleteMany?: AsistenciaRecordScalarWhereInput | AsistenciaRecordScalarWhereInput[]
+  }
+
   export type StudentEnrollmentRecordUncheckedUpdateManyWithoutClassroomNestedInput = {
     create?: XOR<StudentEnrollmentRecordCreateWithoutClassroomInput, StudentEnrollmentRecordUncheckedCreateWithoutClassroomInput> | StudentEnrollmentRecordCreateWithoutClassroomInput[] | StudentEnrollmentRecordUncheckedCreateWithoutClassroomInput[]
     connectOrCreate?: StudentEnrollmentRecordCreateOrConnectWithoutClassroomInput | StudentEnrollmentRecordCreateOrConnectWithoutClassroomInput[]
@@ -20159,6 +27765,48 @@ export namespace Prisma {
     update?: ClassroomMeetingRecordUpdateWithWhereUniqueWithoutClassroomInput | ClassroomMeetingRecordUpdateWithWhereUniqueWithoutClassroomInput[]
     updateMany?: ClassroomMeetingRecordUpdateManyWithWhereWithoutClassroomInput | ClassroomMeetingRecordUpdateManyWithWhereWithoutClassroomInput[]
     deleteMany?: ClassroomMeetingRecordScalarWhereInput | ClassroomMeetingRecordScalarWhereInput[]
+  }
+
+  export type EvaluacionRecordUncheckedUpdateManyWithoutClassroomNestedInput = {
+    create?: XOR<EvaluacionRecordCreateWithoutClassroomInput, EvaluacionRecordUncheckedCreateWithoutClassroomInput> | EvaluacionRecordCreateWithoutClassroomInput[] | EvaluacionRecordUncheckedCreateWithoutClassroomInput[]
+    connectOrCreate?: EvaluacionRecordCreateOrConnectWithoutClassroomInput | EvaluacionRecordCreateOrConnectWithoutClassroomInput[]
+    upsert?: EvaluacionRecordUpsertWithWhereUniqueWithoutClassroomInput | EvaluacionRecordUpsertWithWhereUniqueWithoutClassroomInput[]
+    createMany?: EvaluacionRecordCreateManyClassroomInputEnvelope
+    set?: EvaluacionRecordWhereUniqueInput | EvaluacionRecordWhereUniqueInput[]
+    disconnect?: EvaluacionRecordWhereUniqueInput | EvaluacionRecordWhereUniqueInput[]
+    delete?: EvaluacionRecordWhereUniqueInput | EvaluacionRecordWhereUniqueInput[]
+    connect?: EvaluacionRecordWhereUniqueInput | EvaluacionRecordWhereUniqueInput[]
+    update?: EvaluacionRecordUpdateWithWhereUniqueWithoutClassroomInput | EvaluacionRecordUpdateWithWhereUniqueWithoutClassroomInput[]
+    updateMany?: EvaluacionRecordUpdateManyWithWhereWithoutClassroomInput | EvaluacionRecordUpdateManyWithWhereWithoutClassroomInput[]
+    deleteMany?: EvaluacionRecordScalarWhereInput | EvaluacionRecordScalarWhereInput[]
+  }
+
+  export type AvisoRecordUncheckedUpdateManyWithoutClassroomNestedInput = {
+    create?: XOR<AvisoRecordCreateWithoutClassroomInput, AvisoRecordUncheckedCreateWithoutClassroomInput> | AvisoRecordCreateWithoutClassroomInput[] | AvisoRecordUncheckedCreateWithoutClassroomInput[]
+    connectOrCreate?: AvisoRecordCreateOrConnectWithoutClassroomInput | AvisoRecordCreateOrConnectWithoutClassroomInput[]
+    upsert?: AvisoRecordUpsertWithWhereUniqueWithoutClassroomInput | AvisoRecordUpsertWithWhereUniqueWithoutClassroomInput[]
+    createMany?: AvisoRecordCreateManyClassroomInputEnvelope
+    set?: AvisoRecordWhereUniqueInput | AvisoRecordWhereUniqueInput[]
+    disconnect?: AvisoRecordWhereUniqueInput | AvisoRecordWhereUniqueInput[]
+    delete?: AvisoRecordWhereUniqueInput | AvisoRecordWhereUniqueInput[]
+    connect?: AvisoRecordWhereUniqueInput | AvisoRecordWhereUniqueInput[]
+    update?: AvisoRecordUpdateWithWhereUniqueWithoutClassroomInput | AvisoRecordUpdateWithWhereUniqueWithoutClassroomInput[]
+    updateMany?: AvisoRecordUpdateManyWithWhereWithoutClassroomInput | AvisoRecordUpdateManyWithWhereWithoutClassroomInput[]
+    deleteMany?: AvisoRecordScalarWhereInput | AvisoRecordScalarWhereInput[]
+  }
+
+  export type AsistenciaRecordUncheckedUpdateManyWithoutClassroomNestedInput = {
+    create?: XOR<AsistenciaRecordCreateWithoutClassroomInput, AsistenciaRecordUncheckedCreateWithoutClassroomInput> | AsistenciaRecordCreateWithoutClassroomInput[] | AsistenciaRecordUncheckedCreateWithoutClassroomInput[]
+    connectOrCreate?: AsistenciaRecordCreateOrConnectWithoutClassroomInput | AsistenciaRecordCreateOrConnectWithoutClassroomInput[]
+    upsert?: AsistenciaRecordUpsertWithWhereUniqueWithoutClassroomInput | AsistenciaRecordUpsertWithWhereUniqueWithoutClassroomInput[]
+    createMany?: AsistenciaRecordCreateManyClassroomInputEnvelope
+    set?: AsistenciaRecordWhereUniqueInput | AsistenciaRecordWhereUniqueInput[]
+    disconnect?: AsistenciaRecordWhereUniqueInput | AsistenciaRecordWhereUniqueInput[]
+    delete?: AsistenciaRecordWhereUniqueInput | AsistenciaRecordWhereUniqueInput[]
+    connect?: AsistenciaRecordWhereUniqueInput | AsistenciaRecordWhereUniqueInput[]
+    update?: AsistenciaRecordUpdateWithWhereUniqueWithoutClassroomInput | AsistenciaRecordUpdateWithWhereUniqueWithoutClassroomInput[]
+    updateMany?: AsistenciaRecordUpdateManyWithWhereWithoutClassroomInput | AsistenciaRecordUpdateManyWithWhereWithoutClassroomInput[]
+    deleteMany?: AsistenciaRecordScalarWhereInput | AsistenciaRecordScalarWhereInput[]
   }
 
   export type StudentEnrollmentRecordCreateNestedManyWithoutStudentInput = {
@@ -20249,6 +27897,10 @@ export namespace Prisma {
     update?: XOR<XOR<ClassroomRecordUpdateToOneWithWhereWithoutMeetingsInput, ClassroomRecordUpdateWithoutMeetingsInput>, ClassroomRecordUncheckedUpdateWithoutMeetingsInput>
   }
 
+  export type AsignaturaRecordCreateinstitucionesInput = {
+    set: string[]
+  }
+
   export type TemaRecordCreateNestedManyWithoutAsignaturaInput = {
     create?: XOR<TemaRecordCreateWithoutAsignaturaInput, TemaRecordUncheckedCreateWithoutAsignaturaInput> | TemaRecordCreateWithoutAsignaturaInput[] | TemaRecordUncheckedCreateWithoutAsignaturaInput[]
     connectOrCreate?: TemaRecordCreateOrConnectWithoutAsignaturaInput | TemaRecordCreateOrConnectWithoutAsignaturaInput[]
@@ -20269,6 +27921,11 @@ export namespace Prisma {
     decrement?: number
     multiply?: number
     divide?: number
+  }
+
+  export type AsignaturaRecordUpdateinstitucionesInput = {
+    set?: string[]
+    push?: string | string[]
   }
 
   export type TemaRecordUpdateManyWithoutAsignaturaNestedInput = {
@@ -20375,6 +28032,104 @@ export namespace Prisma {
     decrement?: number
     multiply?: number
     divide?: number
+  }
+
+  export type ClassroomRecordCreateNestedOneWithoutEvaluacionesInput = {
+    create?: XOR<ClassroomRecordCreateWithoutEvaluacionesInput, ClassroomRecordUncheckedCreateWithoutEvaluacionesInput>
+    connectOrCreate?: ClassroomRecordCreateOrConnectWithoutEvaluacionesInput
+    connect?: ClassroomRecordWhereUniqueInput
+  }
+
+  export type EntregaRecordCreateNestedManyWithoutEvaluacionInput = {
+    create?: XOR<EntregaRecordCreateWithoutEvaluacionInput, EntregaRecordUncheckedCreateWithoutEvaluacionInput> | EntregaRecordCreateWithoutEvaluacionInput[] | EntregaRecordUncheckedCreateWithoutEvaluacionInput[]
+    connectOrCreate?: EntregaRecordCreateOrConnectWithoutEvaluacionInput | EntregaRecordCreateOrConnectWithoutEvaluacionInput[]
+    createMany?: EntregaRecordCreateManyEvaluacionInputEnvelope
+    connect?: EntregaRecordWhereUniqueInput | EntregaRecordWhereUniqueInput[]
+  }
+
+  export type EntregaRecordUncheckedCreateNestedManyWithoutEvaluacionInput = {
+    create?: XOR<EntregaRecordCreateWithoutEvaluacionInput, EntregaRecordUncheckedCreateWithoutEvaluacionInput> | EntregaRecordCreateWithoutEvaluacionInput[] | EntregaRecordUncheckedCreateWithoutEvaluacionInput[]
+    connectOrCreate?: EntregaRecordCreateOrConnectWithoutEvaluacionInput | EntregaRecordCreateOrConnectWithoutEvaluacionInput[]
+    createMany?: EntregaRecordCreateManyEvaluacionInputEnvelope
+    connect?: EntregaRecordWhereUniqueInput | EntregaRecordWhereUniqueInput[]
+  }
+
+  export type ClassroomRecordUpdateOneRequiredWithoutEvaluacionesNestedInput = {
+    create?: XOR<ClassroomRecordCreateWithoutEvaluacionesInput, ClassroomRecordUncheckedCreateWithoutEvaluacionesInput>
+    connectOrCreate?: ClassroomRecordCreateOrConnectWithoutEvaluacionesInput
+    upsert?: ClassroomRecordUpsertWithoutEvaluacionesInput
+    connect?: ClassroomRecordWhereUniqueInput
+    update?: XOR<XOR<ClassroomRecordUpdateToOneWithWhereWithoutEvaluacionesInput, ClassroomRecordUpdateWithoutEvaluacionesInput>, ClassroomRecordUncheckedUpdateWithoutEvaluacionesInput>
+  }
+
+  export type EntregaRecordUpdateManyWithoutEvaluacionNestedInput = {
+    create?: XOR<EntregaRecordCreateWithoutEvaluacionInput, EntregaRecordUncheckedCreateWithoutEvaluacionInput> | EntregaRecordCreateWithoutEvaluacionInput[] | EntregaRecordUncheckedCreateWithoutEvaluacionInput[]
+    connectOrCreate?: EntregaRecordCreateOrConnectWithoutEvaluacionInput | EntregaRecordCreateOrConnectWithoutEvaluacionInput[]
+    upsert?: EntregaRecordUpsertWithWhereUniqueWithoutEvaluacionInput | EntregaRecordUpsertWithWhereUniqueWithoutEvaluacionInput[]
+    createMany?: EntregaRecordCreateManyEvaluacionInputEnvelope
+    set?: EntregaRecordWhereUniqueInput | EntregaRecordWhereUniqueInput[]
+    disconnect?: EntregaRecordWhereUniqueInput | EntregaRecordWhereUniqueInput[]
+    delete?: EntregaRecordWhereUniqueInput | EntregaRecordWhereUniqueInput[]
+    connect?: EntregaRecordWhereUniqueInput | EntregaRecordWhereUniqueInput[]
+    update?: EntregaRecordUpdateWithWhereUniqueWithoutEvaluacionInput | EntregaRecordUpdateWithWhereUniqueWithoutEvaluacionInput[]
+    updateMany?: EntregaRecordUpdateManyWithWhereWithoutEvaluacionInput | EntregaRecordUpdateManyWithWhereWithoutEvaluacionInput[]
+    deleteMany?: EntregaRecordScalarWhereInput | EntregaRecordScalarWhereInput[]
+  }
+
+  export type EntregaRecordUncheckedUpdateManyWithoutEvaluacionNestedInput = {
+    create?: XOR<EntregaRecordCreateWithoutEvaluacionInput, EntregaRecordUncheckedCreateWithoutEvaluacionInput> | EntregaRecordCreateWithoutEvaluacionInput[] | EntregaRecordUncheckedCreateWithoutEvaluacionInput[]
+    connectOrCreate?: EntregaRecordCreateOrConnectWithoutEvaluacionInput | EntregaRecordCreateOrConnectWithoutEvaluacionInput[]
+    upsert?: EntregaRecordUpsertWithWhereUniqueWithoutEvaluacionInput | EntregaRecordUpsertWithWhereUniqueWithoutEvaluacionInput[]
+    createMany?: EntregaRecordCreateManyEvaluacionInputEnvelope
+    set?: EntregaRecordWhereUniqueInput | EntregaRecordWhereUniqueInput[]
+    disconnect?: EntregaRecordWhereUniqueInput | EntregaRecordWhereUniqueInput[]
+    delete?: EntregaRecordWhereUniqueInput | EntregaRecordWhereUniqueInput[]
+    connect?: EntregaRecordWhereUniqueInput | EntregaRecordWhereUniqueInput[]
+    update?: EntregaRecordUpdateWithWhereUniqueWithoutEvaluacionInput | EntregaRecordUpdateWithWhereUniqueWithoutEvaluacionInput[]
+    updateMany?: EntregaRecordUpdateManyWithWhereWithoutEvaluacionInput | EntregaRecordUpdateManyWithWhereWithoutEvaluacionInput[]
+    deleteMany?: EntregaRecordScalarWhereInput | EntregaRecordScalarWhereInput[]
+  }
+
+  export type EvaluacionRecordCreateNestedOneWithoutEntregasInput = {
+    create?: XOR<EvaluacionRecordCreateWithoutEntregasInput, EvaluacionRecordUncheckedCreateWithoutEntregasInput>
+    connectOrCreate?: EvaluacionRecordCreateOrConnectWithoutEntregasInput
+    connect?: EvaluacionRecordWhereUniqueInput
+  }
+
+  export type EvaluacionRecordUpdateOneRequiredWithoutEntregasNestedInput = {
+    create?: XOR<EvaluacionRecordCreateWithoutEntregasInput, EvaluacionRecordUncheckedCreateWithoutEntregasInput>
+    connectOrCreate?: EvaluacionRecordCreateOrConnectWithoutEntregasInput
+    upsert?: EvaluacionRecordUpsertWithoutEntregasInput
+    connect?: EvaluacionRecordWhereUniqueInput
+    update?: XOR<XOR<EvaluacionRecordUpdateToOneWithWhereWithoutEntregasInput, EvaluacionRecordUpdateWithoutEntregasInput>, EvaluacionRecordUncheckedUpdateWithoutEntregasInput>
+  }
+
+  export type ClassroomRecordCreateNestedOneWithoutAvisosInput = {
+    create?: XOR<ClassroomRecordCreateWithoutAvisosInput, ClassroomRecordUncheckedCreateWithoutAvisosInput>
+    connectOrCreate?: ClassroomRecordCreateOrConnectWithoutAvisosInput
+    connect?: ClassroomRecordWhereUniqueInput
+  }
+
+  export type ClassroomRecordUpdateOneRequiredWithoutAvisosNestedInput = {
+    create?: XOR<ClassroomRecordCreateWithoutAvisosInput, ClassroomRecordUncheckedCreateWithoutAvisosInput>
+    connectOrCreate?: ClassroomRecordCreateOrConnectWithoutAvisosInput
+    upsert?: ClassroomRecordUpsertWithoutAvisosInput
+    connect?: ClassroomRecordWhereUniqueInput
+    update?: XOR<XOR<ClassroomRecordUpdateToOneWithWhereWithoutAvisosInput, ClassroomRecordUpdateWithoutAvisosInput>, ClassroomRecordUncheckedUpdateWithoutAvisosInput>
+  }
+
+  export type ClassroomRecordCreateNestedOneWithoutAsistenciasInput = {
+    create?: XOR<ClassroomRecordCreateWithoutAsistenciasInput, ClassroomRecordUncheckedCreateWithoutAsistenciasInput>
+    connectOrCreate?: ClassroomRecordCreateOrConnectWithoutAsistenciasInput
+    connect?: ClassroomRecordWhereUniqueInput
+  }
+
+  export type ClassroomRecordUpdateOneRequiredWithoutAsistenciasNestedInput = {
+    create?: XOR<ClassroomRecordCreateWithoutAsistenciasInput, ClassroomRecordUncheckedCreateWithoutAsistenciasInput>
+    connectOrCreate?: ClassroomRecordCreateOrConnectWithoutAsistenciasInput
+    upsert?: ClassroomRecordUpsertWithoutAsistenciasInput
+    connect?: ClassroomRecordWhereUniqueInput
+    update?: XOR<XOR<ClassroomRecordUpdateToOneWithWhereWithoutAsistenciasInput, ClassroomRecordUpdateWithoutAsistenciasInput>, ClassroomRecordUncheckedUpdateWithoutAsistenciasInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -20719,6 +28474,9 @@ export namespace Prisma {
     assignedLearningPathIds?: ClassroomRecordCreateassignedLearningPathIdsInput | string[]
     enrollments?: StudentEnrollmentRecordCreateNestedManyWithoutClassroomInput
     meetings?: ClassroomMeetingRecordCreateNestedManyWithoutClassroomInput
+    evaluaciones?: EvaluacionRecordCreateNestedManyWithoutClassroomInput
+    avisos?: AvisoRecordCreateNestedManyWithoutClassroomInput
+    asistencias?: AsistenciaRecordCreateNestedManyWithoutClassroomInput
   }
 
   export type ClassroomRecordUncheckedCreateWithoutLearningPathInput = {
@@ -20736,6 +28494,9 @@ export namespace Prisma {
     assignedLearningPathIds?: ClassroomRecordCreateassignedLearningPathIdsInput | string[]
     enrollments?: StudentEnrollmentRecordUncheckedCreateNestedManyWithoutClassroomInput
     meetings?: ClassroomMeetingRecordUncheckedCreateNestedManyWithoutClassroomInput
+    evaluaciones?: EvaluacionRecordUncheckedCreateNestedManyWithoutClassroomInput
+    avisos?: AvisoRecordUncheckedCreateNestedManyWithoutClassroomInput
+    asistencias?: AsistenciaRecordUncheckedCreateNestedManyWithoutClassroomInput
   }
 
   export type ClassroomRecordCreateOrConnectWithoutLearningPathInput = {
@@ -21023,6 +28784,106 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type EvaluacionRecordCreateWithoutClassroomInput = {
+    id: string
+    tenant: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    creadoPor: string
+    tipo: string
+    titulo: string
+    instrucciones?: string | null
+    preguntas: JsonNullValueInput | InputJsonValue
+    duracionMin?: number | null
+    intentosMax?: number
+    abreEn?: Date | string | null
+    cierraEn?: Date | string | null
+    estado?: string
+    entregas?: EntregaRecordCreateNestedManyWithoutEvaluacionInput
+  }
+
+  export type EvaluacionRecordUncheckedCreateWithoutClassroomInput = {
+    id: string
+    tenant: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    creadoPor: string
+    tipo: string
+    titulo: string
+    instrucciones?: string | null
+    preguntas: JsonNullValueInput | InputJsonValue
+    duracionMin?: number | null
+    intentosMax?: number
+    abreEn?: Date | string | null
+    cierraEn?: Date | string | null
+    estado?: string
+    entregas?: EntregaRecordUncheckedCreateNestedManyWithoutEvaluacionInput
+  }
+
+  export type EvaluacionRecordCreateOrConnectWithoutClassroomInput = {
+    where: EvaluacionRecordWhereUniqueInput
+    create: XOR<EvaluacionRecordCreateWithoutClassroomInput, EvaluacionRecordUncheckedCreateWithoutClassroomInput>
+  }
+
+  export type EvaluacionRecordCreateManyClassroomInputEnvelope = {
+    data: EvaluacionRecordCreateManyClassroomInput | EvaluacionRecordCreateManyClassroomInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AvisoRecordCreateWithoutClassroomInput = {
+    id: string
+    tenant: string
+    createdAt?: Date | string
+    creadoPor: string
+    titulo: string
+    texto: string
+  }
+
+  export type AvisoRecordUncheckedCreateWithoutClassroomInput = {
+    id: string
+    tenant: string
+    createdAt?: Date | string
+    creadoPor: string
+    titulo: string
+    texto: string
+  }
+
+  export type AvisoRecordCreateOrConnectWithoutClassroomInput = {
+    where: AvisoRecordWhereUniqueInput
+    create: XOR<AvisoRecordCreateWithoutClassroomInput, AvisoRecordUncheckedCreateWithoutClassroomInput>
+  }
+
+  export type AvisoRecordCreateManyClassroomInputEnvelope = {
+    data: AvisoRecordCreateManyClassroomInput | AvisoRecordCreateManyClassroomInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AsistenciaRecordCreateWithoutClassroomInput = {
+    id: string
+    tenant: string
+    perfilId: string
+    fecha: string
+    estado: string
+  }
+
+  export type AsistenciaRecordUncheckedCreateWithoutClassroomInput = {
+    id: string
+    tenant: string
+    perfilId: string
+    fecha: string
+    estado: string
+  }
+
+  export type AsistenciaRecordCreateOrConnectWithoutClassroomInput = {
+    where: AsistenciaRecordWhereUniqueInput
+    create: XOR<AsistenciaRecordCreateWithoutClassroomInput, AsistenciaRecordUncheckedCreateWithoutClassroomInput>
+  }
+
+  export type AsistenciaRecordCreateManyClassroomInputEnvelope = {
+    data: AsistenciaRecordCreateManyClassroomInput | AsistenciaRecordCreateManyClassroomInput[]
+    skipDuplicates?: boolean
+  }
+
   export type LearningPathRecordUpsertWithoutClassroomsInput = {
     update: XOR<LearningPathRecordUpdateWithoutClassroomsInput, LearningPathRecordUncheckedUpdateWithoutClassroomsInput>
     create: XOR<LearningPathRecordCreateWithoutClassroomsInput, LearningPathRecordUncheckedCreateWithoutClassroomsInput>
@@ -21135,6 +28996,100 @@ export namespace Prisma {
     createdByTeacherId?: StringFilter<"ClassroomMeetingRecord"> | string
   }
 
+  export type EvaluacionRecordUpsertWithWhereUniqueWithoutClassroomInput = {
+    where: EvaluacionRecordWhereUniqueInput
+    update: XOR<EvaluacionRecordUpdateWithoutClassroomInput, EvaluacionRecordUncheckedUpdateWithoutClassroomInput>
+    create: XOR<EvaluacionRecordCreateWithoutClassroomInput, EvaluacionRecordUncheckedCreateWithoutClassroomInput>
+  }
+
+  export type EvaluacionRecordUpdateWithWhereUniqueWithoutClassroomInput = {
+    where: EvaluacionRecordWhereUniqueInput
+    data: XOR<EvaluacionRecordUpdateWithoutClassroomInput, EvaluacionRecordUncheckedUpdateWithoutClassroomInput>
+  }
+
+  export type EvaluacionRecordUpdateManyWithWhereWithoutClassroomInput = {
+    where: EvaluacionRecordScalarWhereInput
+    data: XOR<EvaluacionRecordUpdateManyMutationInput, EvaluacionRecordUncheckedUpdateManyWithoutClassroomInput>
+  }
+
+  export type EvaluacionRecordScalarWhereInput = {
+    AND?: EvaluacionRecordScalarWhereInput | EvaluacionRecordScalarWhereInput[]
+    OR?: EvaluacionRecordScalarWhereInput[]
+    NOT?: EvaluacionRecordScalarWhereInput | EvaluacionRecordScalarWhereInput[]
+    id?: StringFilter<"EvaluacionRecord"> | string
+    tenant?: StringFilter<"EvaluacionRecord"> | string
+    createdAt?: DateTimeFilter<"EvaluacionRecord"> | Date | string
+    updatedAt?: DateTimeFilter<"EvaluacionRecord"> | Date | string
+    classroomId?: StringFilter<"EvaluacionRecord"> | string
+    creadoPor?: StringFilter<"EvaluacionRecord"> | string
+    tipo?: StringFilter<"EvaluacionRecord"> | string
+    titulo?: StringFilter<"EvaluacionRecord"> | string
+    instrucciones?: StringNullableFilter<"EvaluacionRecord"> | string | null
+    preguntas?: JsonFilter<"EvaluacionRecord">
+    duracionMin?: IntNullableFilter<"EvaluacionRecord"> | number | null
+    intentosMax?: IntFilter<"EvaluacionRecord"> | number
+    abreEn?: DateTimeNullableFilter<"EvaluacionRecord"> | Date | string | null
+    cierraEn?: DateTimeNullableFilter<"EvaluacionRecord"> | Date | string | null
+    estado?: StringFilter<"EvaluacionRecord"> | string
+  }
+
+  export type AvisoRecordUpsertWithWhereUniqueWithoutClassroomInput = {
+    where: AvisoRecordWhereUniqueInput
+    update: XOR<AvisoRecordUpdateWithoutClassroomInput, AvisoRecordUncheckedUpdateWithoutClassroomInput>
+    create: XOR<AvisoRecordCreateWithoutClassroomInput, AvisoRecordUncheckedCreateWithoutClassroomInput>
+  }
+
+  export type AvisoRecordUpdateWithWhereUniqueWithoutClassroomInput = {
+    where: AvisoRecordWhereUniqueInput
+    data: XOR<AvisoRecordUpdateWithoutClassroomInput, AvisoRecordUncheckedUpdateWithoutClassroomInput>
+  }
+
+  export type AvisoRecordUpdateManyWithWhereWithoutClassroomInput = {
+    where: AvisoRecordScalarWhereInput
+    data: XOR<AvisoRecordUpdateManyMutationInput, AvisoRecordUncheckedUpdateManyWithoutClassroomInput>
+  }
+
+  export type AvisoRecordScalarWhereInput = {
+    AND?: AvisoRecordScalarWhereInput | AvisoRecordScalarWhereInput[]
+    OR?: AvisoRecordScalarWhereInput[]
+    NOT?: AvisoRecordScalarWhereInput | AvisoRecordScalarWhereInput[]
+    id?: StringFilter<"AvisoRecord"> | string
+    tenant?: StringFilter<"AvisoRecord"> | string
+    createdAt?: DateTimeFilter<"AvisoRecord"> | Date | string
+    classroomId?: StringFilter<"AvisoRecord"> | string
+    creadoPor?: StringFilter<"AvisoRecord"> | string
+    titulo?: StringFilter<"AvisoRecord"> | string
+    texto?: StringFilter<"AvisoRecord"> | string
+  }
+
+  export type AsistenciaRecordUpsertWithWhereUniqueWithoutClassroomInput = {
+    where: AsistenciaRecordWhereUniqueInput
+    update: XOR<AsistenciaRecordUpdateWithoutClassroomInput, AsistenciaRecordUncheckedUpdateWithoutClassroomInput>
+    create: XOR<AsistenciaRecordCreateWithoutClassroomInput, AsistenciaRecordUncheckedCreateWithoutClassroomInput>
+  }
+
+  export type AsistenciaRecordUpdateWithWhereUniqueWithoutClassroomInput = {
+    where: AsistenciaRecordWhereUniqueInput
+    data: XOR<AsistenciaRecordUpdateWithoutClassroomInput, AsistenciaRecordUncheckedUpdateWithoutClassroomInput>
+  }
+
+  export type AsistenciaRecordUpdateManyWithWhereWithoutClassroomInput = {
+    where: AsistenciaRecordScalarWhereInput
+    data: XOR<AsistenciaRecordUpdateManyMutationInput, AsistenciaRecordUncheckedUpdateManyWithoutClassroomInput>
+  }
+
+  export type AsistenciaRecordScalarWhereInput = {
+    AND?: AsistenciaRecordScalarWhereInput | AsistenciaRecordScalarWhereInput[]
+    OR?: AsistenciaRecordScalarWhereInput[]
+    NOT?: AsistenciaRecordScalarWhereInput | AsistenciaRecordScalarWhereInput[]
+    id?: StringFilter<"AsistenciaRecord"> | string
+    tenant?: StringFilter<"AsistenciaRecord"> | string
+    classroomId?: StringFilter<"AsistenciaRecord"> | string
+    perfilId?: StringFilter<"AsistenciaRecord"> | string
+    fecha?: StringFilter<"AsistenciaRecord"> | string
+    estado?: StringFilter<"AsistenciaRecord"> | string
+  }
+
   export type StudentEnrollmentRecordCreateWithoutStudentInput = {
     id: string
     createdAt?: Date | string
@@ -21196,6 +29151,9 @@ export namespace Prisma {
     assignedLearningPathIds?: ClassroomRecordCreateassignedLearningPathIdsInput | string[]
     learningPath?: LearningPathRecordCreateNestedOneWithoutClassroomsInput
     meetings?: ClassroomMeetingRecordCreateNestedManyWithoutClassroomInput
+    evaluaciones?: EvaluacionRecordCreateNestedManyWithoutClassroomInput
+    avisos?: AvisoRecordCreateNestedManyWithoutClassroomInput
+    asistencias?: AsistenciaRecordCreateNestedManyWithoutClassroomInput
   }
 
   export type ClassroomRecordUncheckedCreateWithoutEnrollmentsInput = {
@@ -21213,6 +29171,9 @@ export namespace Prisma {
     assignedLearningPathIds?: ClassroomRecordCreateassignedLearningPathIdsInput | string[]
     learningPathId?: string | null
     meetings?: ClassroomMeetingRecordUncheckedCreateNestedManyWithoutClassroomInput
+    evaluaciones?: EvaluacionRecordUncheckedCreateNestedManyWithoutClassroomInput
+    avisos?: AvisoRecordUncheckedCreateNestedManyWithoutClassroomInput
+    asistencias?: AsistenciaRecordUncheckedCreateNestedManyWithoutClassroomInput
   }
 
   export type ClassroomRecordCreateOrConnectWithoutEnrollmentsInput = {
@@ -21279,6 +29240,9 @@ export namespace Prisma {
     assignedLearningPathIds?: ClassroomRecordUpdateassignedLearningPathIdsInput | string[]
     learningPath?: LearningPathRecordUpdateOneWithoutClassroomsNestedInput
     meetings?: ClassroomMeetingRecordUpdateManyWithoutClassroomNestedInput
+    evaluaciones?: EvaluacionRecordUpdateManyWithoutClassroomNestedInput
+    avisos?: AvisoRecordUpdateManyWithoutClassroomNestedInput
+    asistencias?: AsistenciaRecordUpdateManyWithoutClassroomNestedInput
   }
 
   export type ClassroomRecordUncheckedUpdateWithoutEnrollmentsInput = {
@@ -21296,6 +29260,9 @@ export namespace Prisma {
     assignedLearningPathIds?: ClassroomRecordUpdateassignedLearningPathIdsInput | string[]
     learningPathId?: NullableStringFieldUpdateOperationsInput | string | null
     meetings?: ClassroomMeetingRecordUncheckedUpdateManyWithoutClassroomNestedInput
+    evaluaciones?: EvaluacionRecordUncheckedUpdateManyWithoutClassroomNestedInput
+    avisos?: AvisoRecordUncheckedUpdateManyWithoutClassroomNestedInput
+    asistencias?: AsistenciaRecordUncheckedUpdateManyWithoutClassroomNestedInput
   }
 
   export type ClassroomStudentProfileRecordUpsertWithoutEnrollmentsInput = {
@@ -21352,6 +29319,9 @@ export namespace Prisma {
     assignedLearningPathIds?: ClassroomRecordCreateassignedLearningPathIdsInput | string[]
     learningPath?: LearningPathRecordCreateNestedOneWithoutClassroomsInput
     enrollments?: StudentEnrollmentRecordCreateNestedManyWithoutClassroomInput
+    evaluaciones?: EvaluacionRecordCreateNestedManyWithoutClassroomInput
+    avisos?: AvisoRecordCreateNestedManyWithoutClassroomInput
+    asistencias?: AsistenciaRecordCreateNestedManyWithoutClassroomInput
   }
 
   export type ClassroomRecordUncheckedCreateWithoutMeetingsInput = {
@@ -21369,6 +29339,9 @@ export namespace Prisma {
     assignedLearningPathIds?: ClassroomRecordCreateassignedLearningPathIdsInput | string[]
     learningPathId?: string | null
     enrollments?: StudentEnrollmentRecordUncheckedCreateNestedManyWithoutClassroomInput
+    evaluaciones?: EvaluacionRecordUncheckedCreateNestedManyWithoutClassroomInput
+    avisos?: AvisoRecordUncheckedCreateNestedManyWithoutClassroomInput
+    asistencias?: AsistenciaRecordUncheckedCreateNestedManyWithoutClassroomInput
   }
 
   export type ClassroomRecordCreateOrConnectWithoutMeetingsInput = {
@@ -21402,6 +29375,9 @@ export namespace Prisma {
     assignedLearningPathIds?: ClassroomRecordUpdateassignedLearningPathIdsInput | string[]
     learningPath?: LearningPathRecordUpdateOneWithoutClassroomsNestedInput
     enrollments?: StudentEnrollmentRecordUpdateManyWithoutClassroomNestedInput
+    evaluaciones?: EvaluacionRecordUpdateManyWithoutClassroomNestedInput
+    avisos?: AvisoRecordUpdateManyWithoutClassroomNestedInput
+    asistencias?: AsistenciaRecordUpdateManyWithoutClassroomNestedInput
   }
 
   export type ClassroomRecordUncheckedUpdateWithoutMeetingsInput = {
@@ -21419,6 +29395,9 @@ export namespace Prisma {
     assignedLearningPathIds?: ClassroomRecordUpdateassignedLearningPathIdsInput | string[]
     learningPathId?: NullableStringFieldUpdateOperationsInput | string | null
     enrollments?: StudentEnrollmentRecordUncheckedUpdateManyWithoutClassroomNestedInput
+    evaluaciones?: EvaluacionRecordUncheckedUpdateManyWithoutClassroomNestedInput
+    avisos?: AvisoRecordUncheckedUpdateManyWithoutClassroomNestedInput
+    asistencias?: AsistenciaRecordUncheckedUpdateManyWithoutClassroomNestedInput
   }
 
   export type TemaRecordCreateWithoutAsignaturaInput = {
@@ -21490,6 +29469,7 @@ export namespace Prisma {
     eje: string
     nombre: string
     orden: number
+    instituciones?: AsignaturaRecordCreateinstitucionesInput | string[]
   }
 
   export type AsignaturaRecordUncheckedCreateWithoutTemasInput = {
@@ -21499,6 +29479,7 @@ export namespace Prisma {
     eje: string
     nombre: string
     orden: number
+    instituciones?: AsignaturaRecordCreateinstitucionesInput | string[]
   }
 
   export type AsignaturaRecordCreateOrConnectWithoutTemasInput = {
@@ -21568,6 +29549,7 @@ export namespace Prisma {
     eje?: StringFieldUpdateOperationsInput | string
     nombre?: StringFieldUpdateOperationsInput | string
     orden?: IntFieldUpdateOperationsInput | number
+    instituciones?: AsignaturaRecordUpdateinstitucionesInput | string[]
   }
 
   export type AsignaturaRecordUncheckedUpdateWithoutTemasInput = {
@@ -21577,6 +29559,7 @@ export namespace Prisma {
     eje?: StringFieldUpdateOperationsInput | string
     nombre?: StringFieldUpdateOperationsInput | string
     orden?: IntFieldUpdateOperationsInput | number
+    instituciones?: AsignaturaRecordUpdateinstitucionesInput | string[]
   }
 
   export type PreguntaRecordUpsertWithWhereUniqueWithoutTemaInput = {
@@ -21674,6 +29657,451 @@ export namespace Prisma {
     nombre?: StringFieldUpdateOperationsInput | string
     orden?: IntFieldUpdateOperationsInput | number
     bloque?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type ClassroomRecordCreateWithoutEvaluacionesInput = {
+    id: string
+    tenant?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    name: string
+    gradeLevel: string
+    subject: string
+    teacherId: string
+    classCode: string
+    assignedModuleIds?: ClassroomRecordCreateassignedModuleIdsInput | string[]
+    assignedLearningPathIds?: ClassroomRecordCreateassignedLearningPathIdsInput | string[]
+    learningPath?: LearningPathRecordCreateNestedOneWithoutClassroomsInput
+    enrollments?: StudentEnrollmentRecordCreateNestedManyWithoutClassroomInput
+    meetings?: ClassroomMeetingRecordCreateNestedManyWithoutClassroomInput
+    avisos?: AvisoRecordCreateNestedManyWithoutClassroomInput
+    asistencias?: AsistenciaRecordCreateNestedManyWithoutClassroomInput
+  }
+
+  export type ClassroomRecordUncheckedCreateWithoutEvaluacionesInput = {
+    id: string
+    tenant?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    name: string
+    gradeLevel: string
+    subject: string
+    teacherId: string
+    classCode: string
+    assignedModuleIds?: ClassroomRecordCreateassignedModuleIdsInput | string[]
+    assignedLearningPathIds?: ClassroomRecordCreateassignedLearningPathIdsInput | string[]
+    learningPathId?: string | null
+    enrollments?: StudentEnrollmentRecordUncheckedCreateNestedManyWithoutClassroomInput
+    meetings?: ClassroomMeetingRecordUncheckedCreateNestedManyWithoutClassroomInput
+    avisos?: AvisoRecordUncheckedCreateNestedManyWithoutClassroomInput
+    asistencias?: AsistenciaRecordUncheckedCreateNestedManyWithoutClassroomInput
+  }
+
+  export type ClassroomRecordCreateOrConnectWithoutEvaluacionesInput = {
+    where: ClassroomRecordWhereUniqueInput
+    create: XOR<ClassroomRecordCreateWithoutEvaluacionesInput, ClassroomRecordUncheckedCreateWithoutEvaluacionesInput>
+  }
+
+  export type EntregaRecordCreateWithoutEvaluacionInput = {
+    id: string
+    tenant: string
+    alumnoId: string
+    intento: number
+    iniciadaEn?: Date | string
+    venceEn?: Date | string | null
+    entregadaEn?: Date | string | null
+    respuestas?: JsonNullValueInput | InputJsonValue
+    aciertos?: number | null
+    total?: number | null
+  }
+
+  export type EntregaRecordUncheckedCreateWithoutEvaluacionInput = {
+    id: string
+    tenant: string
+    alumnoId: string
+    intento: number
+    iniciadaEn?: Date | string
+    venceEn?: Date | string | null
+    entregadaEn?: Date | string | null
+    respuestas?: JsonNullValueInput | InputJsonValue
+    aciertos?: number | null
+    total?: number | null
+  }
+
+  export type EntregaRecordCreateOrConnectWithoutEvaluacionInput = {
+    where: EntregaRecordWhereUniqueInput
+    create: XOR<EntregaRecordCreateWithoutEvaluacionInput, EntregaRecordUncheckedCreateWithoutEvaluacionInput>
+  }
+
+  export type EntregaRecordCreateManyEvaluacionInputEnvelope = {
+    data: EntregaRecordCreateManyEvaluacionInput | EntregaRecordCreateManyEvaluacionInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ClassroomRecordUpsertWithoutEvaluacionesInput = {
+    update: XOR<ClassroomRecordUpdateWithoutEvaluacionesInput, ClassroomRecordUncheckedUpdateWithoutEvaluacionesInput>
+    create: XOR<ClassroomRecordCreateWithoutEvaluacionesInput, ClassroomRecordUncheckedCreateWithoutEvaluacionesInput>
+    where?: ClassroomRecordWhereInput
+  }
+
+  export type ClassroomRecordUpdateToOneWithWhereWithoutEvaluacionesInput = {
+    where?: ClassroomRecordWhereInput
+    data: XOR<ClassroomRecordUpdateWithoutEvaluacionesInput, ClassroomRecordUncheckedUpdateWithoutEvaluacionesInput>
+  }
+
+  export type ClassroomRecordUpdateWithoutEvaluacionesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    name?: StringFieldUpdateOperationsInput | string
+    gradeLevel?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    teacherId?: StringFieldUpdateOperationsInput | string
+    classCode?: StringFieldUpdateOperationsInput | string
+    assignedModuleIds?: ClassroomRecordUpdateassignedModuleIdsInput | string[]
+    assignedLearningPathIds?: ClassroomRecordUpdateassignedLearningPathIdsInput | string[]
+    learningPath?: LearningPathRecordUpdateOneWithoutClassroomsNestedInput
+    enrollments?: StudentEnrollmentRecordUpdateManyWithoutClassroomNestedInput
+    meetings?: ClassroomMeetingRecordUpdateManyWithoutClassroomNestedInput
+    avisos?: AvisoRecordUpdateManyWithoutClassroomNestedInput
+    asistencias?: AsistenciaRecordUpdateManyWithoutClassroomNestedInput
+  }
+
+  export type ClassroomRecordUncheckedUpdateWithoutEvaluacionesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    name?: StringFieldUpdateOperationsInput | string
+    gradeLevel?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    teacherId?: StringFieldUpdateOperationsInput | string
+    classCode?: StringFieldUpdateOperationsInput | string
+    assignedModuleIds?: ClassroomRecordUpdateassignedModuleIdsInput | string[]
+    assignedLearningPathIds?: ClassroomRecordUpdateassignedLearningPathIdsInput | string[]
+    learningPathId?: NullableStringFieldUpdateOperationsInput | string | null
+    enrollments?: StudentEnrollmentRecordUncheckedUpdateManyWithoutClassroomNestedInput
+    meetings?: ClassroomMeetingRecordUncheckedUpdateManyWithoutClassroomNestedInput
+    avisos?: AvisoRecordUncheckedUpdateManyWithoutClassroomNestedInput
+    asistencias?: AsistenciaRecordUncheckedUpdateManyWithoutClassroomNestedInput
+  }
+
+  export type EntregaRecordUpsertWithWhereUniqueWithoutEvaluacionInput = {
+    where: EntregaRecordWhereUniqueInput
+    update: XOR<EntregaRecordUpdateWithoutEvaluacionInput, EntregaRecordUncheckedUpdateWithoutEvaluacionInput>
+    create: XOR<EntregaRecordCreateWithoutEvaluacionInput, EntregaRecordUncheckedCreateWithoutEvaluacionInput>
+  }
+
+  export type EntregaRecordUpdateWithWhereUniqueWithoutEvaluacionInput = {
+    where: EntregaRecordWhereUniqueInput
+    data: XOR<EntregaRecordUpdateWithoutEvaluacionInput, EntregaRecordUncheckedUpdateWithoutEvaluacionInput>
+  }
+
+  export type EntregaRecordUpdateManyWithWhereWithoutEvaluacionInput = {
+    where: EntregaRecordScalarWhereInput
+    data: XOR<EntregaRecordUpdateManyMutationInput, EntregaRecordUncheckedUpdateManyWithoutEvaluacionInput>
+  }
+
+  export type EntregaRecordScalarWhereInput = {
+    AND?: EntregaRecordScalarWhereInput | EntregaRecordScalarWhereInput[]
+    OR?: EntregaRecordScalarWhereInput[]
+    NOT?: EntregaRecordScalarWhereInput | EntregaRecordScalarWhereInput[]
+    id?: StringFilter<"EntregaRecord"> | string
+    tenant?: StringFilter<"EntregaRecord"> | string
+    evaluacionId?: StringFilter<"EntregaRecord"> | string
+    alumnoId?: StringFilter<"EntregaRecord"> | string
+    intento?: IntFilter<"EntregaRecord"> | number
+    iniciadaEn?: DateTimeFilter<"EntregaRecord"> | Date | string
+    venceEn?: DateTimeNullableFilter<"EntregaRecord"> | Date | string | null
+    entregadaEn?: DateTimeNullableFilter<"EntregaRecord"> | Date | string | null
+    respuestas?: JsonFilter<"EntregaRecord">
+    aciertos?: IntNullableFilter<"EntregaRecord"> | number | null
+    total?: IntNullableFilter<"EntregaRecord"> | number | null
+  }
+
+  export type EvaluacionRecordCreateWithoutEntregasInput = {
+    id: string
+    tenant: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    creadoPor: string
+    tipo: string
+    titulo: string
+    instrucciones?: string | null
+    preguntas: JsonNullValueInput | InputJsonValue
+    duracionMin?: number | null
+    intentosMax?: number
+    abreEn?: Date | string | null
+    cierraEn?: Date | string | null
+    estado?: string
+    classroom: ClassroomRecordCreateNestedOneWithoutEvaluacionesInput
+  }
+
+  export type EvaluacionRecordUncheckedCreateWithoutEntregasInput = {
+    id: string
+    tenant: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    classroomId: string
+    creadoPor: string
+    tipo: string
+    titulo: string
+    instrucciones?: string | null
+    preguntas: JsonNullValueInput | InputJsonValue
+    duracionMin?: number | null
+    intentosMax?: number
+    abreEn?: Date | string | null
+    cierraEn?: Date | string | null
+    estado?: string
+  }
+
+  export type EvaluacionRecordCreateOrConnectWithoutEntregasInput = {
+    where: EvaluacionRecordWhereUniqueInput
+    create: XOR<EvaluacionRecordCreateWithoutEntregasInput, EvaluacionRecordUncheckedCreateWithoutEntregasInput>
+  }
+
+  export type EvaluacionRecordUpsertWithoutEntregasInput = {
+    update: XOR<EvaluacionRecordUpdateWithoutEntregasInput, EvaluacionRecordUncheckedUpdateWithoutEntregasInput>
+    create: XOR<EvaluacionRecordCreateWithoutEntregasInput, EvaluacionRecordUncheckedCreateWithoutEntregasInput>
+    where?: EvaluacionRecordWhereInput
+  }
+
+  export type EvaluacionRecordUpdateToOneWithWhereWithoutEntregasInput = {
+    where?: EvaluacionRecordWhereInput
+    data: XOR<EvaluacionRecordUpdateWithoutEntregasInput, EvaluacionRecordUncheckedUpdateWithoutEntregasInput>
+  }
+
+  export type EvaluacionRecordUpdateWithoutEntregasInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    creadoPor?: StringFieldUpdateOperationsInput | string
+    tipo?: StringFieldUpdateOperationsInput | string
+    titulo?: StringFieldUpdateOperationsInput | string
+    instrucciones?: NullableStringFieldUpdateOperationsInput | string | null
+    preguntas?: JsonNullValueInput | InputJsonValue
+    duracionMin?: NullableIntFieldUpdateOperationsInput | number | null
+    intentosMax?: IntFieldUpdateOperationsInput | number
+    abreEn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cierraEn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    estado?: StringFieldUpdateOperationsInput | string
+    classroom?: ClassroomRecordUpdateOneRequiredWithoutEvaluacionesNestedInput
+  }
+
+  export type EvaluacionRecordUncheckedUpdateWithoutEntregasInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    classroomId?: StringFieldUpdateOperationsInput | string
+    creadoPor?: StringFieldUpdateOperationsInput | string
+    tipo?: StringFieldUpdateOperationsInput | string
+    titulo?: StringFieldUpdateOperationsInput | string
+    instrucciones?: NullableStringFieldUpdateOperationsInput | string | null
+    preguntas?: JsonNullValueInput | InputJsonValue
+    duracionMin?: NullableIntFieldUpdateOperationsInput | number | null
+    intentosMax?: IntFieldUpdateOperationsInput | number
+    abreEn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cierraEn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    estado?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type ClassroomRecordCreateWithoutAvisosInput = {
+    id: string
+    tenant?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    name: string
+    gradeLevel: string
+    subject: string
+    teacherId: string
+    classCode: string
+    assignedModuleIds?: ClassroomRecordCreateassignedModuleIdsInput | string[]
+    assignedLearningPathIds?: ClassroomRecordCreateassignedLearningPathIdsInput | string[]
+    learningPath?: LearningPathRecordCreateNestedOneWithoutClassroomsInput
+    enrollments?: StudentEnrollmentRecordCreateNestedManyWithoutClassroomInput
+    meetings?: ClassroomMeetingRecordCreateNestedManyWithoutClassroomInput
+    evaluaciones?: EvaluacionRecordCreateNestedManyWithoutClassroomInput
+    asistencias?: AsistenciaRecordCreateNestedManyWithoutClassroomInput
+  }
+
+  export type ClassroomRecordUncheckedCreateWithoutAvisosInput = {
+    id: string
+    tenant?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    name: string
+    gradeLevel: string
+    subject: string
+    teacherId: string
+    classCode: string
+    assignedModuleIds?: ClassroomRecordCreateassignedModuleIdsInput | string[]
+    assignedLearningPathIds?: ClassroomRecordCreateassignedLearningPathIdsInput | string[]
+    learningPathId?: string | null
+    enrollments?: StudentEnrollmentRecordUncheckedCreateNestedManyWithoutClassroomInput
+    meetings?: ClassroomMeetingRecordUncheckedCreateNestedManyWithoutClassroomInput
+    evaluaciones?: EvaluacionRecordUncheckedCreateNestedManyWithoutClassroomInput
+    asistencias?: AsistenciaRecordUncheckedCreateNestedManyWithoutClassroomInput
+  }
+
+  export type ClassroomRecordCreateOrConnectWithoutAvisosInput = {
+    where: ClassroomRecordWhereUniqueInput
+    create: XOR<ClassroomRecordCreateWithoutAvisosInput, ClassroomRecordUncheckedCreateWithoutAvisosInput>
+  }
+
+  export type ClassroomRecordUpsertWithoutAvisosInput = {
+    update: XOR<ClassroomRecordUpdateWithoutAvisosInput, ClassroomRecordUncheckedUpdateWithoutAvisosInput>
+    create: XOR<ClassroomRecordCreateWithoutAvisosInput, ClassroomRecordUncheckedCreateWithoutAvisosInput>
+    where?: ClassroomRecordWhereInput
+  }
+
+  export type ClassroomRecordUpdateToOneWithWhereWithoutAvisosInput = {
+    where?: ClassroomRecordWhereInput
+    data: XOR<ClassroomRecordUpdateWithoutAvisosInput, ClassroomRecordUncheckedUpdateWithoutAvisosInput>
+  }
+
+  export type ClassroomRecordUpdateWithoutAvisosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    name?: StringFieldUpdateOperationsInput | string
+    gradeLevel?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    teacherId?: StringFieldUpdateOperationsInput | string
+    classCode?: StringFieldUpdateOperationsInput | string
+    assignedModuleIds?: ClassroomRecordUpdateassignedModuleIdsInput | string[]
+    assignedLearningPathIds?: ClassroomRecordUpdateassignedLearningPathIdsInput | string[]
+    learningPath?: LearningPathRecordUpdateOneWithoutClassroomsNestedInput
+    enrollments?: StudentEnrollmentRecordUpdateManyWithoutClassroomNestedInput
+    meetings?: ClassroomMeetingRecordUpdateManyWithoutClassroomNestedInput
+    evaluaciones?: EvaluacionRecordUpdateManyWithoutClassroomNestedInput
+    asistencias?: AsistenciaRecordUpdateManyWithoutClassroomNestedInput
+  }
+
+  export type ClassroomRecordUncheckedUpdateWithoutAvisosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    name?: StringFieldUpdateOperationsInput | string
+    gradeLevel?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    teacherId?: StringFieldUpdateOperationsInput | string
+    classCode?: StringFieldUpdateOperationsInput | string
+    assignedModuleIds?: ClassroomRecordUpdateassignedModuleIdsInput | string[]
+    assignedLearningPathIds?: ClassroomRecordUpdateassignedLearningPathIdsInput | string[]
+    learningPathId?: NullableStringFieldUpdateOperationsInput | string | null
+    enrollments?: StudentEnrollmentRecordUncheckedUpdateManyWithoutClassroomNestedInput
+    meetings?: ClassroomMeetingRecordUncheckedUpdateManyWithoutClassroomNestedInput
+    evaluaciones?: EvaluacionRecordUncheckedUpdateManyWithoutClassroomNestedInput
+    asistencias?: AsistenciaRecordUncheckedUpdateManyWithoutClassroomNestedInput
+  }
+
+  export type ClassroomRecordCreateWithoutAsistenciasInput = {
+    id: string
+    tenant?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    name: string
+    gradeLevel: string
+    subject: string
+    teacherId: string
+    classCode: string
+    assignedModuleIds?: ClassroomRecordCreateassignedModuleIdsInput | string[]
+    assignedLearningPathIds?: ClassroomRecordCreateassignedLearningPathIdsInput | string[]
+    learningPath?: LearningPathRecordCreateNestedOneWithoutClassroomsInput
+    enrollments?: StudentEnrollmentRecordCreateNestedManyWithoutClassroomInput
+    meetings?: ClassroomMeetingRecordCreateNestedManyWithoutClassroomInput
+    evaluaciones?: EvaluacionRecordCreateNestedManyWithoutClassroomInput
+    avisos?: AvisoRecordCreateNestedManyWithoutClassroomInput
+  }
+
+  export type ClassroomRecordUncheckedCreateWithoutAsistenciasInput = {
+    id: string
+    tenant?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    name: string
+    gradeLevel: string
+    subject: string
+    teacherId: string
+    classCode: string
+    assignedModuleIds?: ClassroomRecordCreateassignedModuleIdsInput | string[]
+    assignedLearningPathIds?: ClassroomRecordCreateassignedLearningPathIdsInput | string[]
+    learningPathId?: string | null
+    enrollments?: StudentEnrollmentRecordUncheckedCreateNestedManyWithoutClassroomInput
+    meetings?: ClassroomMeetingRecordUncheckedCreateNestedManyWithoutClassroomInput
+    evaluaciones?: EvaluacionRecordUncheckedCreateNestedManyWithoutClassroomInput
+    avisos?: AvisoRecordUncheckedCreateNestedManyWithoutClassroomInput
+  }
+
+  export type ClassroomRecordCreateOrConnectWithoutAsistenciasInput = {
+    where: ClassroomRecordWhereUniqueInput
+    create: XOR<ClassroomRecordCreateWithoutAsistenciasInput, ClassroomRecordUncheckedCreateWithoutAsistenciasInput>
+  }
+
+  export type ClassroomRecordUpsertWithoutAsistenciasInput = {
+    update: XOR<ClassroomRecordUpdateWithoutAsistenciasInput, ClassroomRecordUncheckedUpdateWithoutAsistenciasInput>
+    create: XOR<ClassroomRecordCreateWithoutAsistenciasInput, ClassroomRecordUncheckedCreateWithoutAsistenciasInput>
+    where?: ClassroomRecordWhereInput
+  }
+
+  export type ClassroomRecordUpdateToOneWithWhereWithoutAsistenciasInput = {
+    where?: ClassroomRecordWhereInput
+    data: XOR<ClassroomRecordUpdateWithoutAsistenciasInput, ClassroomRecordUncheckedUpdateWithoutAsistenciasInput>
+  }
+
+  export type ClassroomRecordUpdateWithoutAsistenciasInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    name?: StringFieldUpdateOperationsInput | string
+    gradeLevel?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    teacherId?: StringFieldUpdateOperationsInput | string
+    classCode?: StringFieldUpdateOperationsInput | string
+    assignedModuleIds?: ClassroomRecordUpdateassignedModuleIdsInput | string[]
+    assignedLearningPathIds?: ClassroomRecordUpdateassignedLearningPathIdsInput | string[]
+    learningPath?: LearningPathRecordUpdateOneWithoutClassroomsNestedInput
+    enrollments?: StudentEnrollmentRecordUpdateManyWithoutClassroomNestedInput
+    meetings?: ClassroomMeetingRecordUpdateManyWithoutClassroomNestedInput
+    evaluaciones?: EvaluacionRecordUpdateManyWithoutClassroomNestedInput
+    avisos?: AvisoRecordUpdateManyWithoutClassroomNestedInput
+  }
+
+  export type ClassroomRecordUncheckedUpdateWithoutAsistenciasInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    name?: StringFieldUpdateOperationsInput | string
+    gradeLevel?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    teacherId?: StringFieldUpdateOperationsInput | string
+    classCode?: StringFieldUpdateOperationsInput | string
+    assignedModuleIds?: ClassroomRecordUpdateassignedModuleIdsInput | string[]
+    assignedLearningPathIds?: ClassroomRecordUpdateassignedLearningPathIdsInput | string[]
+    learningPathId?: NullableStringFieldUpdateOperationsInput | string | null
+    enrollments?: StudentEnrollmentRecordUncheckedUpdateManyWithoutClassroomNestedInput
+    meetings?: ClassroomMeetingRecordUncheckedUpdateManyWithoutClassroomNestedInput
+    evaluaciones?: EvaluacionRecordUncheckedUpdateManyWithoutClassroomNestedInput
+    avisos?: AvisoRecordUncheckedUpdateManyWithoutClassroomNestedInput
   }
 
   export type LearningSessionRecordCreateManyLearningPathInput = {
@@ -21782,6 +30210,9 @@ export namespace Prisma {
     assignedLearningPathIds?: ClassroomRecordUpdateassignedLearningPathIdsInput | string[]
     enrollments?: StudentEnrollmentRecordUpdateManyWithoutClassroomNestedInput
     meetings?: ClassroomMeetingRecordUpdateManyWithoutClassroomNestedInput
+    evaluaciones?: EvaluacionRecordUpdateManyWithoutClassroomNestedInput
+    avisos?: AvisoRecordUpdateManyWithoutClassroomNestedInput
+    asistencias?: AsistenciaRecordUpdateManyWithoutClassroomNestedInput
   }
 
   export type ClassroomRecordUncheckedUpdateWithoutLearningPathInput = {
@@ -21799,6 +30230,9 @@ export namespace Prisma {
     assignedLearningPathIds?: ClassroomRecordUpdateassignedLearningPathIdsInput | string[]
     enrollments?: StudentEnrollmentRecordUncheckedUpdateManyWithoutClassroomNestedInput
     meetings?: ClassroomMeetingRecordUncheckedUpdateManyWithoutClassroomNestedInput
+    evaluaciones?: EvaluacionRecordUncheckedUpdateManyWithoutClassroomNestedInput
+    avisos?: AvisoRecordUncheckedUpdateManyWithoutClassroomNestedInput
+    asistencias?: AsistenciaRecordUncheckedUpdateManyWithoutClassroomNestedInput
   }
 
   export type ClassroomRecordUncheckedUpdateManyWithoutLearningPathInput = {
@@ -21837,6 +30271,40 @@ export namespace Prisma {
     scheduledAt: Date | string
     meetingUrl: string
     createdByTeacherId: string
+  }
+
+  export type EvaluacionRecordCreateManyClassroomInput = {
+    id: string
+    tenant: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    creadoPor: string
+    tipo: string
+    titulo: string
+    instrucciones?: string | null
+    preguntas: JsonNullValueInput | InputJsonValue
+    duracionMin?: number | null
+    intentosMax?: number
+    abreEn?: Date | string | null
+    cierraEn?: Date | string | null
+    estado?: string
+  }
+
+  export type AvisoRecordCreateManyClassroomInput = {
+    id: string
+    tenant: string
+    createdAt?: Date | string
+    creadoPor: string
+    titulo: string
+    texto: string
+  }
+
+  export type AsistenciaRecordCreateManyClassroomInput = {
+    id: string
+    tenant: string
+    perfilId: string
+    fecha: string
+    estado: string
   }
 
   export type StudentEnrollmentRecordUpdateWithoutClassroomInput = {
@@ -21906,6 +30374,110 @@ export namespace Prisma {
     scheduledAt?: DateTimeFieldUpdateOperationsInput | Date | string
     meetingUrl?: StringFieldUpdateOperationsInput | string
     createdByTeacherId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type EvaluacionRecordUpdateWithoutClassroomInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    creadoPor?: StringFieldUpdateOperationsInput | string
+    tipo?: StringFieldUpdateOperationsInput | string
+    titulo?: StringFieldUpdateOperationsInput | string
+    instrucciones?: NullableStringFieldUpdateOperationsInput | string | null
+    preguntas?: JsonNullValueInput | InputJsonValue
+    duracionMin?: NullableIntFieldUpdateOperationsInput | number | null
+    intentosMax?: IntFieldUpdateOperationsInput | number
+    abreEn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cierraEn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    estado?: StringFieldUpdateOperationsInput | string
+    entregas?: EntregaRecordUpdateManyWithoutEvaluacionNestedInput
+  }
+
+  export type EvaluacionRecordUncheckedUpdateWithoutClassroomInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    creadoPor?: StringFieldUpdateOperationsInput | string
+    tipo?: StringFieldUpdateOperationsInput | string
+    titulo?: StringFieldUpdateOperationsInput | string
+    instrucciones?: NullableStringFieldUpdateOperationsInput | string | null
+    preguntas?: JsonNullValueInput | InputJsonValue
+    duracionMin?: NullableIntFieldUpdateOperationsInput | number | null
+    intentosMax?: IntFieldUpdateOperationsInput | number
+    abreEn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cierraEn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    estado?: StringFieldUpdateOperationsInput | string
+    entregas?: EntregaRecordUncheckedUpdateManyWithoutEvaluacionNestedInput
+  }
+
+  export type EvaluacionRecordUncheckedUpdateManyWithoutClassroomInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    creadoPor?: StringFieldUpdateOperationsInput | string
+    tipo?: StringFieldUpdateOperationsInput | string
+    titulo?: StringFieldUpdateOperationsInput | string
+    instrucciones?: NullableStringFieldUpdateOperationsInput | string | null
+    preguntas?: JsonNullValueInput | InputJsonValue
+    duracionMin?: NullableIntFieldUpdateOperationsInput | number | null
+    intentosMax?: IntFieldUpdateOperationsInput | number
+    abreEn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cierraEn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    estado?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type AvisoRecordUpdateWithoutClassroomInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    creadoPor?: StringFieldUpdateOperationsInput | string
+    titulo?: StringFieldUpdateOperationsInput | string
+    texto?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type AvisoRecordUncheckedUpdateWithoutClassroomInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    creadoPor?: StringFieldUpdateOperationsInput | string
+    titulo?: StringFieldUpdateOperationsInput | string
+    texto?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type AvisoRecordUncheckedUpdateManyWithoutClassroomInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    creadoPor?: StringFieldUpdateOperationsInput | string
+    titulo?: StringFieldUpdateOperationsInput | string
+    texto?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type AsistenciaRecordUpdateWithoutClassroomInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
+    perfilId?: StringFieldUpdateOperationsInput | string
+    fecha?: StringFieldUpdateOperationsInput | string
+    estado?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type AsistenciaRecordUncheckedUpdateWithoutClassroomInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
+    perfilId?: StringFieldUpdateOperationsInput | string
+    fecha?: StringFieldUpdateOperationsInput | string
+    estado?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type AsistenciaRecordUncheckedUpdateManyWithoutClassroomInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
+    perfilId?: StringFieldUpdateOperationsInput | string
+    fecha?: StringFieldUpdateOperationsInput | string
+    estado?: StringFieldUpdateOperationsInput | string
   }
 
   export type StudentEnrollmentRecordCreateManyStudentInput = {
@@ -22056,6 +30628,58 @@ export namespace Prisma {
     dificultad?: FloatFieldUpdateOperationsInput | number
     vecesServida?: IntFieldUpdateOperationsInput | number
     activa?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type EntregaRecordCreateManyEvaluacionInput = {
+    id: string
+    tenant: string
+    alumnoId: string
+    intento: number
+    iniciadaEn?: Date | string
+    venceEn?: Date | string | null
+    entregadaEn?: Date | string | null
+    respuestas?: JsonNullValueInput | InputJsonValue
+    aciertos?: number | null
+    total?: number | null
+  }
+
+  export type EntregaRecordUpdateWithoutEvaluacionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
+    alumnoId?: StringFieldUpdateOperationsInput | string
+    intento?: IntFieldUpdateOperationsInput | number
+    iniciadaEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    venceEn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    entregadaEn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    respuestas?: JsonNullValueInput | InputJsonValue
+    aciertos?: NullableIntFieldUpdateOperationsInput | number | null
+    total?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type EntregaRecordUncheckedUpdateWithoutEvaluacionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
+    alumnoId?: StringFieldUpdateOperationsInput | string
+    intento?: IntFieldUpdateOperationsInput | number
+    iniciadaEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    venceEn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    entregadaEn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    respuestas?: JsonNullValueInput | InputJsonValue
+    aciertos?: NullableIntFieldUpdateOperationsInput | number | null
+    total?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type EntregaRecordUncheckedUpdateManyWithoutEvaluacionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
+    alumnoId?: StringFieldUpdateOperationsInput | string
+    intento?: IntFieldUpdateOperationsInput | number
+    iniciadaEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    venceEn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    entregadaEn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    respuestas?: JsonNullValueInput | InputJsonValue
+    aciertos?: NullableIntFieldUpdateOperationsInput | number | null
+    total?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
 

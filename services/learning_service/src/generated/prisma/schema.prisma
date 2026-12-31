@@ -98,6 +98,9 @@ model ClassroomRecord {
   learningPath            LearningPathRecord?       @relation(fields: [learningPathId], references: [id], onDelete: SetNull)
   enrollments             StudentEnrollmentRecord[]
   meetings                ClassroomMeetingRecord[]
+  evaluaciones            EvaluacionRecord[]
+  avisos                  AvisoRecord[]
+  asistencias             AsistenciaRecord[]
 
   @@index([tenant, teacherId])
   @@map("classrooms")
@@ -167,13 +170,16 @@ model ClassroomMeetingRecord {
 // ---------------------------------------------------------------------------
 
 model AsignaturaRecord {
-  id        String       @id
-  createdAt DateTime     @default(now())
-  updatedAt DateTime     @updatedAt
-  eje       String
-  nombre    String
-  orden     Int
-  temas     TemaRecord[]
+  id            String       @id
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  eje           String
+  nombre        String
+  orden         Int
+  /// Instituciones que usan este banco. Una academia nueva no ve ninguno hasta
+  /// que se le asigna: a un nino de primaria no le puede salir admision.
+  instituciones String[]     @default(["cumbre", "bryce"])
+  temas         TemaRecord[]
 
   @@unique([eje, nombre])
   @@map("practica_asignaturas")
@@ -273,4 +279,105 @@ model ProgresoTemaRecord {
   @@unique([alumnoId, temaId])
   @@index([alumnoId, practicado])
   @@map("practica_progreso_temas")
+}
+
+// ---------------------------------------------------------------------------
+// Campus: evaluaciones, juegos, avisos y asistencia. Codigo en src/campus/.
+// Todo lleva institucion, y las consultas filtran siempre por ella.
+// ---------------------------------------------------------------------------
+
+/// Un examen o una tarea para un aula.
+model EvaluacionRecord {
+  id            String          @id
+  tenant        String
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  classroomId   String
+  creadoPor     String
+  /// "examen" (con tiempo) o "tarea" (sin reloj).
+  tipo          String
+  titulo        String
+  instrucciones String?
+  /// Copia de las preguntas, con su clave. Es copia y no referencia para que
+  /// corregir el banco no cambie la nota de un examen ya rendido.
+  preguntas     Json
+  duracionMin   Int?
+  intentosMax   Int             @default(1)
+  abreEn        DateTime?
+  cierraEn      DateTime?
+  /// "borrador", "publicada" o "cerrada".
+  estado        String          @default("borrador")
+  classroom     ClassroomRecord @relation(fields: [classroomId], references: [id], onDelete: Cascade)
+  entregas      EntregaRecord[]
+
+  @@index([tenant, classroomId, estado])
+  @@map("campus_evaluaciones")
+}
+
+/// Un intento de un alumno. La hora limite se fija al empezar, en el servidor.
+model EntregaRecord {
+  id           String           @id
+  tenant       String
+  evaluacionId String
+  alumnoId     String
+  intento      Int
+  iniciadaEn   DateTime         @default(now())
+  venceEn      DateTime?
+  entregadaEn  DateTime?
+  respuestas   Json             @default("{}")
+  aciertos     Int?
+  total        Int?
+  evaluacion   EvaluacionRecord @relation(fields: [evaluacionId], references: [id], onDelete: Cascade)
+
+  @@unique([evaluacionId, alumnoId, intento])
+  @@index([tenant, alumnoId])
+  @@map("campus_entregas")
+}
+
+/// Una partida terminada de un juego.
+model PartidaRecord {
+  id          String   @id
+  tenant      String
+  alumnoId    String
+  creadaEn    DateTime @default(now())
+  juego       String
+  nivel       Int
+  estrellas   Int
+  duracionSeg Int
+  /// Lo que el juego guarda en el aparato, para seguir desde otro.
+  guardado    Json?
+
+  @@index([tenant, alumnoId, creadaEn])
+  @@map("campus_partidas")
+}
+
+model AvisoRecord {
+  id          String          @id
+  tenant      String
+  createdAt   DateTime        @default(now())
+  classroomId String
+  creadoPor   String
+  titulo      String
+  texto       String
+  classroom   ClassroomRecord @relation(fields: [classroomId], references: [id], onDelete: Cascade)
+
+  @@index([tenant, classroomId, createdAt])
+  @@map("campus_avisos")
+}
+
+/// Asistencia por dia. `perfilId` es la ficha del aula, no la cuenta: un nino
+/// puede venir a clase sin tener todavia acceso.
+model AsistenciaRecord {
+  id          String          @id
+  tenant      String
+  classroomId String
+  perfilId    String
+  /// Dia en hora de Lima, "AAAA-MM-DD".
+  fecha       String
+  /// "presente", "tarde" o "falta".
+  estado      String
+  classroom   ClassroomRecord @relation(fields: [classroomId], references: [id], onDelete: Cascade)
+
+  @@unique([classroomId, perfilId, fecha])
+  @@map("campus_asistencia")
 }
