@@ -105,11 +105,59 @@ export const BRYCE: Marca = {
     whatsapp: ["959 744 594", "948 000 103"],
     correo: "academia@bryce.edu.pe",
     horario: "Lunes a sábado, 7:00 a. m. — 8:00 p. m.",
-    webPublica: "https://academiabryce.com"
+    webPublica: "https://academiabryce.com",
+    pie: "Grupo Bryce, Arequipa"
   }
 };
 
-export const MARCAS: Marca[] = [CUMBRE, BRYCE];
+/** Academia Gauss — matemáticas para niños, jugando. */
+export const GAUSS: Marca = {
+  id: "gauss",
+  nombre: "Academia Gauss",
+  nombreCorto: "Gauss",
+  descripcion:
+    "Campus de la Academia Gauss: matemáticas para niños, jugando. Un solo acceso para alumnos, docentes y dirección.",
+  logo: {
+    // Búho provisional dibujado para el borrador; reemplazar por el arte original.
+    principal: "/brand/gauss.svg",
+    marca: "/brand/gauss-marca.svg"
+  },
+  portal: {
+    produccion: "https://gauss.teamvastoria.com",
+    local: "http://gauss.localhost:3005"
+  },
+  // Colores tomados del Instagram de la academia (crema, azul marino, cielo y
+  // naranja del búho).
+  tokens: {
+    paper: "#fff6dd",
+    paperStrong: "#ffffff",
+    ink: "#17264d",
+    inkMuted: "#55628a",
+    mint: "#dff1fb",
+    mintStrong: "#2a6fa8",
+    sun: "#ffd23f",
+    sand: "#fde8b0",
+    error: "#c0392b",
+    border: "rgba(23, 38, 77, 0.14)",
+    shadow: "0 24px 60px rgba(23, 38, 77, 0.14)",
+    paperTop: "#fffdf4",
+    mintAlt: "#5aa6d6",
+    accent: "#f08a2e",
+    accentText: "#b8570a",
+    cargaGradiente: ["#17264d", "#1d3a6e", "#2a6fa8"]
+  },
+  // Los alumnos son menores: la cuenta la crea la academia al inscribirlos,
+  // con el consentimiento de la familia. Nada de registro abierto.
+  permiteRegistroPublico: false,
+  landing: "puerta",
+  // Landing y juegos. Fuente: Clientes/Academia Gauss/web, fuera de este repo.
+  sitioPublico: "https://academia-gauss-pe.web.app",
+  funcionalidades: {
+    yarinet: false
+  }
+};
+
+export const MARCAS: Marca[] = [CUMBRE, BRYCE, GAUSS];
 
 /**
  * Qué dominio pertenece a qué marca.
@@ -127,7 +175,9 @@ const DOMINIOS: Array<{ sufijo: string; marca: Marca }> = [
   { sufijo: "bryce.teamvastoria.com", marca: BRYCE },
   // Para probar en local sin tocar el DNS: cualquier host que empiece por
   // "bryce." — por ejemplo bryce.localhost:3100.
-  { sufijo: "bryce.localhost", marca: BRYCE }
+  { sufijo: "bryce.localhost", marca: BRYCE },
+  { sufijo: "gauss.teamvastoria.com", marca: GAUSS },
+  { sufijo: "gauss.localhost", marca: GAUSS }
 ];
 
 /**

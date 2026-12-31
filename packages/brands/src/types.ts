@@ -132,7 +132,21 @@ export interface Marca {
    * Es una propiedad de la marca y no un `if` con el nombre de una
    * academia dentro: la siguiente elige la suya sin tocar codigo.
    */
-  landing: "producto" | "editorial";
+  landing: "producto" | "editorial" | "puerta";
+
+  /**
+   * Origen de la web publica de la institucion, si tiene una propia.
+   *
+   * Cuando esta, el portal la sirve en la raiz de su dominio y el acceso
+   * sigue en `/login`: el visitante ve una sola direccion. La web se publica
+   * aparte porque trae juegos, imagenes y video que no caben en este
+   * repositorio, y para que cambiar un texto suyo no obligue a redesplegar
+   * a las demas instituciones.
+   *
+   * Que rutas se sirven desde ahi lo decide `middleware.ts` del portal. Si
+   * se quita, la raiz vuelve a la portada que diga `landing`.
+   */
+  sitioPublico?: string;
 
   /**
    * Que partes del producto ve esta institucion.
@@ -175,5 +189,7 @@ export interface Marca {
     central?: string;
     /** Web institucional. El campus es un destino desde ahi, no su sustituto. */
     webPublica?: string;
+    /** Remate del pie de página, tras el nombre: "Grupo Bryce, Arequipa". */
+    pie?: string;
   };
 }

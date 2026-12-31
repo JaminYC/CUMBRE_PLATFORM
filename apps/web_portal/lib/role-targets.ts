@@ -111,6 +111,23 @@ const DESTINOS_POR_MARCA: Record<string, Record<SupportedPortalRole, string>> = 
       (enProduccion
         ? "https://direccion.bryce.teamvastoria.com"
         : enLocalPara("bryce", portalAppConfig.adminAppUrl))
+  },
+  gauss: {
+    student:
+      process.env.GAUSS_STUDENT_APP_URL ??
+      (enProduccion
+        ? "https://alumno.gauss.teamvastoria.com"
+        : enLocalPara("gauss", portalAppConfig.studentAppUrl)),
+    teacher:
+      process.env.GAUSS_TEACHER_APP_URL ??
+      (enProduccion
+        ? "https://docente.gauss.teamvastoria.com"
+        : enLocalPara("gauss", portalAppConfig.teacherAppUrl)),
+    administrator:
+      process.env.GAUSS_ADMIN_APP_URL ??
+      (enProduccion
+        ? "https://direccion.gauss.teamvastoria.com"
+        : enLocalPara("gauss", portalAppConfig.adminAppUrl))
   }
 };
 

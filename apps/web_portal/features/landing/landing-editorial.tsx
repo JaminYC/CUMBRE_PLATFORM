@@ -315,12 +315,13 @@ export function LandingEditorial({
           </div>
 
           <p className="ble-foot__legal">
-            {marca.nombre} — Grupo Bryce, Arequipa.
+            {marca.nombre}
+            {marca.contacto?.pie ? ` — ${marca.contacto.pie}` : ""}.
             {marca.contacto?.webPublica ? (
               <>
                 {" "}
                 <a href={marca.contacto.webPublica} target="_blank" rel="noopener">
-                  academiabryce.com
+                  {new URL(marca.contacto.webPublica).hostname.replace(/^www\./, "")}
                 </a>
               </>
             ) : null}
