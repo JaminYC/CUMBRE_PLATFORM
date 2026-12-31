@@ -19,6 +19,15 @@ export const JUEGOS = [
     imagen: "/gauss/mercado-juego.webp"
   },
   {
+    id: "defensa",
+    archivo: "/juegos/defensa3d.html",
+    nombre: "Defensa Orbital",
+    texto: "Dispara al meteorito que trae la respuesta y salva el panal.",
+    aprende: "Sumas, restas, tablas y divisiones sin contar",
+    grupos: ["Bodega", "Mercado"],
+    imagen: "/gauss/defensa.webp"
+  },
+  {
     id: "bodega",
     archivo: "/juegos/bodega.html",
     nombre: "La caja de la bodega",
