@@ -472,6 +472,47 @@ h4 {
   padding: 2rem;
 }
 
+/*
+ * Acceso en celular y tableta. La rejilla de dos columnas no tenia salida
+ * para pantallas angostas: a 390px medía 485 y el formulario se cortaba.
+ */
+@media (max-width: 860px) {
+  .login-page {
+    padding: 0 1.25rem;
+  }
+
+  .login-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    align-content: start;
+    padding-block: 1.75rem 2.5rem;
+  }
+
+  .login-layout > * {
+    min-width: 0;
+    width: 100%;
+    max-width: 30rem;
+    margin-inline: auto;
+  }
+
+  .login-page__hero {
+    gap: 0.5rem;
+  }
+
+  .login-page__hero h2 {
+    max-width: none;
+    font-size: clamp(1.75rem, 7.5vw, 2.4rem);
+  }
+
+  .login-page__illo {
+    display: none;
+  }
+
+  .auth-card {
+    padding: 1.5rem 1.25rem;
+  }
+}
+
 .field {
   display: grid;
   gap: 0.45rem;

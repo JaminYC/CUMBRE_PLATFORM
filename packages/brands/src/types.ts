@@ -135,6 +135,20 @@ export interface Marca {
   landing: "producto" | "editorial" | "puerta";
 
   /**
+   * Origen de la web publica de la institucion, si tiene una propia.
+   *
+   * Cuando esta, el portal la sirve en la raiz de su dominio y el acceso
+   * sigue en `/login`: el visitante ve una sola direccion. La web se publica
+   * aparte porque trae juegos, imagenes y video que no caben en este
+   * repositorio, y para que cambiar un texto suyo no obligue a redesplegar
+   * a las demas instituciones.
+   *
+   * Que rutas se sirven desde ahi lo decide `middleware.ts` del portal. Si
+   * se quita, la raiz vuelve a la portada que diga `landing`.
+   */
+  sitioPublico?: string;
+
+  /**
    * Que partes del producto ve esta institucion.
    *
    * Sirve para lo que esta a medio construir. YariNET aparecia en el menu

@@ -150,6 +150,8 @@ export const GAUSS: Marca = {
   // con el consentimiento de la familia. Nada de registro abierto.
   permiteRegistroPublico: false,
   landing: "puerta",
+  // Landing y juegos. Fuente: Clientes/Academia Gauss/web, fuera de este repo.
+  sitioPublico: "https://academia-gauss-pe.web.app",
   funcionalidades: {
     yarinet: false
   }
