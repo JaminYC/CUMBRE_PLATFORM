@@ -47,6 +47,12 @@ export interface RequestContext {
 export interface AuthenticatedRequestActor {
   sessionId?: string;
   userId: string;
+  /**
+   * Institucion de la cuenta, resuelta por auth_service a partir del token.
+   * Los servicios filtran con ella; nunca con lo que diga la peticion.
+   */
+  tenant?: string;
+  displayName?: string;
   primaryRole: UserRole;
   roles: UserRole[];
   scopes: PermissionScope[];

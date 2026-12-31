@@ -6,6 +6,7 @@ export class TeachingQuizRepository {
   constructor(private readonly prisma: PrismaClient) {}
 
   async create(input: {
+    tenant: string;
     teacherId: string;
     moduleId?: string;
     lessonId?: string;
@@ -16,6 +17,7 @@ export class TeachingQuizRepository {
     const record = await this.prisma.teachingQuizRecord.create({
       data: {
         id: randomUUID(),
+        tenant: input.tenant,
         teacherId: input.teacherId,
         moduleId: input.moduleId,
         lessonId: input.lessonId,
@@ -28,9 +30,10 @@ export class TeachingQuizRepository {
     return toDomainTeachingQuiz(record);
   }
 
-  async list(filters: { teacherId?: string; moduleId?: string }) {
+  async list(filters: { tenant: string; teacherId?: string; moduleId?: string }) {
     const records = await this.prisma.teachingQuizRecord.findMany({
       where: {
+        tenant: filters.tenant,
         teacherId: filters.teacherId ?? undefined,
         moduleId: filters.moduleId ?? undefined
       },

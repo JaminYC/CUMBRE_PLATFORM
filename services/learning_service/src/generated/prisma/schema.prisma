@@ -37,6 +37,8 @@ model LearningPathRecord {
 
 model LearningSessionRecord {
   id                String              @id
+  /// Institucion duena del registro (mismo valor que auth_users.tenant).
+  tenant            String              @default("cumbre")
   createdAt         DateTime            @default(now())
   updatedAt         DateTime            @updatedAt
   metadata          Json?
@@ -54,6 +56,7 @@ model LearningSessionRecord {
   recommendationIds String[]            @default([])
   learningPath      LearningPathRecord? @relation(fields: [learningPathId], references: [id], onDelete: SetNull)
 
+  @@index([tenant, learnerUserId])
   @@map("learning_sessions")
 }
 
@@ -79,6 +82,8 @@ model MasteryStateRecord {
 
 model ClassroomRecord {
   id                      String                    @id
+  /// Institucion duena del registro (mismo valor que auth_users.tenant).
+  tenant                  String                    @default("cumbre")
   createdAt               DateTime                  @default(now())
   updatedAt               DateTime                  @updatedAt
   metadata                Json?
@@ -94,11 +99,14 @@ model ClassroomRecord {
   enrollments             StudentEnrollmentRecord[]
   meetings                ClassroomMeetingRecord[]
 
+  @@index([tenant, teacherId])
   @@map("classrooms")
 }
 
 model ClassroomStudentProfileRecord {
   id                  String                    @id
+  /// Institucion duena del registro (mismo valor que auth_users.tenant).
+  tenant              String                    @default("cumbre")
   createdAt           DateTime                  @default(now())
   updatedAt           DateTime                  @updatedAt
   metadata            Json?
@@ -110,6 +118,7 @@ model ClassroomStudentProfileRecord {
   generatedCredential String?
   enrollments         StudentEnrollmentRecord[]
 
+  @@index([tenant, email])
   @@map("classroom_student_profiles")
 }
 

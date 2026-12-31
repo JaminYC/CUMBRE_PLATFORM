@@ -173,6 +173,7 @@ exports.Prisma.ContentItemRecordScalarFieldEnum = {
 
 exports.Prisma.TeachingMaterialRecordScalarFieldEnum = {
   id: 'id',
+  tenant: 'tenant',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   metadata: 'metadata',
@@ -188,6 +189,7 @@ exports.Prisma.TeachingMaterialRecordScalarFieldEnum = {
 
 exports.Prisma.TeachingModuleRecordScalarFieldEnum = {
   id: 'id',
+  tenant: 'tenant',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   metadata: 'metadata',
@@ -204,6 +206,7 @@ exports.Prisma.TeachingModuleRecordScalarFieldEnum = {
 
 exports.Prisma.TeachingQuizRecordScalarFieldEnum = {
   id: 'id',
+  tenant: 'tenant',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   metadata: 'metadata',
@@ -217,6 +220,7 @@ exports.Prisma.TeachingQuizRecordScalarFieldEnum = {
 
 exports.Prisma.StudentAttemptRecordScalarFieldEnum = {
   id: 'id',
+  tenant: 'tenant',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   metadata: 'metadata',

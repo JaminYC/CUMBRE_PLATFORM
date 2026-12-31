@@ -1,4 +1,4 @@
-import type { RequestContext } from "@cumbre/api-runtime";
+import { requireInstitutionActor, type RequestContext } from "@cumbre/api-runtime";
 import type {
   CreateContentItemRequest,
   GenerateModuleRequest,
@@ -29,10 +29,10 @@ import type {
   UpdateLessonRequest,
   UpdateTopicRequest
 } from "@cumbre/schemas";
-import type { ContentService } from "@cumbre/sdk";
+import type { ContentApplicationService } from "../services/content-service.js";
 
 export class ContentController {
-  constructor(private readonly contentService: ContentService) {}
+  constructor(private readonly contentService: ContentApplicationService) {}
 
   listTopics = async ({ validatedQuery }: RequestContext): Promise<unknown> => {
     return this.contentService.listTopics(validatedQuery as ListTopicsRequest);
@@ -176,45 +176,52 @@ export class ContentController {
     );
   };
 
-  uploadTeacherMaterial = async ({ body }: RequestContext): Promise<unknown> => {
+  uploadTeacherMaterial = async ({ body, auth }: RequestContext): Promise<unknown> => {
     return this.contentService.uploadTeacherMaterial(
+      requireInstitutionActor(auth),
       body as UploadTeacherMaterialRequest
     );
   };
 
-  listTeacherMaterials = async ({
-    validatedQuery
-  }: RequestContext): Promise<unknown> => {
+  listTeacherMaterials = async ({ validatedQuery, auth }: RequestContext): Promise<unknown> => {
     return this.contentService.listTeacherMaterials(
+      requireInstitutionActor(auth),
       validatedQuery as ListTeacherMaterialsRequest
     );
   };
 
-  generateModule = async ({ body }: RequestContext): Promise<unknown> => {
-    return this.contentService.generateModule(body as GenerateModuleRequest);
+  generateModule = async ({ body, auth }: RequestContext): Promise<unknown> => {
+    return this.contentService.generateModule(
+      requireInstitutionActor(auth),
+      body as GenerateModuleRequest
+    );
   };
 
-  listTeachingModules = async ({
-    validatedQuery
-  }: RequestContext): Promise<unknown> => {
+  listTeachingModules = async ({ validatedQuery, auth }: RequestContext): Promise<unknown> => {
     return this.contentService.listTeachingModules(
+      requireInstitutionActor(auth),
       (validatedQuery ?? {}) as ListTeachingModulesRequest
     );
   };
 
-  generateQuiz = async ({ body }: RequestContext): Promise<unknown> => {
-    return this.contentService.generateQuiz(body as GenerateQuizRequest);
+  generateQuiz = async ({ body, auth }: RequestContext): Promise<unknown> => {
+    return this.contentService.generateQuiz(
+      requireInstitutionActor(auth),
+      body as GenerateQuizRequest
+    );
   };
 
-  listTeachingQuizzes = async ({
-    validatedQuery
-  }: RequestContext): Promise<unknown> => {
+  listTeachingQuizzes = async ({ validatedQuery, auth }: RequestContext): Promise<unknown> => {
     return this.contentService.listTeachingQuizzes(
+      requireInstitutionActor(auth),
       (validatedQuery ?? {}) as ListTeachingQuizzesRequest
     );
   };
 
-  uploadExamScan = async ({ body }: RequestContext): Promise<unknown> => {
-    return this.contentService.uploadExamScan(body as UploadExamScanRequest);
+  uploadExamScan = async ({ body, auth }: RequestContext): Promise<unknown> => {
+    return this.contentService.uploadExamScan(
+      requireInstitutionActor(auth),
+      body as UploadExamScanRequest
+    );
   };
 }

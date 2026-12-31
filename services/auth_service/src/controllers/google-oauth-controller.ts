@@ -62,6 +62,13 @@ export class GoogleOAuthController {
         avatarUrl: profile.picture
       });
 
+      if (userRecord.status === "suspended") {
+        failUrl.searchParams.set("error", "account_suspended");
+        res.writeHead(302, { Location: failUrl.toString(), "Cache-Control": "no-store" });
+        res.end();
+        return undefined;
+      }
+
       const accessTokenExpiresAt = new Date(
         Date.now() + this.config.authAccessTokenTtlMinutes * 60 * 1000
       );

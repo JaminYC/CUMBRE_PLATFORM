@@ -104,7 +104,8 @@ export function registerAuthRoutes(
         }
       },
       authorization: {
-        required: true
+        required: true,
+        roles: ["administrator"]
       }
     },
     /* El alta pasaba por /auth/signup, que es público y por tanto no sabe
@@ -131,7 +132,8 @@ export function registerAuthRoutes(
         }
       },
       authorization: {
-        required: true
+        required: true,
+        roles: ["administrator", "teacher"]
       }
     },
     {
@@ -150,7 +152,8 @@ export function registerAuthRoutes(
         }
       },
       authorization: {
-        required: true
+        required: true,
+        roles: ["administrator"]
       }
     },
     {
@@ -168,7 +171,8 @@ export function registerAuthRoutes(
         }
       },
       authorization: {
-        required: true
+        required: true,
+        roles: ["administrator"]
       }
     },
     {

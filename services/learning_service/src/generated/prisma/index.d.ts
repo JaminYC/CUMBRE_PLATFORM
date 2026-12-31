@@ -3294,6 +3294,7 @@ export namespace Prisma {
 
   export type LearningSessionRecordMinAggregateOutputType = {
     id: string | null
+    tenant: string | null
     createdAt: Date | null
     updatedAt: Date | null
     learnerUserId: string | null
@@ -3310,6 +3311,7 @@ export namespace Prisma {
 
   export type LearningSessionRecordMaxAggregateOutputType = {
     id: string | null
+    tenant: string | null
     createdAt: Date | null
     updatedAt: Date | null
     learnerUserId: string | null
@@ -3326,6 +3328,7 @@ export namespace Prisma {
 
   export type LearningSessionRecordCountAggregateOutputType = {
     id: number
+    tenant: number
     createdAt: number
     updatedAt: number
     metadata: number
@@ -3355,6 +3358,7 @@ export namespace Prisma {
 
   export type LearningSessionRecordMinAggregateInputType = {
     id?: true
+    tenant?: true
     createdAt?: true
     updatedAt?: true
     learnerUserId?: true
@@ -3371,6 +3375,7 @@ export namespace Prisma {
 
   export type LearningSessionRecordMaxAggregateInputType = {
     id?: true
+    tenant?: true
     createdAt?: true
     updatedAt?: true
     learnerUserId?: true
@@ -3387,6 +3392,7 @@ export namespace Prisma {
 
   export type LearningSessionRecordCountAggregateInputType = {
     id?: true
+    tenant?: true
     createdAt?: true
     updatedAt?: true
     metadata?: true
@@ -3493,6 +3499,7 @@ export namespace Prisma {
 
   export type LearningSessionRecordGroupByOutputType = {
     id: string
+    tenant: string
     createdAt: Date
     updatedAt: Date
     metadata: JsonValue | null
@@ -3531,6 +3538,7 @@ export namespace Prisma {
 
   export type LearningSessionRecordSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenant?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     metadata?: boolean
@@ -3551,6 +3559,7 @@ export namespace Prisma {
 
   export type LearningSessionRecordSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenant?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     metadata?: boolean
@@ -3571,6 +3580,7 @@ export namespace Prisma {
 
   export type LearningSessionRecordSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenant?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     metadata?: boolean
@@ -3591,6 +3601,7 @@ export namespace Prisma {
 
   export type LearningSessionRecordSelectScalar = {
     id?: boolean
+    tenant?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     metadata?: boolean
@@ -3608,7 +3619,7 @@ export namespace Prisma {
     recommendationIds?: boolean
   }
 
-  export type LearningSessionRecordOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "metadata" | "learnerUserId" | "status" | "learningPathId" | "lessonId" | "topicId" | "tutorSessionId" | "startedAt" | "endedAt" | "progressPercent" | "difficultyLevel" | "masteryStateIds" | "recommendationIds", ExtArgs["result"]["learningSessionRecord"]>
+  export type LearningSessionRecordOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant" | "createdAt" | "updatedAt" | "metadata" | "learnerUserId" | "status" | "learningPathId" | "lessonId" | "topicId" | "tutorSessionId" | "startedAt" | "endedAt" | "progressPercent" | "difficultyLevel" | "masteryStateIds" | "recommendationIds", ExtArgs["result"]["learningSessionRecord"]>
   export type LearningSessionRecordInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     learningPath?: boolean | LearningSessionRecord$learningPathArgs<ExtArgs>
   }
@@ -3626,6 +3637,10 @@ export namespace Prisma {
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
+      /**
+       * Institucion duena del registro (mismo valor que auth_users.tenant).
+       */
+      tenant: string
       createdAt: Date
       updatedAt: Date
       metadata: Prisma.JsonValue | null
@@ -4066,6 +4081,7 @@ export namespace Prisma {
    */
   interface LearningSessionRecordFieldRefs {
     readonly id: FieldRef<"LearningSessionRecord", 'String'>
+    readonly tenant: FieldRef<"LearningSessionRecord", 'String'>
     readonly createdAt: FieldRef<"LearningSessionRecord", 'DateTime'>
     readonly updatedAt: FieldRef<"LearningSessionRecord", 'DateTime'>
     readonly metadata: FieldRef<"LearningSessionRecord", 'Json'>
@@ -5689,6 +5705,7 @@ export namespace Prisma {
 
   export type ClassroomRecordMinAggregateOutputType = {
     id: string | null
+    tenant: string | null
     createdAt: Date | null
     updatedAt: Date | null
     name: string | null
@@ -5701,6 +5718,7 @@ export namespace Prisma {
 
   export type ClassroomRecordMaxAggregateOutputType = {
     id: string | null
+    tenant: string | null
     createdAt: Date | null
     updatedAt: Date | null
     name: string | null
@@ -5713,6 +5731,7 @@ export namespace Prisma {
 
   export type ClassroomRecordCountAggregateOutputType = {
     id: number
+    tenant: number
     createdAt: number
     updatedAt: number
     metadata: number
@@ -5730,6 +5749,7 @@ export namespace Prisma {
 
   export type ClassroomRecordMinAggregateInputType = {
     id?: true
+    tenant?: true
     createdAt?: true
     updatedAt?: true
     name?: true
@@ -5742,6 +5762,7 @@ export namespace Prisma {
 
   export type ClassroomRecordMaxAggregateInputType = {
     id?: true
+    tenant?: true
     createdAt?: true
     updatedAt?: true
     name?: true
@@ -5754,6 +5775,7 @@ export namespace Prisma {
 
   export type ClassroomRecordCountAggregateInputType = {
     id?: true
+    tenant?: true
     createdAt?: true
     updatedAt?: true
     metadata?: true
@@ -5842,6 +5864,7 @@ export namespace Prisma {
 
   export type ClassroomRecordGroupByOutputType = {
     id: string
+    tenant: string
     createdAt: Date
     updatedAt: Date
     metadata: JsonValue | null
@@ -5874,6 +5897,7 @@ export namespace Prisma {
 
   export type ClassroomRecordSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenant?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     metadata?: boolean
@@ -5893,6 +5917,7 @@ export namespace Prisma {
 
   export type ClassroomRecordSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenant?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     metadata?: boolean
@@ -5909,6 +5934,7 @@ export namespace Prisma {
 
   export type ClassroomRecordSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenant?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     metadata?: boolean
@@ -5925,6 +5951,7 @@ export namespace Prisma {
 
   export type ClassroomRecordSelectScalar = {
     id?: boolean
+    tenant?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     metadata?: boolean
@@ -5938,7 +5965,7 @@ export namespace Prisma {
     learningPathId?: boolean
   }
 
-  export type ClassroomRecordOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "metadata" | "name" | "gradeLevel" | "subject" | "teacherId" | "classCode" | "assignedModuleIds" | "assignedLearningPathIds" | "learningPathId", ExtArgs["result"]["classroomRecord"]>
+  export type ClassroomRecordOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant" | "createdAt" | "updatedAt" | "metadata" | "name" | "gradeLevel" | "subject" | "teacherId" | "classCode" | "assignedModuleIds" | "assignedLearningPathIds" | "learningPathId", ExtArgs["result"]["classroomRecord"]>
   export type ClassroomRecordInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     learningPath?: boolean | ClassroomRecord$learningPathArgs<ExtArgs>
     enrollments?: boolean | ClassroomRecord$enrollmentsArgs<ExtArgs>
@@ -5961,6 +5988,10 @@ export namespace Prisma {
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
+      /**
+       * Institucion duena del registro (mismo valor que auth_users.tenant).
+       */
+      tenant: string
       createdAt: Date
       updatedAt: Date
       metadata: Prisma.JsonValue | null
@@ -6399,6 +6430,7 @@ export namespace Prisma {
    */
   interface ClassroomRecordFieldRefs {
     readonly id: FieldRef<"ClassroomRecord", 'String'>
+    readonly tenant: FieldRef<"ClassroomRecord", 'String'>
     readonly createdAt: FieldRef<"ClassroomRecord", 'DateTime'>
     readonly updatedAt: FieldRef<"ClassroomRecord", 'DateTime'>
     readonly metadata: FieldRef<"ClassroomRecord", 'Json'>
@@ -6903,6 +6935,7 @@ export namespace Prisma {
 
   export type ClassroomStudentProfileRecordMinAggregateOutputType = {
     id: string | null
+    tenant: string | null
     createdAt: Date | null
     updatedAt: Date | null
     name: string | null
@@ -6915,6 +6948,7 @@ export namespace Prisma {
 
   export type ClassroomStudentProfileRecordMaxAggregateOutputType = {
     id: string | null
+    tenant: string | null
     createdAt: Date | null
     updatedAt: Date | null
     name: string | null
@@ -6927,6 +6961,7 @@ export namespace Prisma {
 
   export type ClassroomStudentProfileRecordCountAggregateOutputType = {
     id: number
+    tenant: number
     createdAt: number
     updatedAt: number
     metadata: number
@@ -6942,6 +6977,7 @@ export namespace Prisma {
 
   export type ClassroomStudentProfileRecordMinAggregateInputType = {
     id?: true
+    tenant?: true
     createdAt?: true
     updatedAt?: true
     name?: true
@@ -6954,6 +6990,7 @@ export namespace Prisma {
 
   export type ClassroomStudentProfileRecordMaxAggregateInputType = {
     id?: true
+    tenant?: true
     createdAt?: true
     updatedAt?: true
     name?: true
@@ -6966,6 +7003,7 @@ export namespace Prisma {
 
   export type ClassroomStudentProfileRecordCountAggregateInputType = {
     id?: true
+    tenant?: true
     createdAt?: true
     updatedAt?: true
     metadata?: true
@@ -7052,6 +7090,7 @@ export namespace Prisma {
 
   export type ClassroomStudentProfileRecordGroupByOutputType = {
     id: string
+    tenant: string
     createdAt: Date
     updatedAt: Date
     metadata: JsonValue | null
@@ -7082,6 +7121,7 @@ export namespace Prisma {
 
   export type ClassroomStudentProfileRecordSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenant?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     metadata?: boolean
@@ -7097,6 +7137,7 @@ export namespace Prisma {
 
   export type ClassroomStudentProfileRecordSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenant?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     metadata?: boolean
@@ -7110,6 +7151,7 @@ export namespace Prisma {
 
   export type ClassroomStudentProfileRecordSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenant?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     metadata?: boolean
@@ -7123,6 +7165,7 @@ export namespace Prisma {
 
   export type ClassroomStudentProfileRecordSelectScalar = {
     id?: boolean
+    tenant?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     metadata?: boolean
@@ -7134,7 +7177,7 @@ export namespace Prisma {
     generatedCredential?: boolean
   }
 
-  export type ClassroomStudentProfileRecordOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "metadata" | "name" | "email" | "gradeLevel" | "createdByTeacher" | "linkedUserId" | "generatedCredential", ExtArgs["result"]["classroomStudentProfileRecord"]>
+  export type ClassroomStudentProfileRecordOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant" | "createdAt" | "updatedAt" | "metadata" | "name" | "email" | "gradeLevel" | "createdByTeacher" | "linkedUserId" | "generatedCredential", ExtArgs["result"]["classroomStudentProfileRecord"]>
   export type ClassroomStudentProfileRecordInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     enrollments?: boolean | ClassroomStudentProfileRecord$enrollmentsArgs<ExtArgs>
     _count?: boolean | ClassroomStudentProfileRecordCountOutputTypeDefaultArgs<ExtArgs>
@@ -7149,6 +7192,10 @@ export namespace Prisma {
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
+      /**
+       * Institucion duena del registro (mismo valor que auth_users.tenant).
+       */
+      tenant: string
       createdAt: Date
       updatedAt: Date
       metadata: Prisma.JsonValue | null
@@ -7583,6 +7630,7 @@ export namespace Prisma {
    */
   interface ClassroomStudentProfileRecordFieldRefs {
     readonly id: FieldRef<"ClassroomStudentProfileRecord", 'String'>
+    readonly tenant: FieldRef<"ClassroomStudentProfileRecord", 'String'>
     readonly createdAt: FieldRef<"ClassroomStudentProfileRecord", 'DateTime'>
     readonly updatedAt: FieldRef<"ClassroomStudentProfileRecord", 'DateTime'>
     readonly metadata: FieldRef<"ClassroomStudentProfileRecord", 'Json'>
@@ -16064,6 +16112,7 @@ export namespace Prisma {
 
   export const LearningSessionRecordScalarFieldEnum: {
     id: 'id',
+    tenant: 'tenant',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt',
     metadata: 'metadata',
@@ -16107,6 +16156,7 @@ export namespace Prisma {
 
   export const ClassroomRecordScalarFieldEnum: {
     id: 'id',
+    tenant: 'tenant',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt',
     metadata: 'metadata',
@@ -16125,6 +16175,7 @@ export namespace Prisma {
 
   export const ClassroomStudentProfileRecordScalarFieldEnum: {
     id: 'id',
+    tenant: 'tenant',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt',
     metadata: 'metadata',
@@ -16501,6 +16552,7 @@ export namespace Prisma {
     OR?: LearningSessionRecordWhereInput[]
     NOT?: LearningSessionRecordWhereInput | LearningSessionRecordWhereInput[]
     id?: StringFilter<"LearningSessionRecord"> | string
+    tenant?: StringFilter<"LearningSessionRecord"> | string
     createdAt?: DateTimeFilter<"LearningSessionRecord"> | Date | string
     updatedAt?: DateTimeFilter<"LearningSessionRecord"> | Date | string
     metadata?: JsonNullableFilter<"LearningSessionRecord">
@@ -16521,6 +16573,7 @@ export namespace Prisma {
 
   export type LearningSessionRecordOrderByWithRelationInput = {
     id?: SortOrder
+    tenant?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     metadata?: SortOrderInput | SortOrder
@@ -16544,6 +16597,7 @@ export namespace Prisma {
     AND?: LearningSessionRecordWhereInput | LearningSessionRecordWhereInput[]
     OR?: LearningSessionRecordWhereInput[]
     NOT?: LearningSessionRecordWhereInput | LearningSessionRecordWhereInput[]
+    tenant?: StringFilter<"LearningSessionRecord"> | string
     createdAt?: DateTimeFilter<"LearningSessionRecord"> | Date | string
     updatedAt?: DateTimeFilter<"LearningSessionRecord"> | Date | string
     metadata?: JsonNullableFilter<"LearningSessionRecord">
@@ -16564,6 +16618,7 @@ export namespace Prisma {
 
   export type LearningSessionRecordOrderByWithAggregationInput = {
     id?: SortOrder
+    tenant?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     metadata?: SortOrderInput | SortOrder
@@ -16591,6 +16646,7 @@ export namespace Prisma {
     OR?: LearningSessionRecordScalarWhereWithAggregatesInput[]
     NOT?: LearningSessionRecordScalarWhereWithAggregatesInput | LearningSessionRecordScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"LearningSessionRecord"> | string
+    tenant?: StringWithAggregatesFilter<"LearningSessionRecord"> | string
     createdAt?: DateTimeWithAggregatesFilter<"LearningSessionRecord"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"LearningSessionRecord"> | Date | string
     metadata?: JsonNullableWithAggregatesFilter<"LearningSessionRecord">
@@ -16717,6 +16773,7 @@ export namespace Prisma {
     OR?: ClassroomRecordWhereInput[]
     NOT?: ClassroomRecordWhereInput | ClassroomRecordWhereInput[]
     id?: StringFilter<"ClassroomRecord"> | string
+    tenant?: StringFilter<"ClassroomRecord"> | string
     createdAt?: DateTimeFilter<"ClassroomRecord"> | Date | string
     updatedAt?: DateTimeFilter<"ClassroomRecord"> | Date | string
     metadata?: JsonNullableFilter<"ClassroomRecord">
@@ -16735,6 +16792,7 @@ export namespace Prisma {
 
   export type ClassroomRecordOrderByWithRelationInput = {
     id?: SortOrder
+    tenant?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     metadata?: SortOrderInput | SortOrder
@@ -16757,6 +16815,7 @@ export namespace Prisma {
     AND?: ClassroomRecordWhereInput | ClassroomRecordWhereInput[]
     OR?: ClassroomRecordWhereInput[]
     NOT?: ClassroomRecordWhereInput | ClassroomRecordWhereInput[]
+    tenant?: StringFilter<"ClassroomRecord"> | string
     createdAt?: DateTimeFilter<"ClassroomRecord"> | Date | string
     updatedAt?: DateTimeFilter<"ClassroomRecord"> | Date | string
     metadata?: JsonNullableFilter<"ClassroomRecord">
@@ -16774,6 +16833,7 @@ export namespace Prisma {
 
   export type ClassroomRecordOrderByWithAggregationInput = {
     id?: SortOrder
+    tenant?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     metadata?: SortOrderInput | SortOrder
@@ -16795,6 +16855,7 @@ export namespace Prisma {
     OR?: ClassroomRecordScalarWhereWithAggregatesInput[]
     NOT?: ClassroomRecordScalarWhereWithAggregatesInput | ClassroomRecordScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"ClassroomRecord"> | string
+    tenant?: StringWithAggregatesFilter<"ClassroomRecord"> | string
     createdAt?: DateTimeWithAggregatesFilter<"ClassroomRecord"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"ClassroomRecord"> | Date | string
     metadata?: JsonNullableWithAggregatesFilter<"ClassroomRecord">
@@ -16813,6 +16874,7 @@ export namespace Prisma {
     OR?: ClassroomStudentProfileRecordWhereInput[]
     NOT?: ClassroomStudentProfileRecordWhereInput | ClassroomStudentProfileRecordWhereInput[]
     id?: StringFilter<"ClassroomStudentProfileRecord"> | string
+    tenant?: StringFilter<"ClassroomStudentProfileRecord"> | string
     createdAt?: DateTimeFilter<"ClassroomStudentProfileRecord"> | Date | string
     updatedAt?: DateTimeFilter<"ClassroomStudentProfileRecord"> | Date | string
     metadata?: JsonNullableFilter<"ClassroomStudentProfileRecord">
@@ -16827,6 +16889,7 @@ export namespace Prisma {
 
   export type ClassroomStudentProfileRecordOrderByWithRelationInput = {
     id?: SortOrder
+    tenant?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     metadata?: SortOrderInput | SortOrder
@@ -16845,6 +16908,7 @@ export namespace Prisma {
     AND?: ClassroomStudentProfileRecordWhereInput | ClassroomStudentProfileRecordWhereInput[]
     OR?: ClassroomStudentProfileRecordWhereInput[]
     NOT?: ClassroomStudentProfileRecordWhereInput | ClassroomStudentProfileRecordWhereInput[]
+    tenant?: StringFilter<"ClassroomStudentProfileRecord"> | string
     createdAt?: DateTimeFilter<"ClassroomStudentProfileRecord"> | Date | string
     updatedAt?: DateTimeFilter<"ClassroomStudentProfileRecord"> | Date | string
     metadata?: JsonNullableFilter<"ClassroomStudentProfileRecord">
@@ -16858,6 +16922,7 @@ export namespace Prisma {
 
   export type ClassroomStudentProfileRecordOrderByWithAggregationInput = {
     id?: SortOrder
+    tenant?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     metadata?: SortOrderInput | SortOrder
@@ -16877,6 +16942,7 @@ export namespace Prisma {
     OR?: ClassroomStudentProfileRecordScalarWhereWithAggregatesInput[]
     NOT?: ClassroomStudentProfileRecordScalarWhereWithAggregatesInput | ClassroomStudentProfileRecordScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"ClassroomStudentProfileRecord"> | string
+    tenant?: StringWithAggregatesFilter<"ClassroomStudentProfileRecord"> | string
     createdAt?: DateTimeWithAggregatesFilter<"ClassroomStudentProfileRecord"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"ClassroomStudentProfileRecord"> | Date | string
     metadata?: JsonNullableWithAggregatesFilter<"ClassroomStudentProfileRecord">
@@ -17608,6 +17674,7 @@ export namespace Prisma {
 
   export type LearningSessionRecordCreateInput = {
     id: string
+    tenant?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -17627,6 +17694,7 @@ export namespace Prisma {
 
   export type LearningSessionRecordUncheckedCreateInput = {
     id: string
+    tenant?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -17646,6 +17714,7 @@ export namespace Prisma {
 
   export type LearningSessionRecordUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -17665,6 +17734,7 @@ export namespace Prisma {
 
   export type LearningSessionRecordUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -17684,6 +17754,7 @@ export namespace Prisma {
 
   export type LearningSessionRecordCreateManyInput = {
     id: string
+    tenant?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -17703,6 +17774,7 @@ export namespace Prisma {
 
   export type LearningSessionRecordUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -17721,6 +17793,7 @@ export namespace Prisma {
 
   export type LearningSessionRecordUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -17866,6 +17939,7 @@ export namespace Prisma {
 
   export type ClassroomRecordCreateInput = {
     id: string
+    tenant?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -17883,6 +17957,7 @@ export namespace Prisma {
 
   export type ClassroomRecordUncheckedCreateInput = {
     id: string
+    tenant?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -17900,6 +17975,7 @@ export namespace Prisma {
 
   export type ClassroomRecordUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -17917,6 +17993,7 @@ export namespace Prisma {
 
   export type ClassroomRecordUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -17934,6 +18011,7 @@ export namespace Prisma {
 
   export type ClassroomRecordCreateManyInput = {
     id: string
+    tenant?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -17949,6 +18027,7 @@ export namespace Prisma {
 
   export type ClassroomRecordUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -17963,6 +18042,7 @@ export namespace Prisma {
 
   export type ClassroomRecordUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -17978,6 +18058,7 @@ export namespace Prisma {
 
   export type ClassroomStudentProfileRecordCreateInput = {
     id: string
+    tenant?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -17992,6 +18073,7 @@ export namespace Prisma {
 
   export type ClassroomStudentProfileRecordUncheckedCreateInput = {
     id: string
+    tenant?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -18006,6 +18088,7 @@ export namespace Prisma {
 
   export type ClassroomStudentProfileRecordUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -18020,6 +18103,7 @@ export namespace Prisma {
 
   export type ClassroomStudentProfileRecordUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -18034,6 +18118,7 @@ export namespace Prisma {
 
   export type ClassroomStudentProfileRecordCreateManyInput = {
     id: string
+    tenant?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -18047,6 +18132,7 @@ export namespace Prisma {
 
   export type ClassroomStudentProfileRecordUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -18060,6 +18146,7 @@ export namespace Prisma {
 
   export type ClassroomStudentProfileRecordUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -19004,6 +19091,7 @@ export namespace Prisma {
 
   export type LearningSessionRecordCountOrderByAggregateInput = {
     id?: SortOrder
+    tenant?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     metadata?: SortOrder
@@ -19027,6 +19115,7 @@ export namespace Prisma {
 
   export type LearningSessionRecordMaxOrderByAggregateInput = {
     id?: SortOrder
+    tenant?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     learnerUserId?: SortOrder
@@ -19043,6 +19132,7 @@ export namespace Prisma {
 
   export type LearningSessionRecordMinOrderByAggregateInput = {
     id?: SortOrder
+    tenant?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     learnerUserId?: SortOrder
@@ -19177,6 +19267,7 @@ export namespace Prisma {
 
   export type ClassroomRecordCountOrderByAggregateInput = {
     id?: SortOrder
+    tenant?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     metadata?: SortOrder
@@ -19192,6 +19283,7 @@ export namespace Prisma {
 
   export type ClassroomRecordMaxOrderByAggregateInput = {
     id?: SortOrder
+    tenant?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     name?: SortOrder
@@ -19204,6 +19296,7 @@ export namespace Prisma {
 
   export type ClassroomRecordMinOrderByAggregateInput = {
     id?: SortOrder
+    tenant?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     name?: SortOrder
@@ -19221,6 +19314,7 @@ export namespace Prisma {
 
   export type ClassroomStudentProfileRecordCountOrderByAggregateInput = {
     id?: SortOrder
+    tenant?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     metadata?: SortOrder
@@ -19234,6 +19328,7 @@ export namespace Prisma {
 
   export type ClassroomStudentProfileRecordMaxOrderByAggregateInput = {
     id?: SortOrder
+    tenant?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     name?: SortOrder
@@ -19246,6 +19341,7 @@ export namespace Prisma {
 
   export type ClassroomStudentProfileRecordMinOrderByAggregateInput = {
     id?: SortOrder
+    tenant?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     name?: SortOrder
@@ -20562,6 +20658,7 @@ export namespace Prisma {
 
   export type LearningSessionRecordCreateWithoutLearningPathInput = {
     id: string
+    tenant?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -20580,6 +20677,7 @@ export namespace Prisma {
 
   export type LearningSessionRecordUncheckedCreateWithoutLearningPathInput = {
     id: string
+    tenant?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -20608,6 +20706,7 @@ export namespace Prisma {
 
   export type ClassroomRecordCreateWithoutLearningPathInput = {
     id: string
+    tenant?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -20624,6 +20723,7 @@ export namespace Prisma {
 
   export type ClassroomRecordUncheckedCreateWithoutLearningPathInput = {
     id: string
+    tenant?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -20669,6 +20769,7 @@ export namespace Prisma {
     OR?: LearningSessionRecordScalarWhereInput[]
     NOT?: LearningSessionRecordScalarWhereInput | LearningSessionRecordScalarWhereInput[]
     id?: StringFilter<"LearningSessionRecord"> | string
+    tenant?: StringFilter<"LearningSessionRecord"> | string
     createdAt?: DateTimeFilter<"LearningSessionRecord"> | Date | string
     updatedAt?: DateTimeFilter<"LearningSessionRecord"> | Date | string
     metadata?: JsonNullableFilter<"LearningSessionRecord">
@@ -20707,6 +20808,7 @@ export namespace Prisma {
     OR?: ClassroomRecordScalarWhereInput[]
     NOT?: ClassroomRecordScalarWhereInput | ClassroomRecordScalarWhereInput[]
     id?: StringFilter<"ClassroomRecord"> | string
+    tenant?: StringFilter<"ClassroomRecord"> | string
     createdAt?: DateTimeFilter<"ClassroomRecord"> | Date | string
     updatedAt?: DateTimeFilter<"ClassroomRecord"> | Date | string
     metadata?: JsonNullableFilter<"ClassroomRecord">
@@ -21081,6 +21183,7 @@ export namespace Prisma {
 
   export type ClassroomRecordCreateWithoutEnrollmentsInput = {
     id: string
+    tenant?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -21097,6 +21200,7 @@ export namespace Prisma {
 
   export type ClassroomRecordUncheckedCreateWithoutEnrollmentsInput = {
     id: string
+    tenant?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -21118,6 +21222,7 @@ export namespace Prisma {
 
   export type ClassroomStudentProfileRecordCreateWithoutEnrollmentsInput = {
     id: string
+    tenant?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -21131,6 +21236,7 @@ export namespace Prisma {
 
   export type ClassroomStudentProfileRecordUncheckedCreateWithoutEnrollmentsInput = {
     id: string
+    tenant?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -21160,6 +21266,7 @@ export namespace Prisma {
 
   export type ClassroomRecordUpdateWithoutEnrollmentsInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -21176,6 +21283,7 @@ export namespace Prisma {
 
   export type ClassroomRecordUncheckedUpdateWithoutEnrollmentsInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -21203,6 +21311,7 @@ export namespace Prisma {
 
   export type ClassroomStudentProfileRecordUpdateWithoutEnrollmentsInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -21216,6 +21325,7 @@ export namespace Prisma {
 
   export type ClassroomStudentProfileRecordUncheckedUpdateWithoutEnrollmentsInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -21229,6 +21339,7 @@ export namespace Prisma {
 
   export type ClassroomRecordCreateWithoutMeetingsInput = {
     id: string
+    tenant?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -21245,6 +21356,7 @@ export namespace Prisma {
 
   export type ClassroomRecordUncheckedCreateWithoutMeetingsInput = {
     id: string
+    tenant?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -21277,6 +21389,7 @@ export namespace Prisma {
 
   export type ClassroomRecordUpdateWithoutMeetingsInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -21293,6 +21406,7 @@ export namespace Prisma {
 
   export type ClassroomRecordUncheckedUpdateWithoutMeetingsInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -21564,6 +21678,7 @@ export namespace Prisma {
 
   export type LearningSessionRecordCreateManyLearningPathInput = {
     id: string
+    tenant?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -21582,6 +21697,7 @@ export namespace Prisma {
 
   export type ClassroomRecordCreateManyLearningPathInput = {
     id: string
+    tenant?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -21596,6 +21712,7 @@ export namespace Prisma {
 
   export type LearningSessionRecordUpdateWithoutLearningPathInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -21614,6 +21731,7 @@ export namespace Prisma {
 
   export type LearningSessionRecordUncheckedUpdateWithoutLearningPathInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -21632,6 +21750,7 @@ export namespace Prisma {
 
   export type LearningSessionRecordUncheckedUpdateManyWithoutLearningPathInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -21650,6 +21769,7 @@ export namespace Prisma {
 
   export type ClassroomRecordUpdateWithoutLearningPathInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -21666,6 +21786,7 @@ export namespace Prisma {
 
   export type ClassroomRecordUncheckedUpdateWithoutLearningPathInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue
@@ -21682,6 +21803,7 @@ export namespace Prisma {
 
   export type ClassroomRecordUncheckedUpdateManyWithoutLearningPathInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenant?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     metadata?: NullableJsonNullValueInput | InputJsonValue

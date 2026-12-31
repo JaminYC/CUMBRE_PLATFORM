@@ -5,7 +5,10 @@ de **Santiago** — la más cercana a Perú de las que ofrece Google, unos 30 ms
 desde Lima.
 
 Un solo backend atiende a todas las instituciones: la separación es la
-columna `tenant`, no infraestructura repetida.
+columna `tenant`, no infraestructura repetida. La llevan las cuentas, las
+aulas, las fichas de alumnos, las sesiones y los materiales. Sale siempre de
+la sesión de quien pide, nunca de la petición. El temario, las lecciones y el
+banco de preguntas son comunes a todas.
 
 ---
 
@@ -28,7 +31,7 @@ cp deploy/gcp/.env.gcp.example deploy/gcp/.env.gcp
 nano deploy/gcp/.env.gcp        # completar PROYECTO y BD_CLAVE
 
 ./deploy/gcp/preparar.sh        # una sola vez: base de datos y registro
-./deploy/gcp/migrar.sh          # esquema y usuarios demo
+./deploy/gcp/migrar.sh          # respaldo, esquema y temario
 ./deploy/gcp/desplegar.sh       # construir, subir y publicar
 ```
 
@@ -43,6 +46,28 @@ git pull
 ```
 
 Solo si hay migraciones nuevas, `./deploy/gcp/migrar.sh` antes.
+
+---
+
+## Abrir una academia nueva
+
+Su primera cuenta es la de dirección. Imprime una clave una sola vez:
+
+```bash
+./deploy/gcp/cuentas.sh direccion --institucion gauss \
+  --correo direccion@ejemplo.pe --nombre "Nombre Apellido"
+```
+
+Dirección crea a sus docentes desde el panel, y cada docente importa a sus
+alumnos en su aula. Todos heredan la institución de quien los crea.
+
+Para ver cuántas cuentas hay por institución, y si siguen activas las de
+demostración (tienen una clave conocida):
+
+```bash
+./deploy/gcp/cuentas.sh revisar
+./deploy/gcp/cuentas.sh cerrar-demos
+```
 
 ---
 

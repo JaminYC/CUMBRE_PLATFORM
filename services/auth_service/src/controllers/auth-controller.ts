@@ -17,6 +17,10 @@ import type { AuthService } from "@cumbre/sdk";
 interface AuthServiceConRecuperacion extends AuthService {
   /** Tampoco está en el contrato compartido, pero el controlador lo usa. */
   setUserRole(accessToken: string, role: string): Promise<void>;
+  getCurrentUser(
+    request: GetCurrentUserRequest,
+    solicitanteId?: string
+  ): ReturnType<AuthService["getCurrentUser"]>;
   solicitarReinicioDeContrasena(
     email: string
   ): Promise<{ enviado: true; token?: string; expiraEn?: string }>;
@@ -130,9 +134,10 @@ export class AuthController {
     return this.authService.revokeSession(body as RevokeSessionRequest);
   };
 
-  me = async ({ validatedQuery }: RequestContext): Promise<unknown> => {
+  me = async ({ validatedQuery, auth }: RequestContext): Promise<unknown> => {
     return this.authService.getCurrentUser(
-      validatedQuery as GetCurrentUserRequest
+      (validatedQuery ?? {}) as GetCurrentUserRequest,
+      AuthController.solicitante(auth)
     );
   };
 

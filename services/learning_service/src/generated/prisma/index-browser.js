@@ -141,6 +141,7 @@ exports.Prisma.LearningPathRecordScalarFieldEnum = {
 
 exports.Prisma.LearningSessionRecordScalarFieldEnum = {
   id: 'id',
+  tenant: 'tenant',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   metadata: 'metadata',
@@ -178,6 +179,7 @@ exports.Prisma.MasteryStateRecordScalarFieldEnum = {
 
 exports.Prisma.ClassroomRecordScalarFieldEnum = {
   id: 'id',
+  tenant: 'tenant',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   metadata: 'metadata',
@@ -193,6 +195,7 @@ exports.Prisma.ClassroomRecordScalarFieldEnum = {
 
 exports.Prisma.ClassroomStudentProfileRecordScalarFieldEnum = {
   id: 'id',
+  tenant: 'tenant',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   metadata: 'metadata',

@@ -36,6 +36,15 @@ const seedUsers = [
 ] as const;
 
 async function main() {
+  /* Son cuentas con clave conocida, una de ellas de direccion. En produccion
+     serian una puerta abierta. */
+  const { hostname, port } = new URL(process.env.DATABASE_URL ?? "postgres://localhost");
+  const esLocal = ["localhost", "127.0.0.1", "postgres"].includes(hostname) && port !== "5433";
+
+  if (!esLocal) {
+    throw new Error("Las cuentas de demostración solo se siembran en una base local.");
+  }
+
   for (const user of seedUsers) {
     // Delete by email first so we can set the correct UUID
     // (cascade deletes related sessions)

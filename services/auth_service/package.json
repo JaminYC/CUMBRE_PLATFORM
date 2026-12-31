@@ -9,12 +9,13 @@
     "db:generate": "prisma generate --schema prisma/schema.prisma",
     "db:migrate": "prisma migrate deploy --schema prisma/schema.prisma",
     "db:seed": "tsx prisma/seed.ts",
+    "db:cuentas": "tsx prisma/cuentas.ts",
     "predev": "prisma generate --schema prisma/schema.prisma",
     "dev": "tsx watch src/server.ts",
     "prestart": "prisma generate --schema prisma/schema.prisma",
     "start": "tsx src/server.ts",
     "lint": "echo auth_service lint pending",
-    "test": "vitest run",
+    "test": "vitest run --no-file-parallelism",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit"
   },
   "dependencies": {

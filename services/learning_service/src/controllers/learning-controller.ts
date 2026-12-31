@@ -10,35 +10,34 @@ import type {
   GetClassroomStudentsRequest,
   GetLearningPathRequest,
   GetLearningProgressRequest,
-  GetStudentClassroomWorkspaceRequest,
   GetTeacherOverviewRequest,
   ImportStudentsRequest,
   JoinClassroomRequest,
-  ListTeacherClassroomsRequest,
   UpdateLearningSessionRequest
 } from "@cumbre/schemas";
-import type { RequestContext } from "@cumbre/api-runtime";
-import type { LearningService } from "@cumbre/sdk";
+import { requireInstitutionActor, type RequestContext } from "@cumbre/api-runtime";
+import type { LearningApplicationService } from "../services/learning-service.js";
 
 export class LearningController {
-  constructor(private readonly learningService: LearningService) {}
+  constructor(private readonly learningService: LearningApplicationService) {}
 
-  startSession = async ({ body }: RequestContext): Promise<unknown> => {
+  startSession = async ({ body, auth }: RequestContext): Promise<unknown> => {
     return this.learningService.createLearningSession(
+      requireInstitutionActor(auth),
       body as CreateLearningSessionRequest
     );
   };
 
-  updateSession = async ({ body }: RequestContext): Promise<unknown> => {
+  updateSession = async ({ body, auth }: RequestContext): Promise<unknown> => {
     return this.learningService.updateLearningSession(
+      requireInstitutionActor(auth),
       body as UpdateLearningSessionRequest
     );
   };
 
-  getProgress = async ({
-    validatedQuery
-  }: RequestContext): Promise<unknown> => {
+  getProgress = async ({ validatedQuery, auth }: RequestContext): Promise<unknown> => {
     return this.learningService.getLearningProgress(
+      requireInstitutionActor(auth),
       validatedQuery as GetLearningProgressRequest
     );
   };
@@ -51,102 +50,101 @@ export class LearningController {
     );
   };
 
-  getTeacherOverview = async ({
-    validatedQuery
-  }: RequestContext): Promise<unknown> => {
+  getTeacherOverview = async ({ validatedQuery, auth }: RequestContext): Promise<unknown> => {
     return this.learningService.getTeacherOverview(
+      requireInstitutionActor(auth),
       validatedQuery as GetTeacherOverviewRequest
     );
   };
 
-  createClassroom = async ({ body }: RequestContext): Promise<unknown> => {
-    return this.learningService.createClassroom(body as CreateClassroomRequest);
+  createClassroom = async ({ body, auth }: RequestContext): Promise<unknown> => {
+    return this.learningService.createClassroom(
+      requireInstitutionActor(auth),
+      body as CreateClassroomRequest);
   };
 
-  joinClassroom = async ({ body }: RequestContext): Promise<unknown> => {
-    return this.learningService.joinClassroom(body as JoinClassroomRequest);
+  joinClassroom = async ({ body, auth }: RequestContext): Promise<unknown> => {
+    return this.learningService.joinClassroom(
+      requireInstitutionActor(auth),
+      body as JoinClassroomRequest);
   };
 
-  getClassroom = async ({ validatedParams }: RequestContext): Promise<unknown> => {
+  getClassroom = async ({ validatedParams, auth }: RequestContext): Promise<unknown> => {
     return this.learningService.getClassroom(
+      requireInstitutionActor(auth),
       validatedParams as GetClassroomRequest
     );
   };
 
-  listTeacherClassrooms = async ({
-    validatedQuery
-  }: RequestContext): Promise<unknown> => {
-    return this.learningService.listTeacherClassrooms(
-      validatedQuery as ListTeacherClassroomsRequest
+  listTeacherClassrooms = async ({ auth }: RequestContext): Promise<unknown> => {
+    return this.learningService.listTeacherClassrooms(requireInstitutionActor(auth));
+  };
+
+  importStudents = async ({ body, auth, req }: RequestContext): Promise<unknown> => {
+    return this.learningService.importStudents(
+      requireInstitutionActor(auth),
+      body as ImportStudentsRequest,
+      req.headers.authorization
     );
   };
 
-  importStudents = async ({ body }: RequestContext): Promise<unknown> => {
-    return this.learningService.importStudents(body as ImportStudentsRequest);
-  };
-
-  getClassroomStudents = async ({
-    validatedParams
-  }: RequestContext): Promise<unknown> => {
+  getClassroomStudents = async ({ validatedParams, auth }: RequestContext): Promise<unknown> => {
     return this.learningService.getClassroomStudents(
+      requireInstitutionActor(auth),
       validatedParams as GetClassroomStudentsRequest
     );
   };
 
-  assignClassroomModules = async ({ body }: RequestContext): Promise<unknown> => {
+  assignClassroomModules = async ({ body, auth }: RequestContext): Promise<unknown> => {
     return this.learningService.assignClassroomModules(
+      requireInstitutionActor(auth),
       body as AssignClassroomModulesRequest
     );
   };
 
-  getClassroomModules = async ({
-    validatedParams
-  }: RequestContext): Promise<unknown> => {
+  getClassroomModules = async ({ validatedParams, auth }: RequestContext): Promise<unknown> => {
     return this.learningService.getClassroomModules(
+      requireInstitutionActor(auth),
       validatedParams as GetClassroomModulesRequest
     );
   };
 
-  createClassroomMeeting = async ({ body }: RequestContext): Promise<unknown> => {
+  createClassroomMeeting = async ({ body, auth }: RequestContext): Promise<unknown> => {
     return this.learningService.createClassroomMeeting(
+      requireInstitutionActor(auth),
       body as CreateClassroomMeetingRequest
     );
   };
 
-  getClassroomMeeting = async ({
-    validatedParams
-  }: RequestContext): Promise<unknown> => {
+  getClassroomMeeting = async ({ validatedParams, auth }: RequestContext): Promise<unknown> => {
     return this.learningService.getClassroomMeeting(
+      requireInstitutionActor(auth),
       validatedParams as GetClassroomMeetingRequest
     );
   };
 
-  getStudentClassroomWorkspace = async ({
-    validatedQuery
-  }: RequestContext): Promise<unknown> => {
-    return this.learningService.getStudentClassroomWorkspace(
-      validatedQuery as GetStudentClassroomWorkspaceRequest
-    );
+  getStudentClassroomWorkspace = async ({ auth }: RequestContext): Promise<unknown> => {
+    return this.learningService.getStudentClassroomWorkspace(requireInstitutionActor(auth));
   };
 
-  getClassroomAnalytics = async ({
-    validatedParams
-  }: RequestContext): Promise<unknown> => {
+  getClassroomAnalytics = async ({ validatedParams, auth }: RequestContext): Promise<unknown> => {
     return this.learningService.getClassroomAnalytics(
+      requireInstitutionActor(auth),
       validatedParams as GetClassroomAnalyticsRequest
     );
   };
 
-  deleteClassroom = async ({ params }: RequestContext): Promise<unknown> => {
-    return (this.learningService as unknown as {
-      deleteClassroom(id: string): Promise<unknown>;
-    }).deleteClassroom(params["classroomId"] ?? "");
+  deleteClassroom = async ({ params, auth }: RequestContext): Promise<unknown> => {
+    return this.learningService.deleteClassroom(
+      requireInstitutionActor(auth),
+      params["classroomId"] ?? ""
+    );
   };
 
-  searchStudentUsers = async ({ query }: RequestContext): Promise<unknown> => {
-    const q = query.get("q") ?? "";
-    return (this.learningService as unknown as {
-      searchStudentUsers(q: string): Promise<unknown>;
-    }).searchStudentUsers(q);
+  searchStudentUsers = async ({ query, auth }: RequestContext): Promise<unknown> => {
+    return this.learningService.searchStudentUsers(
+      requireInstitutionActor(auth),
+      query.get("q") ?? ""
+    );
   };
 }

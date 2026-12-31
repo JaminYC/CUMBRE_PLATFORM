@@ -11,6 +11,7 @@ export class ClassroomRepository {
   constructor(private readonly prisma: PrismaClient) {}
 
   async createClassroom(input: {
+    tenant: string;
     name: string;
     gradeLevel: string;
     subject: string;
@@ -21,6 +22,7 @@ export class ClassroomRepository {
     const record = await this.prisma.classroomRecord.create({
       data: {
         id: randomUUID(),
+        tenant: input.tenant,
         name: input.name,
         gradeLevel: input.gradeLevel,
         subject: input.subject,
@@ -33,34 +35,37 @@ export class ClassroomRepository {
     return toDomainClassroom(record);
   }
 
-  async findClassroomById(classroomId: string) {
-    const record = await this.prisma.classroomRecord.findUnique({
-      where: { id: classroomId }
+  /* La institucion va siempre como argumento obligatorio: si fuera opcional,
+     olvidarla en una llamada mezclaria academias sin dar ningun error. */
+  async findClassroomById(tenant: string, classroomId: string) {
+    const record = await this.prisma.classroomRecord.findFirst({
+      where: { id: classroomId, tenant }
     });
 
     return record ? toDomainClassroom(record) : null;
   }
 
-  async findClassroomByCode(classCode: string) {
-    const record = await this.prisma.classroomRecord.findUnique({
-      where: { classCode }
+  async findClassroomByCode(tenant: string, classCode: string) {
+    const record = await this.prisma.classroomRecord.findFirst({
+      where: { classCode, tenant }
     });
 
     return record ? toDomainClassroom(record) : null;
   }
 
-  async listClassroomsByTeacher(teacherId: string) {
+  async listClassroomsByTeacher(tenant: string, teacherId: string) {
     const records = await this.prisma.classroomRecord.findMany({
-      where: { teacherId },
+      where: { teacherId, tenant },
       orderBy: { createdAt: "desc" }
     });
 
     return records.map(toDomainClassroom);
   }
 
-  async listClassroomsByStudentUserId(studentUserId: string) {
+  async listClassroomsByStudentUserId(tenant: string, studentUserId: string) {
     const records = await this.prisma.classroomRecord.findMany({
       where: {
+        tenant,
         enrollments: {
           some: {
             student: {
@@ -90,7 +95,34 @@ export class ClassroomRepository {
     return toDomainClassroom(record);
   }
 
+  async isStudentEnrolled(classroomId: string, studentUserId: string) {
+    const total = await this.prisma.studentEnrollmentRecord.count({
+      where: { classroomId, student: { linkedUserId: studentUserId } }
+    });
+
+    return total > 0;
+  }
+
+  /** Ficha de un alumno por su cuenta, dentro de la institucion. */
+  async findProfileByUserId(tenant: string, linkedUserId: string) {
+    const record = await this.prisma.classroomStudentProfileRecord.findFirst({
+      where: { tenant, linkedUserId }
+    });
+
+    return record ? toDomainClassroomStudentProfile(record) : null;
+  }
+
+  /** Ficha con cuenta y ese correo, dentro de la institucion. */
+  async findProfileByEmail(tenant: string, email: string) {
+    const record = await this.prisma.classroomStudentProfileRecord.findFirst({
+      where: { tenant, email, linkedUserId: { not: null } }
+    });
+
+    return record ? toDomainClassroomStudentProfile(record) : null;
+  }
+
   async ensureStudentProfile(input: {
+    tenant: string;
     name: string;
     email?: string;
     gradeLevel: string;
@@ -125,6 +157,7 @@ export class ClassroomRepository {
     const created = await this.prisma.classroomStudentProfileRecord.create({
       data: {
         id: randomUUID(),
+        tenant: input.tenant,
         name: input.name,
         email: input.email,
         gradeLevel: input.gradeLevel,
@@ -245,12 +278,13 @@ export class ClassroomRepository {
     });
   }
 
-  async searchStudentProfiles(query: string) {
+  async searchStudentProfiles(tenant: string, query: string) {
     const records = await this.prisma.classroomStudentProfileRecord.findMany({
       where: {
+        tenant,
         OR: [
-          { name: { contains: query } },
-          { email: { contains: query } }
+          { name: { contains: query, mode: "insensitive" } },
+          { email: { contains: query, mode: "insensitive" } }
         ]
       },
       take: 10,
