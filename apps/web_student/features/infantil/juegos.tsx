@@ -17,6 +17,9 @@ export function Juegos() {
   if (!d) {
     return <Marco>{datos.error ? <Fallo reintentar={datos.reload} /> : <Cargando />}</Marco>;
   }
+  // Primero los de su grupo; los demas quedan debajo, sin esconderse.
+  const suyo = (j: (typeof JUEGOS)[number]) => Number((j.grupos as readonly string[]).includes(d.grupo ?? ""));
+  const ordenados = [...JUEGOS].sort((a, b) => suyo(b) - suyo(a));
   const de = (id: string) => d.juegos.find((j) => j.juego === id);
 
   return (
@@ -30,7 +33,7 @@ export function Juegos() {
         </p>
       ) : null}
       <div className={s.juegos}>
-        {JUEGOS.map((j) => {
+        {ordenados.map((j) => {
           const r = de(j.id);
           return (
             <Link key={j.id} href={`/juegos/${j.id}`} className={s.juego}>

@@ -44,8 +44,8 @@ export interface DatosDeEvaluacion {
 const GRACIA_MS = 20_000;
 /** Las importadas entran como "invited" y las que se unen solas como "joined": las dos cuentan. */
 const MATRICULADO = { in: ["joined", "invited", "active"] };
-const GRUPOS = ["Parque", "Bodega", "Mercado"];
-export const JUEGOS = ["estacion", "mercado", "defensa", "pizzeria", "bodega"];
+const GRUPOS = ["Parque", "Bodega", "Mercado", "Puerto"];
+export const JUEGOS = ["estacion", "mercado", "defensa", "pizzeria", "bodega", "robots", "cofres", "ruta"];
 
 export class CampusService {
   constructor(private readonly prisma: PrismaClient) {}
@@ -163,7 +163,8 @@ export class CampusService {
 
   /** Mejor resultado por juego y lo ultimo que se guardo, para seguir donde iba. */
   async juegos(actor: InstitutionActor) {
-    const [mejores, ultima, actividad] = await Promise.all([
+    const [aulas, mejores, ultima, actividad] = await Promise.all([
+      this.aulasDe(actor),
       this.prisma.partidaRecord.groupBy({
         by: ["juego"],
         where: { tenant: actor.tenant, alumnoId: actor.userId },
@@ -177,6 +178,7 @@ export class CampusService {
       this.actividad(actor.tenant, [actor.userId])
     ]);
     return {
+      grupo: grupoDe(aulas),
       minutosHoy: actividad.get(actor.userId)!.minutosHoy,
       ultimaId: ultima?.id ?? null,
       guardado: (ultima?.guardado ?? {}) as Record<string, string>,
