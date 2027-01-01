@@ -28,6 +28,15 @@ export const JUEGOS = [
     imagen: "/gauss/defensa.webp"
   },
   {
+    id: "pizzeria",
+    archivo: "/juegos/pizzeria3d.html",
+    nombre: "Pizzería de la Gata",
+    texto: "Corta y reparte las pizzas: cada cliente pide su fracción.",
+    aprende: "Fracciones: partirlas, compararlas y juntarlas",
+    grupos: ["Bodega", "Mercado"],
+    imagen: "/gauss/pizzeria.webp"
+  },
+  {
     id: "bodega",
     archivo: "/juegos/bodega.html",
     nombre: "La caja de la bodega",
