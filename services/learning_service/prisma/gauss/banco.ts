@@ -1,4 +1,4 @@
-import { balanza, barra, filas, forma, monedas, montones, panal, patron, reloj, terreno, type Forma } from "./figuras.js";
+import { balanza, barra, filas, forma, monedas, montones, panal, patron, plano, reloj, terreno, type Forma } from "./figuras.js";
 
 /**
  * Banco de matematica para ninos de la Academia Gauss.
@@ -10,7 +10,8 @@ import { balanza, barra, filas, forma, monedas, montones, panal, patron, reloj, 
  * leer que se entendio mal.
  *
  * Parque (4-5) lleva dibujo siempre y numeros chicos. Bodega (6-8) y Mercado
- * (9-11) suben por pasos en el orden de la lista.
+ * (9-11) suben por pasos en el orden de la lista. Puerto (12 a mas) acompana a
+ * los juegos de ecuaciones y de rectas.
  */
 
 export interface Item {
@@ -34,7 +35,7 @@ export interface Tema {
 }
 
 export interface Curso {
-  grupo: "Parque" | "Bodega" | "Mercado";
+  grupo: "Parque" | "Bodega" | "Mercado" | "Puerto";
   nombre: string;
   opciones: number;
   temas: Tema[];
@@ -44,6 +45,10 @@ const t = String;
 const soles = (centimos: number) => `S/ ${(centimos / 100).toFixed(2)}`;
 const veces = (n: number, uno: string, varios: string) => `${n} ${n === 1 ? uno : varios}`;
 const mcd = (a: number, b: number): number => (b ? mcd(b, a % b) : a);
+/** Con el signo menos de imprenta, el mismo de los enunciados. */
+const conSigno = (n: number) => (n < 0 ? `−${-n}` : t(n));
+const recta = (m: number, b: number) =>
+  `y = ${m === 1 ? "x" : m === -1 ? "−x" : `${conSigno(m)}x`} ${b < 0 ? "−" : "+"} ${Math.abs(b)}`;
 /** Vecinos positivos de un numero, los errores de "conte uno de mas". */
 const cerca = (n: number, ...extra: number[]) =>
   [...extra, n + 1, n - 1, n + 2, n - 2, n + 3].filter((x) => x >= 0 && x !== n).map(t);
@@ -490,6 +495,215 @@ export const CURSOS: Curso[] = [
             ok: t(a * k),
             mal: [t(k), t(b * k - a * k), t(b * k - a), t(a * k + 1), t(a * k + 2)],
             solucion: `Divide ${b * k} entre ${b}: cada parte tiene ${k}. ${a === 1 ? "Tomas 1 parte" : `Tomas ${a} partes`}: ${a} × ${k} = ${a * k}.`
+          };
+        }
+      }
+    ]
+  },
+  {
+    grupo: "Puerto",
+    nombre: "Rumbo al puerto",
+    opciones: 4,
+    temas: [
+      {
+        nombre: "Qué operación va primero",
+        armar(z, i) {
+          const c = z.n(3, 9);
+          const b = z.n(2, 9);
+          if (i % 2) {
+            const a = b + z.n(2, 9);
+            return {
+              enunciado: `¿Cuánto es (${a} − ${b}) × ${c}?`,
+              ok: t((a - b) * c),
+              mal: [conSigno(a - b * c), t(a * c - b), t((a - b) * c + c), t((a - b) * c - c)],
+              solucion: `Primero el paréntesis: ${a} − ${b} = ${a - b}. Después ${a - b} × ${c} = ${(a - b) * c}.`
+            };
+          }
+          const a = z.n(3, 20);
+          return {
+            enunciado: `¿Cuánto es ${a} + ${b} × ${c}?`,
+            ok: t(a + b * c),
+            mal: [t((a + b) * c), t(a + b + c), t(a * b + c), t(a + b * c + b), t(a + b * c - c)],
+            solucion: `Primero se multiplica: ${b} × ${c} = ${b * c}. Después se suma: ${a} + ${b * c} = ${a + b * c}.`
+          };
+        }
+      },
+      {
+        nombre: "Números negativos",
+        armar(z, i) {
+          const a = z.n(2, 12);
+          const b = z.n(2, 12);
+          if (i % 3 === 0) {
+            const baja = a + z.n(1, 9);
+            const r = a - baja;
+            return {
+              enunciado: `En Puno hacía ${a} °C y la temperatura bajó ${baja} grados. ¿Cuánto marca ahora?`,
+              ok: `${conSigno(r)} °C`,
+              mal: [-r, r - 1, a + baja, r + 1, r - 2].map((v) => `${conSigno(v)} °C`),
+              solucion: `Bajas ${a} grados y llegas a 0. Te falta bajar ${-r} más: queda en ${conSigno(r)} °C.`
+            };
+          }
+          const mal = (v: number[]) => v.map(conSigno);
+          return i % 3 === 1
+            ? {
+                enunciado: `¿Cuánto es −${a} + ${b}?`,
+                ok: conSigno(b - a),
+                mal: mal([-a - b, a + b, a - b, b - a + 1, b - a - 1]),
+                solucion: `Empiezas en −${a} y avanzas ${b} hacia la derecha: llegas a ${conSigno(b - a)}.`
+              }
+            : {
+                enunciado: `¿Cuánto es ${a} − (−${b})?`,
+                ok: t(a + b),
+                mal: mal([a - b, b - a, -a - b, a + b - 1]),
+                solucion: `Quitar una deuda de ${b} es lo mismo que ganar ${b}: ${a} + ${b} = ${a + b}.`
+              };
+        }
+      },
+      {
+        nombre: "Potencias",
+        armar(z, i) {
+          if (i % 3 === 0) {
+            const a = z.n(4, 12);
+            return {
+              enunciado: `¿Cuánto es ${a}²?`,
+              ok: t(a * a),
+              mal: [t(2 * a), t(a * a + a), t(a * a - a), t(a * a + 2)],
+              solucion: `${a}² es ${a} multiplicado por sí mismo: ${a} × ${a} = ${a * a}.`
+            };
+          }
+          if (i % 3 === 1) {
+            const a = z.n(2, 6);
+            return {
+              enunciado: `¿Cuánto es ${a}³?`,
+              ok: t(a ** 3),
+              mal: [t(3 * a), t(a * a), t(a ** 3 + a), t(a ** 3 - a)],
+              solucion: `${a}³ es ${a} × ${a} × ${a}. Primero ${a} × ${a} = ${a * a}, y ${a * a} × ${a} = ${a ** 3}.`
+            };
+          }
+          const a = z.n(2, 9);
+          const b = z.n(2, 9);
+          return {
+            enunciado: `¿Cuánto es ${a}² + ${b}²?`,
+            ok: t(a * a + b * b),
+            mal: [t((a + b) ** 2), t(2 * a + 2 * b), t(a * a + b * b + a), t(a * a + b * b - b)],
+            solucion: `Cada uno por separado: ${a}² = ${a * a} y ${b}² = ${b * b}. Juntos: ${a * a + b * b}.`
+          };
+        }
+      },
+      {
+        nombre: "Proporciones",
+        armar(z) {
+          const a = z.n(2, 6);
+          const p = z.n(3, 9);
+          const b = z.n(7, 12);
+          return {
+            enunciado: `${a} cuadernos cuestan S/ ${a * p}. ¿Cuánto cuestan ${b} cuadernos iguales?`,
+            ok: `S/ ${b * p}`,
+            mal: [`S/ ${a * p + b - a}`, `S/ ${b * p + p}`, `S/ ${b * p - p}`, `S/ ${a * p + b}`],
+            solucion: `Busca cuánto cuesta uno: ${a * p} ÷ ${a} = ${p}. Entonces ${b} × ${p} = ${b * p}.`
+          };
+        }
+      },
+      {
+        nombre: "Qué porcentaje es",
+        armar(z) {
+          const n = z.de([20, 40, 50, 60, 80, 120, 200]);
+          const pc = z.de([10, 20, 25, 30, 40, 60, 70, 75, 80, 90].filter((x) => (n * x) % 100 === 0));
+          const k = (n * pc) / 100;
+          return {
+            enunciado: `De ${n} alumnos, ${k} fueron al paseo. ¿Qué porcentaje fue?`,
+            ok: `${pc} %`,
+            mal: [100 - pc, k, pc + 5, pc - 5].filter((v) => v <= 100).map((v) => `${v} %`),
+            solucion: `Divide la parte entre el total: ${k} ÷ ${n} = ${pc / 100}. De cada 100 son ${pc}: ${pc} %.`
+          };
+        }
+      },
+      {
+        nombre: "Ecuaciones de dos pasos",
+        armar(z, i) {
+          const a = z.n(2, 9);
+          const x = z.n(2, 12);
+          const mas = i % 2 === 0;
+          const b = z.n(1, mas ? 15 : Math.min(15, a * x - 1));
+          const c = mas ? a * x + b : a * x - b;
+          return {
+            enunciado: `Si ${a}x ${mas ? "+" : "−"} ${b} = ${c}, ¿cuánto vale x?`,
+            ok: t(x),
+            mal: [t(a * x), t(x + 1), t(x - 1), t(x + 2)],
+            solucion: `${mas ? "Quita" : "Suma"} ${b} a los dos lados: ${a}x = ${a * x}. Divide entre ${a}: x = ${x}.`
+          };
+        }
+      },
+      {
+        nombre: "x en los dos lados",
+        armar(z) {
+          const c = z.n(1, 5);
+          const k = z.n(1, 4);
+          const x = z.n(2, 9);
+          const b = z.n(1, 9);
+          const d = k * x + b;
+          const con = (n: number) => (n === 1 ? "x" : `${n}x`);
+          return {
+            enunciado: `Si ${con(c + k)} + ${b} = ${con(c)} + ${d}, ¿cuánto vale x?`,
+            ok: t(x),
+            mal: [t(k > 1 ? k * x : d + b), t(x + 1), t(x - 1), t(x + 2)],
+            solucion: `Quita ${con(c)} de los dos lados: ${con(k)} + ${b} = ${d}. Quita ${b}: ${con(k)} = ${k * x}.${k > 1 ? ` Divide entre ${k}: x = ${x}.` : ""}`
+          };
+        }
+      },
+      {
+        nombre: "Puntos en el plano",
+        armar(z) {
+          const x = z.n(1, 4) * z.de([1, -1]);
+          let y = z.n(1, 4) * z.de([1, -1]);
+          if (y === x) y = -y;
+          const par = (a: number, b: number) => `(${conSigno(a)}, ${conSigno(b)})`;
+          return {
+            enunciado: "¿En qué coordenadas está la estrella?",
+            ok: par(x, y),
+            mal: [par(y, x), par(-x, y), par(x, -y), par(-x, -y)],
+            solucion: `Primero mira a los lados: ${conSigno(x)}. Después mira arriba o abajo: ${conSigno(y)}. Queda ${par(x, y)}.`,
+            figura: plano({ punto: [x, y] })
+          };
+        }
+      },
+      {
+        nombre: "Rectas",
+        armar(z, i) {
+          const b = z.n(1, 3) * z.de([1, -1]);
+          if (i % 2) {
+            const m = z.n(2, 6);
+            const x = z.n(2, 8);
+            const y = m * x + b;
+            return {
+              enunciado: `En la recta ${recta(m, b)}, ¿cuánto vale y cuando x = ${x}?`,
+              ok: t(y),
+              mal: [conSigno(m + x + b), conSigno(m * (x + b)), t(m * x - b), t(y + m), t(y + 1)],
+              solucion: `Cambia x por ${x}: ${m} × ${x} = ${m * x}. Después ${b > 0 ? `suma ${b}` : `resta ${-b}`}: y = ${y}.`
+            };
+          }
+          const m = z.n(1, 3) * z.de([1, -1]);
+          return {
+            enunciado: "¿Cuál es la ecuación de esta recta?",
+            ok: recta(m, b),
+            mal: [recta(-m, b), recta(m, -b), recta(b, m), recta(m > 0 ? m + 1 : m - 1, b)],
+            solucion: `Corta el eje y en ${conSigno(b)}. Cada vez que avanzas 1, ${m > 0 ? "sube" : "baja"} ${Math.abs(m)}. Es ${recta(m, b)}.`,
+            figura: plano({ recta: [m, b] })
+          };
+        }
+      },
+      {
+        nombre: "Probabilidad",
+        armar(z) {
+          const r = z.n(2, 9);
+          let a = z.n(2, 9);
+          if (a === r) a += 1;
+          const total = r + a;
+          return {
+            enunciado: `En una bolsa hay ${r} bolitas rojas y ${a} azules. Sacas una sin mirar. ¿Qué probabilidad hay de que sea roja?`,
+            ok: `${r}/${total}`,
+            mal: [`${r}/${a}`, `${a}/${total}`, `1/${total}`, `${r + 1}/${total}`],
+            solucion: `Hay ${total} bolitas en total y ${r} son rojas: ${r} de ${total}, o sea ${r}/${total}.`
           };
         }
       }

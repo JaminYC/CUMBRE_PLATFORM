@@ -133,6 +133,34 @@ export function terreno(largo: number, ancho: number) {
   );
 }
 
+/** Plano de -5 a 5 con una estrella en un punto o con la recta y = mx + b. */
+export function plano(que: { punto: [number, number] } | { recta: [number, number] }) {
+  const p = (v: number) => 160 + v * 28;
+  const q = (v: number) => 160 - v * 28;
+  let d = `<path fill="#fff" d="M6 6h308v308h-308z"/><path stroke="#c3cbe0" stroke-width="1.5" d="`;
+  for (let i = -5; i <= 5; i++) d += `M${p(i)} 12V308M12 ${q(i)}H308`;
+  d += `"/><path d="M160 12V308M12 160H308"/>`;
+  for (let i = -5; i <= 5; i++) {
+    const n = i < 0 ? `−${-i}` : String(i);
+    if (i) d += rotulo(p(i), 178, n, 14) + rotulo(149, q(i) + 5, n, 13);
+  }
+  if ("punto" in que) {
+    const [x, y] = que.punto;
+    const puntas = Array.from({ length: 10 }, (_, i) => {
+      const r = i % 2 ? 5 : 11;
+      return `${(p(x) + r * Math.sin((i * Math.PI) / 5)).toFixed(1)} ${(q(y) - r * Math.cos((i * Math.PI) / 5)).toFixed(1)}`;
+    });
+    d += `<path fill="${MIEL}" stroke-width="3" d="M${puntas.join("L")}Z"/>`;
+  } else {
+    const [m, b] = que.recta;
+    const corte = [(-5 - b) / m, (5 - b) / m].sort((a, c) => a - c);
+    const x1 = Math.max(-5, corte[0]!);
+    const x2 = Math.min(5, corte[1]!);
+    d += `<path stroke="${ROJO}" stroke-width="5" d="M${p(x1).toFixed(1)} ${q(m * x1 + b).toFixed(1)}L${p(x2).toFixed(1)} ${q(m * x2 + b).toFixed(1)}"/>`;
+  }
+  return svg(320, 320, d);
+}
+
 /** Balanza en equilibrio: cajas con x a la izquierda y un numero a la derecha. */
 export function balanza(izquierda: string, derecha: string) {
   return svg(

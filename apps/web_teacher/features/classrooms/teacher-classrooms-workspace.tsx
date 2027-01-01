@@ -287,6 +287,7 @@ export function TeacherClassroomsWorkspace() {
                     <option value="Parque">Parque (4 y 5 años)</option>
                     <option value="Bodega">Bodega (6 a 8 años)</option>
                     <option value="Mercado">Mercado (9 a 11 años)</option>
+                    <option value="Puerto">Puerto (12 años a más)</option>
                   </>
                 ) : (
                   <>

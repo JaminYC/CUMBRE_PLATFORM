@@ -217,6 +217,18 @@ describe("campus", () => {
     expect((await como(DOCENTE, "/campus/inicio")).status).toBe(403);
   });
 
+  it("el grupo de 12 a mas se reconoce y guarda sus tres juegos", async () => {
+    const r = await como(DOCENTE, "/classrooms/create", "POST", { name: "Mayores", gradeLevel: "Puerto", subject: "Mate", teacherId: "x" });
+    await como(ANA, "/classrooms/join", "POST", { classCode: r.body.data.classroom.classCode, studentId: "x" });
+    for (const juego of ["robots", "cofres", "ruta"]) {
+      const p = { juego, nivel: 4, estrellas: 2, duracionSeg: 60 };
+      expect((await como(ANA, "/campus/partidas", "POST", p)).status).toBe(200);
+    }
+    const j = (await como(ANA, "/campus/juegos")).body.data;
+    expect(j.grupo).toBe("Puerto");
+    expect(j.juegos).toHaveLength(3);
+  });
+
   it("los juegos suman al avance y se puede seguir en otro aparato", async () => {
     const aula = await aulaConAna();
     const partida = { juego: "estacion", nivel: 2, estrellas: 3, duracionSeg: 300, guardado: { "gauss-estacion": "{}", "otra-cosa": "x" } };

@@ -121,6 +121,7 @@ export const campus = {
   avance: () => requestAppApi<Avance>("/api/campus/avance"),
   juegos: () =>
     requestAppApi<{
+      grupo: string | null;
       minutosHoy: number;
       ultimaId: string | null;
       guardado: Record<string, string>;

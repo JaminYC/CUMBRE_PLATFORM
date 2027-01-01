@@ -223,7 +223,7 @@
 @media (max-width: 560px) {
   .respuesta { align-items: flex-start; gap: 14px; padding: 16px; }
   .respuesta > img { width: 74px; height: 110px; }
-  .grupos { gap: 6px; }
+  .grupos { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   .grupos button { min-width: 0; padding-inline: 4px; }
   .grupos b { font-size: clamp(15px, 4.6vw, 18px); }
   .grupos span { font-size: 15px; }
